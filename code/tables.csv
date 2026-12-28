@@ -139,7 +139,7 @@ Rule action,New,Action type,action_type,Text 100,Only for a task,→ Action type
 Rule action,New,For,for_whom,"Choice: The ones found, Chosen specialties, Whole account",Yes,"""The ones found"" needs field 8 of the rule",User,Chosen specialties
 Rule action,New,Specialties,specialties,Text 1000,"Only for ""Chosen specialties""",Dotcare codes,User,Dermatology
 Rule action,New,Team,team,Text 50,Only for a task,→ Team. Two teams = two lines,User,Networking
-Rule action,New,Due in days,due_days,Whole number,Only for a task,1 or more,User,2
+Rule action,New,Due in days,due_days,Whole number,Only for a task,1 to 999,User,2
 Rule action,New,Sending,sending,"Choice: With approval, Without approval",Only for a task,"Fixed to ""With approval"" for doctor, HR and follow-up tasks, and for every action that an Admin added",User,Without approval
 Rule action,New,Ended,ended,Yes or no,Yes,"A removed line stays, if a task points to it",App,No
 Action type,Changes,Name,action_name,Text 100,Yes,PK. Two names cannot be the same,User,Open more appointment slots for new patients

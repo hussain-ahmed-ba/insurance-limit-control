@@ -153,6 +153,9 @@ REPEAT for each task line of each true rule
     DO make one task for each specialty or doctor, or one for
        the account
   DO write the reason: the result of each line, and the figures
+DO put the tasks in this order, so that the order of the rules
+   does not matter: with approval first, then the whole account
+   (it covers each specialty), then the first due date
 GO TO PART 5
 
 PART 5: TAKE BACK WHAT IS NOT NEEDED

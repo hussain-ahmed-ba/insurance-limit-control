@@ -2,7 +2,7 @@
 
 For Akmal. **DRAFT**, 28 December 2026. All data in this folder is invented.
 
-**Version 1.** A last review of the rule form is still running, so `code/rules.js` and the prototype get a few corrections. Read the guide first, and get the newest version before you use the code.
+**Version 2.** Changed since version 1: corrections in `code/rules.js` and in the rule form of the prototype, after a review. The most important one: no doctor name can appear in the Teams message.
 
 This is a change to the app that you already built. Here is what changes, why, and the code that is ready.
 

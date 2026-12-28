@@ -276,7 +276,8 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 
 **J5. Build or change a rule.** The Admin chooses Add rule, Edit or Copy. The Admin ticks the WHEN lines, fills the THEN lines, reads CHECK, and chooses "Save, keep it off" or "Save and switch on". For a rule that is On: "Save" or "Save and switch off".
 - No name, no ticked line, no THEN line, or an empty action, team, name or number: cannot be saved, and the form says what is missing.
-- An action for "the ones found", but the specialty or doctor line is not ticked: "For" changes to one that fits.
+- An action for "the ones found", but the specialty or doctor line is not ticked: "For" stays, and the rule cannot be saved. The form says: tick the line, or change "For".
+- A ticked line without a number: cannot be saved. It is never saved as "not ticked".
 - The same action, team and "For" twice in one rule: cannot be saved.
 - INP or ICU: only the account line and the whole account.
 - A chosen specialty or doctor has no patients this month, or fewer than {10}: it is left out, and CHECK names it with the reason.

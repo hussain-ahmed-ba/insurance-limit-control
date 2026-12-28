@@ -32,7 +32,7 @@
     ['escalate_days_after', 'Tell the manager after the due date', 'days', 2],
     ['show_again_days', 'Show an overdue action again every', 'days', 7],
     ['result_check_days', 'Check the result after Done', 'days', 7],
-    ['preview_warning', 'Preview warns above', 'tasks', 20],
+    ['preview_warning', 'CHECK warns above', 'tasks', 20],
     ['retry_message', 'Try a failed message again', 'times', 1]
   ];
 

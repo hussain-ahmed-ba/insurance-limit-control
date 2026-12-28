@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 1. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 2. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -295,7 +295,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 36 | Patient list for two teams | Does not exist. | CRM and the Contact Center open the list from their own task: patient IDs only. | – | 7 |
 | 37 | Bupa and Bupa Aramco are one account | A name that is not known is left out. | Each name of the insurer is mapped to an account. "BUPA" and "BUPA ARAMCO" are both the account bupa, with one limit. A patient with both counts once. | engine.js: prepare (accounts) | 1 |
 | 38 | Not billed yet | Not shown. | A charge that is done but not billed does not count. Its amount shows under the counted charge. | engine.js: prepare | 2 |
-| 39 | Usual charge of an invited patient | Not on the screen. | A campaign task shows what a new patient usually costs in each specialty of its list. The Admin chooses the specialties in the rule. A specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
+| 39 | Usual charge of an invited patient | Not on the screen. | The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. A specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
 | 40 | The page calculates, and saves once for each load | The figures come ready from SQL. | The first Insurance or Admin user after a load also saves the results, alerts and tasks. All others read them. An old page cannot save. | engine.js: maySave, applyLoad | 1 |
 | 41 | Day by day, from the charge lines | The days come from SQL. | The page makes each day from the lines, with a mark on a busy day: more than 120% of the patients of a normal day. | engine.js: dayByDay | 5 |
 | 42 | Alerts, and one message for each run | Each person sets subscriptions. The collective message is made by hand. | "Send an alert" is a line in THEN. After each run, one message goes to the Insurance Teams chat, with three parts: alerts, tasks sent to the teams, tasks that wait for approval. Only what is new. Nothing new: no message. The list of alerts stays behind the bell, with Acknowledge. | rules.js: alertsOf, alertsToRaise, messageRows | 6 |

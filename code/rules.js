@@ -27,8 +27,9 @@
 
   /* ---------- words and small helpers ---------- */
   const n0 = v => Math.round(v).toLocaleString('en-US'), many = (n, word) => `${n0(n)} ${word}${n === 1 ? '' : 's'}`;
-  /* One decimal, without ".0". down = never round up, so 29.96 is not shown as 30 beside "less than 30" */
-  const pct = (v, down) => ((down ? Math.floor(v * 10) : Math.round(v * 10)) / 10) + '%';
+  /* One decimal, without ".0". limit = the number of the rule: a figure below it never shows as this number, so 29.96 is not shown as 30 beside "less than 30" */
+  const pct = (v, limit) => { const near = Math.round(v * 10) / 10; return (limit !== undefined && v < limit && near >= limit ? Math.floor(v * 10) / 10 : near) + '%'; };
+  const empty = v => v === '' || v === null || v === undefined;                /* a table gives null for an empty number */
   /* 1.15 - 1 is 0.1499999 for a computer. Six decimals are enough. A figure that is not known stays null. */
   const exact = v => v === null || v === undefined ? null : +v.toFixed(6);
   const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
@@ -62,13 +63,13 @@
       if (!names.length) { out.cut = Math.max(0, out.found.length - settings.top_number); out.found = out.found.slice(0, settings.top_number); }      /* names that the Admin chose are never cut */
       out.left_out = names.filter(n => !out.found.some(x => x.item === n)).map(item => {
         const x = all.find(y => y.item === item);
-        return { item, why: !x ? 'has no patients this month' : x.patients < min ? `has ${many(x.patients, 'patient')}, fewer than ${min}` : above(x) === null ? 'has no target' : above(x) > 0 ? `is ${pct(above(x), true)} above, less than ${limit}%` : 'is not above its target' };
+        return { item, why: !x ? 'has no patients this month' : x.patients < min ? `has ${many(x.patients, 'patient')}, fewer than ${min}` : above(x) === null ? 'has no target' : above(x) > 0 ? `is ${pct(above(x), limit)} above, less than ${limit}%` : 'is not above its target' };
       });
-      out.lines.push({ line: 'Specialty or doctor', ok: out.found.length > 0, says: out.found.length ? out.found.map(x => `${x.item} is ${pct(x.above_target_pct)} above its target.`).join(' ') : `No ${rule.look_at.toLowerCase()} is ${limit > 0 ? limit + '% or more ' : ''}above its target.` });
+      out.lines.push({ line: 'Specialty or doctor', ok: out.found.length > 0, says: out.found.length ? out.found.map(x => `${x.item} is ${pct(x.above_target_pct)} above its target.`).join(' ') : `${names.length ? `None of the chosen ${rule.look_at === 'Doctor' ? 'doctors' : 'specialties'}` : 'No ' + rule.look_at.toLowerCase()} is ${limit > 0 ? limit + '% or more ' : ''}above its target.` });
     }
     if (rule.patients_below_pct) {
       const v = exact(a.patients_vs_normal_pct);
-      out.lines.push({ line: 'Few patients', ok: v !== null && v < rule.patients_below_pct, says: v === null ? 'The patients of the same day last month are not known.' : `${who} has ${pct(v)} of the patients of the same day last month.` });
+      out.lines.push({ line: 'Few patients', ok: v !== null && v < rule.patients_below_pct, says: v === null ? 'The patients of the same day last month are not known.' : `${who} has ${pct(v, rule.patients_below_pct)} of the patients of the same day last month.` });
     }
     out.on = out.lines.length > 0 && out.lines.every(x => x.ok);
     return out;
@@ -144,11 +145,15 @@
     for (const a of work) if (waits(a) && a.rule_id && !ctx.factsFor(a.limit_group).stop) {
       const mine = want.filter(w => w.level === a.level && sameTask(a, w));
       if (!a.items.every(x => mine.some(w => w.items.includes(x)))) { a.state = 'Expired'; a.ended_on = today; out.push({ change: 'Expire', action: a.id_ref, note: 'The reason is gone' }); continue; }
-      const w = mine.find(x => x.rule_id === a.rule_id) || mine[0];
-      if (w.items.length === a.items.length && w.items.every(x => a.items.includes(x)) && (w.reason !== a.reason || w.rule_id !== a.rule_id)) out.push({ change: 'Refresh', action: a.id_ref, reason: w.reason, rule_id: w.rule_id, action_line: w.action_line });
+      /* The reason again, for exactly the items of this task. The same line of the same rule first. */
+      const own = active.flatMap(r => tasksOf(r, ctx, t => !a.items.includes(t.items[0]))).filter(x => x.level === a.level && sameTask(a, x) && x.items.length === a.items.length);
+      const w = own.find(x => x.rule_id === a.rule_id && x.action_line === a.action_line) || own.find(x => x.rule_id === a.rule_id) || own[0];
+      if (w && (w.reason !== a.reason || w.rule_id !== a.rule_id)) out.push({ change: 'Refresh', action: a.id_ref, reason: w.reason, rule_id: w.rule_id, action_line: w.action_line });
     }
-    /* New tasks. Lines with approval come first: if two rules want the same task, and one says "With approval", it waits. */
-    const lines = active.flatMap(rule => rule.actions.map((a, i) => ({ rule, i, once: a.kind !== 'Alert' && atOnce(rule, a, types, teams) })));
+    /* New tasks. Lines with approval come first: if two rules want the same task, and one says "With approval", it waits.
+       Then the whole account, because it covers each specialty. Then the first due date. So the order of the rules does not matter. */
+    const lines = active.flatMap(rule => rule.actions.map((a, i) => ({ rule, i, once: a.kind !== 'Alert' && atOnce(rule, a, types, teams), part: levelOf(rule, a) === 'Account' ? 0 : 1, due: a.due_days || 0 })))
+      .sort((x, y) => x.part - y.part || x.due - y.due || (x.rule.rule_id < y.rule.rule_id ? -1 : x.rule.rule_id > y.rule.rule_id ? 1 : x.i - y.i));
     for (const { rule, i } of [...lines.filter(x => !x.once), ...lines.filter(x => x.once)]) for (const w of tasksOf(rule, ctx, taken, i)) {
       const { at_once, due_days, ...task } = w, a = { ...task, state: 'Suggested', created_on: today, due_on: addDays(today, due_days) };
       work.unshift(a); fresh.unshift([a, at_once]);
@@ -163,7 +168,8 @@
 
   /* ---------- 5. alerts ----------
      raised = the alerts that were already saved for the same month. The same alert comes once a month, and again only when the status is worse.
-     message has no amounts, no patient IDs and no doctor names. reason is for the screen. */
+     message has no amounts, no patient IDs and no doctor names. reason is for the screen: it can hold a doctor name.
+     chat_text = the reason for the Teams chat, without a doctor name. */
   function alertsOf(rule, ctx) {
     const lines = rule.actions.filter(a => a.kind === 'Alert'), r = lines.length ? checkRule(rule, ctx) : { on: false }, out = [];
     if (!r.on) return out;
@@ -171,7 +177,7 @@
     for (const l of lines) if (l.for_whom === ALL) {
       const place = `${a.item}, ${GROUPS[rule.limit_group]}: `, now = rule.status_of !== 'Expected', status = now ? a.status_now : a.expected_status, figure_pct = now ? a.used_pct : a.expected_used_pct;
       if (rule.account_status) { const reason = `${now ? 'Used' : 'Expected at month end:'} ${figure_pct.toFixed(1)}% of the limit.`; add({ level: 'Account', item: a.item, event: 'Status', basis: now ? 'Month to date' : 'Forecast', status, status_name: STATUS[status], figure_pct, reason, message: `${place}${now ? '' : 'expected '}${STATUS[status]}. ${reason}` }); }
-      else add({ level: 'Account', item: a.item, event: rule.rule_id, reason: r.lines.map(x => x.says).join(' '), message: `${place}${rule.name}.` });
+      else { const reason = r.lines.map(x => x.says).join(' '); add({ level: 'Account', item: a.item, event: rule.look_at ? rule.rule_id : 'Few patients', reason, chat_text: rule.look_at === 'Doctor' ? rule.name : reason, message: `${place}${rule.name}.` }); }
     } else for (const x of r.found) {
       const reason = `${pct(x.above_target_pct)} above its target today, from ${many(x.patients, 'patient')}.`;
       add({ level: rule.look_at, item: x.item, event: 'Above target', figure_pct: x.above_target_pct, reason, message: rule.look_at === 'Doctor' ? `A doctor: ${rule.name}. See the name in the app.` : `${x.item}: ${reason}` });
@@ -202,19 +208,20 @@
     };
     const task = (part, change) => changes.filter(c => c.change === change).map(({ task: t }) => row(part, t.action_type, t, { team: t.team, due_on: t.due_on }));
     return [
-      ...alerts.map(x => row('Alerts', x.status_name ? `${x.basis === 'Forecast' ? 'Expected: ' : ''}${x.status_name}, ${pct(x.figure_pct)}` : x.event === 'Above target' ? `${pct(x.figure_pct)} above target` : x.reason, x)),
+      ...alerts.map(x => row('Alerts', x.status_name ? `${x.basis === 'Forecast' ? 'Expected: ' : ''}${x.status_name}, ${pct(x.figure_pct)}` : x.event === 'Above target' ? `${pct(x.figure_pct)} above target` : x.chat_text, x)),
       ...task('Sent to the teams', 'Send'), ...task('Waits for your approval', 'Suggest')
     ];
   }
 
   /* ---------- 7. the form: the first problem, or nothing. The page and the server use the same check ---------- */
   function problemOf(rule, { action_types: types, teams }) {
-    const whole = v => v > 0 && v % 1 === 0, seen = new Set();
+    const whole = v => v > 0 && v % 1 === 0 && v < 1000, seen = new Set();      /* the field holds 3 digits */
     if (!(rule.name || '').trim()) return 'Write a name.';
     if (!rule.account_status && !rule.look_at && !rule.patients_below_pct && rule.patients_below_pct !== 0) return 'Tick at least one line in WHEN.';
+    if (rule.account_status && !STATUS.slice(1).includes(rule.account_status)) return 'Choose the status of the account.';
     if (rule.limit_group !== 'OPD' && (rule.look_at || rule.patients_below_pct)) return 'INP and ICU have no targets yet. Use only the account line.';
-    if (rule.look_at && !(rule.above_target_pct !== '' && rule.above_target_pct >= 0)) return 'Write how far above the target, 0 or more.';
-    if (rule.patients_below_pct !== '' && !(rule.patients_below_pct >= 1 && rule.patients_below_pct <= 100)) return 'Few patients needs a percent from 1 to 100.';
+    if (rule.look_at && (empty(rule.above_target_pct) || !(rule.above_target_pct >= 0))) return 'Write how far above the target, 0 or more.';
+    if (!empty(rule.patients_below_pct) && !(rule.patients_below_pct >= 1 && rule.patients_below_pct <= 100)) return 'Few patients needs a percent from 1 to 100.';
     if (!rule.actions.length) return 'Add at least one action or alert.';
     for (const a of rule.actions) {
       const alert = a.kind === 'Alert', name = alert ? 'The alert' : `"${a.action_type}"`, level = levelOf(rule, a), t = alert ? null : typeOf(a.action_type, types);
@@ -225,7 +232,7 @@
       if (t && !t.about.includes(level)) return `${name} cannot be for ${{ Account: 'the whole account', Specialty: 'a specialty', Doctor: 'a doctor' }[level]}.`;
       if (a.for_whom === CHOSEN && !a.specialties.length) return `Choose the specialties for ${name}.`;
       if (t && !teams.some(x => x.team_name === a.team && x.state !== 'Off')) return `Choose a team for ${name}.`;
-      if (t && !whole(a.due_days)) return '"Due in" must be a whole number of days, 1 or more.';
+      if (t && !whole(a.due_days)) return '"Due in" must be a whole number of days, from 1 to 999.';
       const key = alert ? 'Alert|' + a.for_whom : [a.action_type, a.team, a.for_whom].join('|');
       if (seen.has(key)) return alert ? 'The same alert is there twice.' : `${name} for ${a.team} is there twice. Use one line.`;
       seen.add(key);

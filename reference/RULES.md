@@ -52,7 +52,7 @@ The Admin fills three parts. Settings > Scenario rules > New rule.
 | Action | From the list of actions. Only those that fit the limit group and the "For" [P] | Send an alert |
 | For | The ones found by WHEN, chosen specialties, or the whole account | The ones found, or the whole account |
 | Team | One team. Two teams = two lines | Insurance Teams chat |
-| Due in | Days, at least 1 | – |
+| Due in | Days, 1 to 999 | – |
 | Sending | **With approval**, or **Without approval**. The mark on the line decides [D] | Always without approval [D] |
 
 **Always with approval, the Admin cannot change it:** tasks about a doctor, HR tasks, and "Offer another date for non-urgent follow-ups" [D].
@@ -399,7 +399,7 @@ erDiagram
 | For | The ones found, Chosen specialties, Whole account | Yes | Chosen specialties |
 | Specialties | Dotcare codes | With Chosen specialties | DERM |
 | Team | Link | Task | Networking |
-| Due in days | Number, 1 or more | Task | 2 |
+| Due in days | Number, 1 to 999 | Task | 2 |
 | Sending | With approval, Without approval | Task | Without approval |
 | Ended | Yes or no. A removed line stays, if a task points to it | Yes | No |
 

@@ -349,7 +349,7 @@ One THEN line. A rule has one or more. An alert needs only the fields 1 to 3 and
 | 5 | For | for_whom | Choice: The ones found, Chosen specialties, Whole account | Yes | "The ones found" needs field 8 of the rule | Chosen specialties | U |
 | 6 | Specialties | specialties | Text 1000 | Only for "Chosen specialties" | Dotcare codes | Dermatology | U |
 | 7 | Team | team | Text 50 | Only for a task | → Team. Two teams = two lines | Networking | U |
-| 8 | Due in days | due_days | Whole number | Only for a task | 1 or more | 2 | U |
+| 8 | Due in days | due_days | Whole number | Only for a task | 1 to 999 | 2 | U |
 | 9 | Sending | sending | Choice: With approval, Without approval | Only for a task | Fixed to "With approval" for doctor, HR and follow-up tasks, and for every action that an Admin added | Without approval | U |
 | 10 | Ended | ended | Yes or no | Yes | A removed line stays, if a task points to it | No | A |
 

@@ -87,7 +87,7 @@ A rule is one row of Scenario rule, with its rows of Rule action in `actions`. T
 - **Words, not numbers.** Dataverse gives a Choice as a number, for example 100000001. Change it to the word in `first-rows.js`: "Cancelled", "Approved", "OPD". If you forget it, a cancelled charge counts, and there is no error.
 - **Numbers, not text.** The table System setting keeps each value as text. Change "7" to 7.
 - **The rules need `E.facts`.** A figure that you do not give is "not known", and a rule with it is never true. Prototype v3 calls `CALC.facts` with all inputs: copy that call.
-- **`followUp` runs before `runRules`.** Its `month_end` is the last day of the month in which the task was suggested.
+- **`followUp` runs before `runRules`.** "Remind Insurance" is the exception: send it after `runRules`, only for tasks that still wait. The `month_end` is the last day of the month in which the task was suggested.
 - **First rows:** fill in account and business unit.
 
 **Names of the joined line:**
@@ -127,4 +127,4 @@ With the page way, the lines of 4 months are read at each opening. Try it first 
 - INP and ICU: limit, nights, forecast, status and alerts are only for the account. `rows()` gives no average and no nights for a specialty, doctor or service there, because a night belongs to the whole stay. No targets yet.
 - One account and one business unit are tested: Bupa, AHJ.
 - Decisions 34 to 38 have a proposed answer in the code. If Insurance answers differently, the code changes.
-- Tested: 171 checks here, 357 figures calculated a second time in another language, and 409 checks in the prototype. Not tested: real data, many users, speed.
+- Tested: 180 checks here, 357 figures calculated a second time in another language, and 441 checks in the prototype. Not tested: real data, many users, speed.

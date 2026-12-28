@@ -339,7 +339,7 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **When:** When a task for more campaigns is made
 - **Special cases:** The usual charge is at or above the limit: no figure, because more patients would not help
 - **Today:** New
-- **Screen:** Actions, in the reason of a campaign task
+- **Screen:** Actions, in the reason of a task that brings more patients. It shows when the task waits for approval
 - **Saved in:** Action, in the reason
 - **Code:** engine.js: patientsNeeded. rules.js: patientsText
 
@@ -551,7 +551,7 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **When:** After the first load of a day
 - **Special cases:** Fewer than {10} such patients: the normal average of the specialty, OPD and ER together. Fewer than {10} patients in the whole history of the specialty: not known, no campaign advice
 - **Today:** New
-- **Screen:** Scenario rules, and the reason of a campaign task
+- **Screen:** Actions, in the reason of a task that brings more patients. It shows when the task waits for approval
 - **Saved in:** Daily target
 - **Code:** engine.js: usualCharge
 
