@@ -95,20 +95,19 @@
   }
 
   /* ---------- 3. Exclusion codes ----------
-     row = { code, limit_group: OPD | INP, category, valid_from, valid_to }. INP also counts for ICU. */
-  function problemOfExclusion(row, { codes, known, today, old = null }) {
-    if (!tidy(row.code)) return 'Write a code.';
-    if (!known(row.code)) return `${row.code} is not found in Dotcare.`;
-    if (!row.category) return 'Choose a category.';
-    if (!row.valid_from) return 'Choose Valid from.';
-    if (row.valid_to && row.valid_to < row.valid_from) return 'Valid to cannot be before Valid from.';
-    if (row.category === 'Chemotherapy') { if (row.valid_from !== firstOfMonth(today)) return `Chemotherapy must be valid from ${firstOfMonth(today)}, day 1 of the month.`; }
-    else if (row.valid_from < today) return 'This code cannot start in the past. Closed days keep their result.';
-    const d = codes.find(x => x !== old && x.code === row.code && x.limit_group === row.limit_group && x.state !== 'Rejected' && overlaps(row, x));
-    return d ? `This code is already in the list: ${d.exclusion_id}, ${d.state}, from ${d.valid_from}.` : '';
+     row = the 8 columns: insurer, service_code, service_name, category, excluded_opd, excluded_er, excluded_inp, excluded_icu.
+     Use it for the form and for each row of an import. */
+  function problemOfExclusion(row, { codes, old = null }) {
+    if (!tidy(row.insurer)) return 'Choose the insurer.';
+    if (!tidy(row.service_code)) return 'Write a code.';
+    if (tidy(row.service_code).length > 50) return 'A code has 50 characters or fewer.';
+    if (!tidy(row.service_name)) return 'Write the service name.';
+    if (tidy(row.service_name).length > 200) return 'A service name has 200 characters or fewer.';
+    if (!tidy(row.category)) return 'Choose a category.';
+    if (['opd', 'er', 'inp', 'icu'].some(d => ![true, false, 'Yes', 'No'].includes(row['excluded_' + d]))) return 'Write Yes or No for OPD, ER, INP and ICU.';
+    const d = codes.find(x => x !== old && sameName(x.service_code, row.service_code) && sameName(x.insurer, row.insurer));
+    return d ? `This code is already in the list: ${d.service_code}, ${d.service_name}.` : '';
   }
-  /* A second person approves. Nobody approves an own code */
-  const mayApprove = (row, user, known) => row.added_by !== user && known(row.code) && !!row.category;
 
   /* ---------- 4. Actions, teams and names ---------- */
   function problemOfAction(name, action_types) {
@@ -132,5 +131,5 @@
      opened = changed_at of the row when the form was opened. saved = the row, read again just before saving. */
   const savedByOther = (opened, saved) => saved && saved.changed_at !== opened ? `${saved.changed_by} saved this in the meantime. Cancel, and open it again.` : '';
 
-  return { tidy, sameName, problemOfNumber, problemOfSetting, problemOfLevels, stateOfRule, problemOfLimitRule, limitRuleRows, problemOfExclusion, mayApprove, problemOfAction, isAddress, problemOfTeam, problemOfDue, savedByOther };
+  return { tidy, sameName, problemOfNumber, problemOfSetting, problemOfLevels, stateOfRule, problemOfLimitRule, limitRuleRows, problemOfExclusion, problemOfAction, isAddress, problemOfTeam, problemOfDue, savedByOther };
 }));

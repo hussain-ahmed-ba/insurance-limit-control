@@ -68,9 +68,7 @@ REPEAT for each line
        no day visited, no visit, no service and no night
   ELSE
     DO go on
-  IF the line is not billed
-    DO put it in "Not billed yet". It does not count
-  ELSE IF the contractor, department or specialty is unknown
+  IF the contractor, department or specialty is unknown
     DO put it in "Map source values". It does not count
   ELSE
     DO set its amount = {company share}
@@ -86,16 +84,16 @@ REPEAT for each patient and date with a room line
 GO TO PART E
 
 PART D: IS THE LINE IN THE LIMIT?
-IF its service code is in the exclusion list of its group, the code is
-   Approved, and the service date is between its first and last day
+IF its insurer and service code are in the exclusion list, and the column
+   of its department (OPD, ER, INP or ICU) says Yes
   DO mark the line "Not in limit", with the category as the reason
 ELSE IF the group is INP or ICU, the category is Medication, and
    the unit price is above {500}
   DO mark the line "Not in limit", reason "Medication above 500"
 ELSE
   DO let it count
-For the history: an approved code counts on every date of the {3}
-months, also before its first or after its last day.
+The list has no dates. The same check runs for this month and for the {3}
+months of history, so the line leaves the actual and the target.
 
 PART E: THE MONTH UNTIL NOW
 REPEAT for each group: OPD and ER, INP, ICU

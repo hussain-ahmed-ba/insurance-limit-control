@@ -37,7 +37,7 @@
     const other = load.lines.find(l => !load.months.includes(monthOf(l.service_date)));
     if (other) return { ...old, reason: `A line of ${monthOf(other.service_date)} is in the load, but that month was not asked for` };
     const now = [...load.months].sort().pop(), size = lines => {
-      const l = lines.filter(x => monthOf(x.service_date) === now && x.line_status !== 'Cancelled' && x.billed !== false);
+      const l = lines.filter(x => monthOf(x.service_date) === now && x.line_status !== 'Cancelled');
       return { patients: new Set(l.map(x => x.patient_id)).size, charge: l.reduce((t, x) => t + x[settings.amount_that_counts], 0) };
     };
     const a = size(saved), b = size(load.lines);
@@ -58,22 +58,19 @@
   /* ---------- 2. The lines ---------- */
 
   const UNITS = ['OPD', 'ER', 'INP', 'ICU'];
-  const codeKey = (group, code) => (group === 'OPD' ? 'OPD|' : 'INP|') + code;
+  /* Capital letters, small letters and spaces around a text are the same */
+  const same = text => String(text ?? '').trim().toUpperCase();
+  const yes = v => v === true || v === 'Yes';
 
-  /* Only Approved codes. The list can have thousands of codes, so it is put in a Map once. */
-  function codeIndex(codes) {
-    const m = new Map();
-    for (const c of codes) if (c.state === 'Approved') { const k = codeKey(c.limit_group, c.code); m.has(k) ? m.get(k).push(c) : m.set(k, [c]); }
-    return m;
-  }
+  /* codes = the rows of Exclusion code. The list has thousands of codes, so it is put in a Map once. */
+  const codeIndex = codes => new Map(codes.map(c => [same(c.insurer) + '|' + same(c.service_code), c]));
 
-  /* Why is this line not in the limit? Empty = it counts. By code, never by words in a name.
-     anyDate = for the 3 months of history: an approved code counts there too, also when it starts later.
+  /* Why is this line not in the limit? Empty = it counts. By insurer and code, never by words in a name.
+     The column of the department decides: excluded_opd, excluded_er, excluded_inp or excluded_icu. It has no dates, so it counts for every month.
      Card: Not in limit */
-  function exclusionReason(line, index, settings, anyDate) {
-    const hit = (index.get(codeKey(line.group, line.service_code)) || [])
-      .find(c => anyDate || c.valid_from <= line.service_date && (!c.valid_to || line.service_date <= c.valid_to));
-    if (hit) return hit.category;
+  function exclusionReason(line, index, settings) {
+    const c = index.get(same(line.account || line.contractor) + '|' + same(line.service_code));
+    if (c && yes(c['excluded_' + line.department.toLowerCase()])) return c.category || 'No category';
     if (line.group !== 'OPD' && line.category === 'Medication' && line.unit_price > settings.medication_price)
       return `Medication above SAR ${settings.medication_price.toLocaleString('en-US')} a unit`;
     return '';
@@ -89,12 +86,12 @@
 
   /* accounts = Map contractor → account (screen "Map source values"). Bupa and Bupa Aramco are one account, so a patient with both counts once.
      Makes the lines ready. Each line gets: account, group, amount (what counts), reason (why it is not in the limit) and night (1 or 0).
-     Not counted: cancelled lines, lines that are not billed yet, and lines with an unknown contractor, department or specialty.
+     Every line that Dotcare sends is done and billed. Not counted: cancelled lines, and lines with an unknown contractor, department or specialty.
      Give all months together: a room line of 30 December with 4 nights also has nights in January.
      credit = a line with a minus. It lowers the charge, but it is no visit: no patient, no day visited, no service, no night.
-     Cards: Eligible charge, Not billed yet, Nights */
-  function prepare(lines, { codes = [], settings, anyDate = false, accounts = null }) {
-    const index = codeIndex(codes), out = { lines: [], not_billed: [], waiting: [] }, slept = new Map();
+     Cards: Eligible charge, Nights */
+  function prepare(lines, { codes = [], settings, accounts = null }) {
+    const index = codeIndex(codes), out = { lines: [], waiting: [] }, slept = new Map();
     let list = lines;
     if (lines.some(l => l.line_id)) {               /* the same line ID twice: the last one wins */
       const m = new Map(); lines.forEach((l, i) => m.set(l.line_id || '#' + i, l)); list = [...m.values()];
@@ -106,9 +103,8 @@
       for (let i = 0; i < n; i++) {
         const l = { ...line, doctor: line.doctor || 'Unknown doctor', account: accounts ? accounts.get(line.contractor) : line.contractor, amount: line[settings.amount_that_counts] / n, group: groupOf(line), night: 0, reason: '', credit: line.quantity < 0 || line[settings.amount_that_counts] < 0 };
         if (n > 1) { l.quantity = 1; l.service_date = addDays(line.service_date, i); }
-        if (line.billed === false) { out.not_billed.push(l); continue; }
         if (!UNITS.includes(l.department) || !l.specialty || accounts && !l.account) { out.waiting.push(l); continue; }
-        l.reason = exclusionReason(l, index, settings, anyDate);
+        l.reason = exclusionReason(l, index, settings);
         if (l.room_class && !l.credit && (l.group === 'INP' || l.group === 'ICU')) {
           const k = l.patient_id + '|' + l.service_date, o = slept.get(k);
           if (!o || (l.service_time || '') >= (o.service_time || '')) slept.set(k, l);      /* by time, not by the order in the load */
@@ -270,7 +266,7 @@
   const pathOf = (l, level) => [l.department, l.specialty, l.doctor].slice(0, level + 1).join(PATH);
 
   /* One month: patients and counted charge of the total, each department, specialty and doctor.
-     Prepare the lines with anyDate, so that approved codes count for all months. Card: Normal average */
+     An exclusion code counts in every month. Card: Normal average */
   function monthlyResult(lines, month) {
     const m = new Map(), add = (level, path, l) => {
       let x = m.get(path); if (!x) m.set(path, x = { month, level, path, who: new Set(), counted: 0, excluded: 0 });
@@ -291,7 +287,7 @@
 
   /* The average of one department, specialty or doctor in each month. OPD and ER.
      key = 'department', 'specialty' or 'doctor'. months = ['2026-10', …]. A patient counts once in each month.
-     Lines of the full months: prepared with anyDate, as for the normal average. Card: Monthly trend */
+     Lines of the full months, as for the normal average. Card: Monthly trend */
   function trend(lines, key, item, months) {
     const own = lines.filter(l => l.group === 'OPD' && l[key] === item);
     return months.map(month => {
@@ -435,7 +431,7 @@
 
   /* ---------- 9. Everything the rules can check, for one limit group and one load ----------
      month_lines = prepared lines of this month until today, with the part of today that is loaded. full_day = the last full day.
-     past_lines = prepared lines of the last {3} full months (anyDate). past = history() of them.
+     past_lines = prepared lines of the last {3} full months. past = history() of them.
      last_month = { new_a_day, charge_a_day, same_day_patients, medication_share }.
      campaigns_open = Map specialty → yes or no. review_months = Map doctor → months.
      stop = the reason why no rule may run. A figure that is not known is null, and a check on it is never true. */

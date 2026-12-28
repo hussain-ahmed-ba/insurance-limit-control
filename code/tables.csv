@@ -16,40 +16,36 @@ Load run,load_run_v2,New,Try number,try_no,Whole number,Yes,,App,1
 Load run,load_run_v2,New,Reason,reason,Text 200,"Yes, for On hold and Failed",,App,Patients fell 28%
 Load run,load_run_v2,New,Accepted by,accepted_by,Text,Only after On hold,,User,
 Load run,load_run_v2,New,note,accept_note,Text,Only after On hold,,User,
-Charge line,charge_line_v2,New,Line key,line_key,Text 60,Yes,PK = load ID + line ID. So a load that stops in the middle changes no old line,App,LD-0084-100001
-Charge line,charge_line_v2,New,Load,load_id,Text 20,Yes,→ Load run,App,LD-0084
-Charge line,charge_line_v2,New,Loaded on,loaded_on,Date and time,Yes,,App,27 Jan 2027 12:03
-Charge line,charge_line_v2,New,Line ID,line_id,Text 30,Yes,`ID`. One charge counts once,Dotcare,100001
-Charge line,charge_line_v2,New,Visit ID,visit_id,Text 30,Yes,`VisitID`. Visits a patient,Dotcare,DEMO-V0012
-Charge line,charge_line_v2,New,Patient ID,patient_id,Text 30,Yes,"`PatientCode`. Unique patients, nights",Dotcare,DEMO-P0007
-Charge line,charge_line_v2,New,Visit date,visit_date,Date and time,Yes,`VisitDate`. Check: a service is never before its visit,Dotcare,12 Jan 2027 09:00
-Charge line,charge_line_v2,New,Service date,service_at,Date and time,Yes,`ServiceDate`. Decides the day and the month. The time decides the last room of a day,Dotcare,12 Jan 2027 09:40
-Charge line,charge_line_v2,New,Discharge date,discharge_date,Date and time,No,`PhysicianDischargeDate`. Check: no room night after the discharge,Dotcare,
-Charge line,charge_line_v2,New,Contractor ID,contractor_id,Whole number,Yes,`ContractorID`. Check of the contractor,Dotcare,9
-Charge line,charge_line_v2,New,Contractor,contractor,Text 100,Yes,`ContractorEnName`. Finds the account,Dotcare,Bupa
-Charge line,charge_line_v2,New,Hospital,hospital,Whole number,Yes,`EntityID`. Finds the business unit. To confirm,Dotcare,7
-Charge line,charge_line_v2,New,Visit class,visit_class,Whole number,Yes,"`VisitClassificationID`. OPD, ER or inpatient",Dotcare,1
-Charge line,charge_line_v2,New,Room class,room_class,Text 60,No,`RoomClassEnName`. ICU or INP. To confirm,Dotcare,ICU
-Charge line,charge_line_v2,New,Specialty,specialty,Text 100,Yes,`Mainevisit`. Main Visit Specialty. The specialty of every service of the visit,Dotcare,Orthopedics
-Charge line,charge_line_v2,New,Doctor,doctor,Text 100,Yes,"`VisitDoctorName`. The doctor of a charge. PLACEHOLDER: the decision is the doctor who ORDERED the service, and no such column was seen. To confirm",Dotcare,Dr B
-Charge line,charge_line_v2,New,Service code,service_code,Text 30,Yes,"`ProductCode`. Exclusion codes, service rows",Dotcare,DEMO-R02
-Charge line,charge_line_v2,New,Service name,service_name,Text 200,Yes,`ServiceEnName`. Name on the screen,Dotcare,MRI
-Charge line,charge_line_v2,New,Service code of the insurer,insurer_code,Text 30,No,"`ProductContractorCode`. Exclusion codes, if the list of the insurer has these codes. To confirm",Dotcare,DEMO-B02
-Charge line,charge_line_v2,New,Category,category,Text 60,Yes,"`ProductClassification`. Charge by type, medication, room lines",Dotcare,Radiology
-Charge line,charge_line_v2,New,Quantity,quantity,Decimal,Yes,"`Quantity`. Nights of a room line, quantity of a service",Dotcare,1
-Charge line,charge_line_v2,New,Unit price,unit_price,Decimal 2,Yes,"`UnitPrice`. Medication price rule. One unit, before discount",Dotcare,"1,600.00"
-Charge line,charge_line_v2,New,Net amount,net_amount,Decimal 2,Yes,"`Price`. Second choice of the amount that counts. The whole line, after discount",Dotcare,"1,040.00"
-Charge line,charge_line_v2,New,Company share,company_share,Decimal 2,Yes,`CompanyShare`. The revenue: the amount that counts,Dotcare,"1,040.00"
-Charge line,charge_line_v2,New,Patient share,patient_share,Decimal 2,Yes,`PatientShare`. Check: net amount = company share + patient share,Dotcare,0.00
-Charge line,charge_line_v2,New,Tax,tax_amount,Decimal 2,No,`CompanyTaxAmount`. Check: tax is not inside the company share,Dotcare,156.00
-Charge line,charge_line_v2,New,Package ID,package_id,Text 30,No,`ServicePackageID`. Package stays,Dotcare,
-Charge line,charge_line_v2,New,Package role,package_role,Text 30,No,"`PackageRole`. Package stays. ""Standalone"" = no package",Dotcare,Standalone
-Charge line,charge_line_v2,New,Diagnosis,diagnosis,"Text 2,000",No,"`AllDiagnoses`. Rows by diagnosis. One text, without a code. To confirm",Dotcare,Knee pain
-Charge line,charge_line_v2,New,Line check,line_check,Text 60,Yes,"`PriceInvalidReason`. Only ""Valid Transaction"" counts. To confirm",Dotcare,Valid Transaction
-Charge line,charge_line_v2,New,Is paid,is_paid,Text 10,No,`IsPaid`. Billed or not. To confirm,Dotcare,No
-Charge line,charge_line_v2,New,Invoice number,doc_number,Text 30,No,`DocNumber`. Billed or not. To confirm,Dotcare,
-Charge line,charge_line_v2,New,Statement,statement,Text 10,No,`Statement`. Billed or not. To confirm,Dotcare,No
-Specialty,specialty_v2,Changes,Name,specialty,Text 100,Yes,PK. The same name as in Charge line,Dotcare,Orthopedics
+Service Line,service_line_v2,New,Line key,line_key,Text 60,Yes,PK = load ID + line ID. So a load that stops in the middle changes no old line,App,LD-0084-100001
+Service Line,service_line_v2,New,Load,load_id,Text 20,Yes,→ Load run,App,LD-0084
+Service Line,service_line_v2,New,Loaded on,loaded_on,Date and time,Yes,,App,27 Jan 2027 12:03
+Service Line,service_line_v2,New,Line ID,line_id,Text 30,Yes,`ID`. One charge counts once,Dotcare,100001
+Service Line,service_line_v2,New,Visit ID,visit_id,Text 30,Yes,"`VisitID`. Visits a patient, package stays",Dotcare,DEMO-V0012
+Service Line,service_line_v2,New,Patient ID,patient_id,Text 30,Yes,"`PatientCode`. Unique patients, nights",Dotcare,DEMO-P0007
+Service Line,service_line_v2,New,Visit date,visit_date,Date and time,Yes,`VisitDate`. Check: a service is never before its visit,Dotcare,12 Jan 2027 09:00
+Service Line,service_line_v2,New,Service date,service_at,Date and time,Yes,`ServiceDate`. Decides the day and the month. The time decides the last room of a day,Dotcare,12 Jan 2027 09:40
+Service Line,service_line_v2,New,Discharge date,discharge_date,Date and time,No,`PhysicianDischargeDate`. Check: no room night after the discharge,Dotcare,
+Service Line,service_line_v2,New,Contractor,contractor,Text 100,Yes,`ContractorEnName`. Finds the account and the insurer,Dotcare,Bupa
+Service Line,service_line_v2,New,Contractor client,client_name,Text 200,No,`ContractorClientEnName`. Saved only. No figure uses it,Dotcare,DEMO client
+Service Line,service_line_v2,New,Hospital,hospital,Whole number,Yes,`EntityID`. Finds the business unit. To confirm,Dotcare,7
+Service Line,service_line_v2,New,Visit class,visit_class,Text 60,Yes,"`VisitClassification`. OPD, ER or inpatient, as a text. To confirm",Dotcare,DEMO OPD
+Service Line,service_line_v2,New,Room class,room_class,Text 60,No,`RoomClassEnName`. ICU or INP. To confirm,Dotcare,ICU
+Service Line,service_line_v2,New,Main Visit Specialty,specialty,Text 100,Yes,`Mainevisit`. Main Visit Specialty. The specialty of every service of the visit,Dotcare,Orthopedics
+Service Line,service_line_v2,New,Specialty of the service,service_specialty,Text 100,No,`SpecialtyEnName`. Saved only. The figures use Main Visit Specialty,Dotcare,Radiology
+Service Line,service_line_v2,New,Visit doctor,visit_doctor,Text 100,OPD and ER: yes,`VisitDoctorName`. The doctor of a charge in OPD and ER,Dotcare,Dr B
+Service Line,service_line_v2,New,Admitted doctor,admitted_doctor,Text 100,INP and ICU: yes,`AdmittedDoctorEnName`. The doctor of a charge in INP and ICU,Dotcare,Dr C
+Service Line,service_line_v2,New,Service ID,service_id,Text 30,No,`ServiceID`. Saved only. The number of the service in Dotcare,Dotcare,5001
+Service Line,service_line_v2,New,Service code,service_code,Text 50,Yes,"`ProductCode`. Exclusion codes, service rows",Dotcare,DEMO-R02
+Service Line,service_line_v2,New,Service name,service_name,Text 200,Yes,`ServiceEnName`. Name on the screen,Dotcare,MRI
+Service Line,service_line_v2,New,Service code of the insurer,insurer_code,Text 50,No,`ProductContractorCode`. Saved only. Needed if the exclusion list has the codes of the insurer,Dotcare,DEMO-B02
+Service Line,service_line_v2,New,Service name of the insurer,insurer_service_name,Text 200,No,`ProductContractorEnName`. Saved only. Name of the service at the insurer,Dotcare,MRI
+Service Line,service_line_v2,New,Category,category,Text 60,Yes,"`ProductClassification`. Charge by type, medication, room nights. To confirm",Dotcare,Radiology
+Service Line,service_line_v2,New,Quantity,quantity,Decimal,Yes,"`Quantity`. Nights of a room line, quantity of a service",Dotcare,1
+Service Line,service_line_v2,New,Unit price,unit_price,Decimal 2,Yes,`UnitPrice`. Medication price rule in INP and ICU. One unit,Dotcare,"1,600.00"
+Service Line,service_line_v2,New,Company share,company_share,Decimal 2,Yes,`CompanyShare`. The amount that counts. The whole line,Dotcare,"1,040.00"
+Service Line,service_line_v2,New,Package ID,package_id,Text 30,No,"`ServicePackageID`. Package stays, only in INP and ICU",Dotcare,
+Service Line,service_line_v2,New,Diagnosis,diagnosis,"Text 2,000",No,"`AllDiagnoses`. Rows by diagnosis. One text, without a code",Dotcare,Knee pain
+Specialty,specialty_v2,Changes,Name,specialty,Text 100,Yes,PK. The same name as in Service Line,Dotcare,Orthopedics
 Specialty,specialty_v2,Changes,Open to campaigns,campaign_open,Yes or no,Yes,New,User,Yes
 Account,account_v2,Same,Account ID,account_id,Text 20,Yes,PK,App,bupa
 Account,account_v2,Same,Account name,account_name,Text 100,Yes,,User,Bupa
@@ -109,16 +105,14 @@ Limit rule,limit_rule_v2,Changes,Patients or nights needed,min_count,Whole numbe
 Limit rule,limit_rule_v2,Changes,"Busy day above, %",busy_day_above,Whole number,Yes,,User,120
 Limit rule,limit_rule_v2,Changes,Valid from,valid_from,Date,From: yes,Two rules of one group never cover the same day,User,
 Limit rule,limit_rule_v2,Changes,valid to,valid_to,Date,From: yes,Two rules of one group never cover the same day,User,
-Exclusion code,exclusion_code_v2,New,Exclusion ID,exclusion_id,Text 10,Yes,PK,App,EX-001
-Exclusion code,exclusion_code_v2,New,Insurer,insurer,Text 20,Yes,RULE-12. The page gives only the codes of this insurer to the calculation,User,Bupa
-Exclusion code,exclusion_code_v2,New,Limit group,limit_group,"Choice: OPD and ER, INP and ICU",Yes,In the code: OPD or INP,User,OPD and ER
-Exclusion code,exclusion_code_v2,New,Code,code,Text 30,Yes,→ Service,User,DEMO-H01
-Exclusion code,exclusion_code_v2,New,Category,category,Text 60,Yes,Shown as the reason,User,Chemotherapy
-Exclusion code,exclusion_code_v2,New,Valid from,valid_from,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
-Exclusion code,exclusion_code_v2,New,valid to,valid_to,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
-Exclusion code,exclusion_code_v2,New,State,state,"Choice: Proposed, Approved, Ended, Rejected",Yes,Only Approved counts,App,Approved
-Exclusion code,exclusion_code_v2,New,Added by,added_by,Text 50,Added by: yes,Two different Admins,App,
-Exclusion code,exclusion_code_v2,New,approved by,approved_by,Text 50,Added by: yes,Two different Admins,App,
+Exclusion code,exclusion_code_v2,New,Insurer,insurer,Text 100,Yes,"PK with 2. → Account, by its name",User,Bupa
+Exclusion code,exclusion_code_v2,New,Service code,service_code,Text 50,Yes,PK with 1. Compared with Product Code of Service Line,User,DEMO-R02
+Exclusion code,exclusion_code_v2,New,Service name,service_name,Text 200,Yes,Only to read. Never used to match,User,MRI
+Exclusion code,exclusion_code_v2,New,Category,category,Text 60,Yes,Shown as the reason,User,MRI
+Exclusion code,exclusion_code_v2,New,Excluded in OPD,excluded_opd,Yes or no,Yes,Yes = not in the limit in OPD,User,No
+Exclusion code,exclusion_code_v2,New,Excluded in ER,excluded_er,Yes or no,Yes,Yes = not in the limit in ER,User,No
+Exclusion code,exclusion_code_v2,New,Excluded in INP,excluded_inp,Yes or no,Yes,Yes = not in the limit in INP,User,Yes
+Exclusion code,exclusion_code_v2,New,Excluded in ICU,excluded_icu,Yes or no,Yes,Yes = not in the limit in ICU,User,Yes
 Action,action_v2,Changes,Action ID,action_id,Text 10,Yes,PK,App,ACT-1001
 Action,action_v2,Changes,Source,source,"Choice: Rule, Person",Yes,Later also AI,App,Rule
 Action,action_v2,Changes,Rule,rule_id,"Text 10, whole number",Only for a rule,"→ Scenario rule, Rule action",App,

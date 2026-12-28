@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 6. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 7. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -12,8 +12,8 @@ The insurer pays up to a limit for each patient, as an **average of the month**.
 
 | | The app today | The new app |
 |---|---|---|
-| Data | Ready figures come from SQL, once a day | The app keeps its own charge lines from Dotcare, 3 times a day, and calculates every figure itself |
-| What counts | The company share of everything | The company share, only when done and billed, without the items that are not in the limit |
+| Data | Ready figures come from SQL, once a day | The app keeps its own service lines from Dotcare, 3 times a day, and calculates every figure itself |
+| What counts | The company share of everything | The company share, without the items that are not in the limit |
 | Target | One limit for everybody | Each department, specialty and doctor has its own target. The app calculates it. All together always give the limit |
 | Finding the problem | A person looks for it | The app shows which specialties drive the gap |
 | Actions | A person writes each one by hand | Rules of an Admin make the task. It goes out at once, or Insurance approves it |
@@ -28,8 +28,8 @@ The idea changed several times. If you find an older file or remember an older t
 
 | Before | Now | Why |
 |---|---|---|
-| Net amount before patient share | **Company share.** A service of 1,000 with 10% patient share counts as 900. It is a setting | The insurer pays only its share |
-| Figures from SQL and BI | Own charge lines from the Dotcare API. BI is only a check outside the app | The app must calculate targets itself |
+| Net amount before patient share | **Company share.** A service of 1,000 with 10% patient share counts as 900. For now there is no other choice | The insurer pays only its share |
+| Figures from SQL and BI | Own service lines from the Dotcare API. BI is only a check outside the app | The app must calculate targets itself |
 | Own limits for a specialty, typed by hand | **Targets that the app calculates by weight** | The mix of patients changes every day |
 | Bupa and Bupa Aramco apart | One account, one limit | It is the same contract |
 | AI makes the actions | **Fixed rules in the app.** AI perhaps later | The rules are clear enough |
@@ -41,7 +41,7 @@ The idea changed several times. If you find an older file or remember an older t
 
 ## 3. The data: three flows
 
-**Business.** The app gets the charge lines itself.
+**Business.** The app gets the service lines itself.
 
 | Flow | When | What it does |
 |---|---|---|
@@ -52,7 +52,7 @@ The idea changed several times. If you find an older file or remember an older t
 Why replace, and not add? When the month is replaced, late, changed and cancelled charges are right without extra work, and nothing counts twice.
 
 **Technical.**
-- Tables: Load run, Charge line. Functions: `fromApi` and `toLine` in `columns.js`, `applyLoad` in `engine.js`.
+- Tables: Load run, Service Line. Functions: `fromApi` and `toLine` in `columns.js`, `applyLoad` in `engine.js`.
 - **From which column each figure is made: `reference/COLUMNS.md`.** Read it before you build a table.
 - **No calculated figure is saved.** The page reads the raw rows and calculates each time it opens. Tables with results would need a refresh all the time.
 - States of a load: Waiting, Running, Complete, On hold, Failed. People see new figures only when it is **Complete**. "Complete" is written last.
@@ -68,7 +68,7 @@ Detail: `reference/CALCULATION-FLOW.md` parts A to C, `reference/DATA.md` parts 
 
 | Figure | Equation | Example | Function |
 |---|---|---|---|
-| Counted charge | Company share of done and billed lines − items not in the limit | 125,000 − 15,000 = 110,000 | `prepare`, `totals` |
+| Counted charge | Company share of all lines from Dotcare − items not in the limit | 125,000 − 15,000 = 110,000 | `prepare`, `totals` |
 | Unique patients | Each patient once in the month. **Never add up** the patients of rows | 100 | `totals` |
 | Average | Counted charge ÷ patients | 110,000 ÷ 100 = 1,100 | `summary` |
 | Limit total | Patients × limit | 100 × 1,150 = 115,000 | `summary` |
@@ -79,9 +79,17 @@ Detail: `reference/CALCULATION-FLOW.md` parts A to C, `reference/DATA.md` parts 
 - All percentages and days come from the limit rule or from System settings. None is typed in the code.
 - The **exact** figure decides. 99.996% shows as 100.00% and is still Warning.
 - Fewer than 50 patients: "Not enough data". Fewer than 10 in a row: no status for this row.
-- A charge that is done but not billed shows apart, as "Not billed yet".
+- Every line that Dotcare sends is done and billed. The app does not check it.
+- The doctor of a charge: OPD and ER = the doctor of the visit. INP and ICU = the admitted doctor.
 
-**What is not in the limit.** An Admin adds codes in Settings > Exclusions, and a second person approves them. The app compares **codes, never words in a name**. A patient who came only for an excluded item still counts as a patient. For INP and ICU, medication with a unit price above 500 is not in the limit: 500.00 counts, 500.01 does not. Function: `exclusionReason`. The list of codes and categories comes from Insurance. It is not in this folder.
+**What is not in the limit.** One table, Exclusion code, with 8 columns, the same as the list of Insurance:
+
+| Insurer | Service code | Service name | Category | Excluded in OPD | Excluded in ER | Excluded in INP | Excluded in ICU |
+|---|---|---|---|---|---|---|---|
+| Bupa | DEMO-R02 | MRI | MRI | No | No | Yes | Yes |
+| Bupa | DEMO-H01 | Chemotherapy drug (demo) | Chemotherapy | Yes | Yes | No | No |
+
+A line is not in the limit when its insurer and Product Code are in the table, and the column of its department says Yes. So this MRI counts in OPD, and not in INP. There are no dates and no approval: a change counts at once, for all months. The Activity log keeps who changed what. The app compares **codes, never words in a name**. A patient who came only for an excluded item still counts as a patient. For INP and ICU, medication with a unit price above 500 is not in the limit: 500.00 counts, 500.01 does not. Function: `exclusionReason`. The list of codes and categories comes from Insurance. It is not in this folder.
 
 **INP and ICU.** The limit is for a night, not for a patient. One room line for one date is one night. A stay in both units is split by date. Specialties, doctors and services show charge and share only, because a night belongs to the whole stay. They have no target yet.
 
@@ -203,13 +211,13 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 
 | Screen | What changes |
 |---|---|
-| Limit status | Status, cause and forecast first, the rest opens with a click. New: not in the limit, not billed yet, what drives the gap, allowed a day |
+| Limit status | Status, cause and forecast first, the rest opens with a click. New: not in the limit, what drives the gap, allowed a day |
 | Drill-down | Department → specialty → doctor → by diagnosis or by service. Target today, plus or minus. Filters for dates and visit type |
 | Targets | New. A bar for each department, specialty and doctor. A click on a name shows the five steps |
 | Actions | Approve one or many. A view for each team, with only its own tasks |
 | Alerts | Behind the bell. They come from the rules |
 | Settings > Scenario rules | New. The simple form |
-| Settings > Exclusions | New. Codes that are not in the limit, approved by a second person |
+| Settings > Exclusions | New. One table: the code, and Yes or No for OPD, ER, INP and ICU |
 | Settings > Limit rules | New column "Above tolerance from", tag "In force" |
 | Settings > System settings | New part "Loads", and all numbers of the app |
 | Dashboard | An icon for now. It is developed later |
@@ -224,8 +232,8 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 |---|---|
 | **Own copy, the same** | Account, Business unit, Map source values, Activity log |
 | **Own copy, with changes** | Limit rule, Specialty, Action type, Action, Alert, System setting |
-| **New** | Load run, Charge line, Exclusion code, Scenario rule, Rule action, Team, Action specialty |
-| **Left behind** | Daily result (the page calculates it), Alert subscription (scenario rules replace it), and Visit, Charge, Night stay, Doctor, Diagnosis (all in one Charge line now, proposed) |
+| **New** | Load run, Service Line, Exclusion code, Scenario rule, Rule action, Team, Action specialty |
+| **Left behind** | Daily result (the page calculates it), Alert subscription (scenario rules replace it), and Visit, Charge, Night stay, Doctor, Diagnosis (all in one Service Line now, proposed) |
 
 The daily load of today stops when the new version is accepted. To go back, open the app of today and start its load again.
 
@@ -262,7 +270,7 @@ The prototype runs the same calculation and rule files. So what you see there is
 | 7. Teams and follow-up | Answers, reminders, result check | 21, 22, 23, 36 | Phase 6 |
 | 8. Extra rules | Patient status | 24 | Phase 7 |
 
-**Why this order:** every later part uses the charge lines and the counted charge. If phase 1 or 2 is wrong, every target, task and message after it is wrong too. Phase 5 does not wait for 3 and 4, except change 11, which needs the targets of phase 4.
+**Why this order:** every later part uses the service lines and the counted charge. If phase 1 or 2 is wrong, every target, task and message after it is wrong too. Phase 5 does not wait for 3 and 4, except change 11, which needs the targets of phase 4.
 
 Each phase has a list "Done when" in `reference/PLAN.md`. Hussain tests each phase against the prototype before the next one starts.
 
@@ -274,9 +282,8 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | --- | --- | --- | --- | --- | --- |
 | 1 | Counted charge | The app adds up the company share of everything. | Still the company share, but the excluded items are taken out. | engine.js: totals, summary | 2 |
 | 2 | Not in limit | Everything is counted, also chemotherapy. | Excluded items are taken out of the counted charge. They stay visible as "Not in limit". The patient still counts. | engine.js: exclusionReason, totals | 3 |
-| 3 | Amount that counts | Fixed: company share. | A setting with two choices: company share (now), or the net amount before patient share. | engine.js: prepare | 2 |
 | 4 | Three levels, all read from the limit rule | OPD and ER warn from 80%. A status needs only 1 patient. | Warning from 90%, Over limit from 100%, Above tolerance from 120%. A status needs 50 patients, and 10 for a row in the Drill-down. | engine.js: status | 2 |
-| 5 | Note: Chemotherapy not yet excluded | No note. | The note shows until the chemotherapy codes are approved. After that, the app calculates the month again from day 1. | engine.js: exclusionReason | 3 |
+| 5 | Note: Chemotherapy not yet excluded | No note. | The note shows while no code is Yes for OPD or ER. After that, the app calculates all months again. | engine.js: exclusionReason | 3 |
 | 6 | Note: Data is late | Old figures look like new ones. | If a load fails, also after one more try, or does not finish within 2 hours, a note shows the date of the last figures. Rules make no suggestions until a load works. | engine.js: applyLoad | 1 |
 | 7 | Allowed a day, and the smallest loss | When nothing is left, the app says "None left". | It says SAR 0 and shows the smallest loss still possible. | engine.js: project | 5 |
 | 8 | Highest average per new patient | Not on the screen. | It shows how much each new patient may cost on average until the month ends. The rows "Expected patients" and "Expected charge" show what it is made of. | engine.js: project | 5 |
@@ -287,7 +294,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 13 | The care sentence | Missing on the screens seen on 27 Dec. | It shows on Limit status, Drill-down, Targets, Alerts and Actions. | – | 2 |
 | 14 | Target today in the Drill-down | Every specialty and doctor is compared with 1,150. | You can start from the department: OPD or ER, then specialty, then doctor. Each one shows its target today, plus or minus, and the result against its own normal. | engine.js: targets, targetOf | 4 |
 | 15 | Targets, calculated by weight | Does not exist. | Each department, specialty and doctor gets a target. The app calculates it from the patients so far and the average of the last 3 full months. All targets together are always the Bupa limit. Nobody types a target. | engine.js: split, targets | 4 |
-| 16 | Settings > Exclusions | Does not exist. | One screen for service codes and medication codes. An Admin adds or imports codes. A second person approves them. Only approved codes count. | engine.js: codeIndex, exclusionReason | 3 |
+| 16 | Settings > Exclusions | Does not exist. | One table for service and medication codes: insurer, service code, service name, category, and Yes or No for OPD, ER, INP and ICU. An Admin adds, changes or imports codes. A change counts at once, for all months. | engine.js: codeIndex, exclusionReason | 3 |
 | 17 | Medication price rule, INP and ICU only | All medication is counted. | Inpatient medication with a unit price above 500 is not in the limit. | engine.js: exclusionReason | 3 |
 | 18 | Settings > Scenario rules: the simple form | Does not exist. | A rule is one page: WHEN, THEN, CHECK. WHEN has three lines: the status of the account, a specialty or doctor above its target, and few patients. The Admin ticks the lines that must be true. A specialty or doctor is compared with its target by a percent, or with an average in SAR that the Admin writes. THEN has one line for each action or alert. CHECK shows what the rule does with the latest figures, before it is switched on. | rules.js: checkRule, tasksOf, runRules, problemOf | 6 |
 | 19 | Actions to approve | A person must find the problem and add the action. | The rules run after every load and after a change by an Admin. The app suggests the action and says why. Insurance ticks one or many, or "Select all", then "Approve and send". One question first, then all go out at once. The old step "list, then Send all" is gone. | rules.js: runRules | 6 |
@@ -297,7 +304,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 23 | Did the action work? | Average before and after are shown, but nobody decides. | 7 days after Done, the app compares the expected month-end average before and after: Improved or No improvement. When the month has ended, it uses the final average. | engine.js: expectedAverage, resultOf | 7 |
 | 24 | Doctor review status of a patient | Does not exist. | A read-only column with the status from the doctor system. It stays off until Insurance gives the amount. | – | 8 |
 | 25 | INP and ICU limits for now | An older limit a night. | INP 5,000 and ICU 6,200 a night, for now. | checks.js: problemOfLimitRule, limitRuleRows | 2 |
-| 28 | Three data flows, from Dotcare | A Dataflow brings the figures from SQL, once a day. | The app keeps its own charge lines, and the page calculates everything from them. Flow 1 loads 3 months of history once. Flow 2 loads this month and last month, 3 times a day. Flow 3 moves the 3 months on day 1 of each month. | engine.js: applyLoad, prepare | 1 |
+| 28 | Three data flows, from Dotcare | A Dataflow brings the figures from SQL, once a day. | The app keeps its own service lines, and the page calculates everything from them. Flow 1 loads 3 months of history once. Flow 2 loads this month and last month, 3 times a day. Flow 3 moves the 3 months on day 1 of each month. | engine.js: applyLoad, prepare | 1 |
 | 29 | Checks of a load | A wrong load is visible to everybody at once. | When the patients or the charge of the month fall more than 20%, the load waits. An Admin accepts it with a note, or loads again. Until then the old figures stay. | engine.js: applyLoad | 1 |
 | 30 | Late and cancelled charges: a load replaces the months | Nobody sees when an old day changes. | Dotcare sends no line ID. So each load gets all charges of this month and last month again, and replaces them. Late, changed and cancelled charges are right without extra work. A late charge goes to the month of its service date. Past days stay as they were shown. | engine.js: applyLoad, prepare | 1 |
 | 31 | New month and weights | Does not exist. | On 1 February the weights come from November, December and January. October stays saved. The table shows the old and the new weights. | engine.js: monthlyResult, history | 1 |
@@ -307,7 +314,6 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 35 | Packages and one-day cases | Not shown apart. | Inpatient packages and one-day cases show in their own table, with cases and amount. They have no limit. | engine.js: groupOf, outsideRate | 3 |
 | 36 | Patient list for two teams | Does not exist. | CRM and the Contact Center open the list from their own task: patient IDs only. | – | 7 |
 | 37 | Bupa and Bupa Aramco are one account | A name that is not known is left out. | Each name of the insurer is mapped to an account. "BUPA" and "BUPA ARAMCO" are both the account bupa, with one limit. A patient with both counts once. | engine.js: prepare (accounts) | 1 |
-| 38 | Not billed yet | Not shown. | A charge that is done but not billed does not count. Its amount shows under the counted charge. | engine.js: prepare | 2 |
 | 39 | Usual charge of an invited patient | Not on the screen. | The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. In a campaign task, a specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
 | 40 | The page calculates. Nothing calculated is saved | The figures come ready from SQL. | Each page reads the raw lines and calculates every figure. Only the raw lines, the settings, the alerts and the tasks are saved. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save a task or a rule. | engine.js: pageIsOld, applyLoad | 1 |
 | 41 | Day by day, from the charge lines | The days come from SQL. | The page makes each day from the lines, with a mark on a busy day: more than 120% of the patients of a normal day. | engine.js: dayByDay | 5 |
@@ -325,13 +331,29 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | Old limit of 1,000 | Some actions still show it. Always read the limit from the rule of that date. |
 | Amounts in alert messages | A team that may not see amounts must not get them in an email or Teams message. |
 
+**The new Drill-down with target columns: five corrections**
+
+The equation of the target is right. These five points are not right yet.
+
+| # | What we saw | What it must be |
+|---|---|---|
+| 1 | Nothing is taken out | Take the excluded lines out of **both** sides: the charge of this month, and the past months that make the target. Example: 2,000 a patient, and 1,000 of it is chemotherapy. The actual is 1,000. If only the actual changes, the target of every specialty is wrong |
+| 2 | – | Read **all** rows of the exclusion list. Dataverse gives 5,000 at a time, and the list has more. Codes are missing without an error |
+| 3 | – | Medication above SAR 500 for one unit in INP and ICU is a setting, not a code. It needs the column Unit Price: 500.00 counts, 500.01 does not |
+| 4 | All hospitals together. The normal average uses September and October only | Only AHJ, by Entity ID. The normal average uses the last 3 **full** months: in December these are September, October and November |
+| 5 | The status compares with the limit, and starts from 1 patient | The status of a specialty or doctor compares with its **target**, and starts from 10 patients |
+
+**Also missing in the table Service Line (export of 28 Dec):** Unit Price is empty in almost all rows, and Service Package ID in all rows. Without them the medication rule and the package stays cannot work. The months must be complete too: the normal average needs 3 full months.
+
+**Import the exclusion list:** Service code is a text, never a number, so "0012" stays "0012". Columns of the file that are not in the table are left out. After the import, compare the number of rows with the file.
+
 ## 13. Questions for you
 
-**About Dotcare.** Hussain asks IT and the claims team. The list, and what the code does until then, is in `reference/COLUMNS.md` part 7. The first question: which column means "done and billed"?
+**About Dotcare.** Hussain asks IT and the claims team. The list, and what the code does until then, is in `reference/COLUMNS.md` part 7. The first question: which lines are room nights?
 
 **About the tables**
 
-1. Is one table Charge line, in place of Visit, Charge, Night stay, Doctor and Diagnosis, fine for you?
+1. Is one table Service Line, in place of Visit, Charge, Night stay, Doctor and Diagnosis, fine for you?
 2. Is the ending `_v2` fine?
 3. How many rows does one month have, and how long does the page need to read 4 months?
 
@@ -394,7 +416,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | The same line twice | Same action, team and "For" | Twice Networking | Networking and CRM | "Increase campaign volume" for Networking is there twice. Use one line. |
 | **Two Admins** | The second save is stopped. Read `changed_at` again just before you save | Admin B saved in between | Nobody did | Admin B saved this in the meantime. Cancel, and open it again. |
 
-**Actions, teams and exclusion codes** (`problemOfAction`, `problemOfTeam`, `problemOfExclusion`, `mayApprove`)
+**Actions, teams and exclusion codes** (`problemOfAction`, `problemOfTeam`, `problemOfExclusion`)
 
 | Field | Rule | Refused | Accepted | Message |
 |---|---|---|---|---|
@@ -402,9 +424,9 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | Name of a team | 2 letters or more, no comma, not there yet | "crm" | "Home Care" | This team is already there. |
 | Address of a team | An email address, or a link that starts with https:// | "Teams chat" | team@example.test | Write an email address, or a link that starts with https://. |
 | Manager of a team | Not empty | (empty) | Home Care manager | Write who is told when a task is late. |
-| Exclusion code | Known in Dotcare, with a category, and not twice for one group and the same days | Unknown code | Known code | DEMO-X99 is not found in Dotcare. |
-| First day of a code | Today or later. Chemotherapy: day 1 of this month | Yesterday | Today | This code cannot start in the past. Closed days keep their result. |
-| Approve a code | Another Admin, never the one who added it | The same person | Another Admin | Another Admin must approve this code. |
+| Exclusion code | 1 to 50 characters, and only once for one insurer. Small and capital letters are the same | "demo-h01" when DEMO-H01 is there | A new code | This code is already in the list: DEMO-H01, Chemotherapy drug (demo). |
+| Service name, category | Not empty. A name has 200 characters or fewer | (empty) | MRI | Choose a category. |
+| Excluded in OPD, ER, INP, ICU | Only Yes or No | Confirm | No | Write Yes or No for OPD, ER, INP and ICU. |
 
 **Tasks** (`problemOfDue`, `mayMove` in `rules.js`)
 

@@ -23,14 +23,14 @@ const small = { ...OPD, min_count: 1 };
 
 /* ---------- 2. The small test set ---------- */
 const read = f => { const [h, ...r] = fs.readFileSync(path.join(__dirname, f), 'utf8').trim().split(/\r?\n/).map(l => l.split(',')); return r.map(x => Object.fromEntries(h.map((k, i) => [k, x[i]]))); };
-const all = read('test-lines.csv').map(l => ({ ...l, quantity: +l.quantity, unit_price: +l.unit_price, net_amount: +l.net_amount, company_share: +l.company_share, billed: l.billed === 'Yes' }));
-const code = (limit_group, code, category, state = 'Approved', valid_from = '2027-01-01', valid_to = '') => ({ limit_group, code, category, state, valid_from, valid_to });
-const codes = [code('OPD', 'DEMO-H01', 'Chemotherapy'), code('OPD', 'DEMO-H02', 'Chemotherapy'), code('OPD', 'DEMO-H03', 'Chemotherapy'), code('INP', 'DEMO-R02', 'MRI'), code('INP', 'DEMO-R03', 'CT'), code('OPD', 'DEMO-M02', 'Other', 'Proposed')];
+const all = read('test-lines.csv').map(l => ({ ...l, quantity: +l.quantity, unit_price: +l.unit_price, net_amount: +l.net_amount, company_share: +l.company_share }));
+const code = (service_code, category, where, insurer = 'Bupa') => ({ insurer, service_code, service_name: 'DEMO name', category, ...Object.fromEntries(['OPD', 'ER', 'INP', 'ICU'].map(d => ['excluded_' + d.toLowerCase(), where.split(' ').includes(d)])) });
+const codes = [...['DEMO-H01', 'DEMO-H02', 'DEMO-H03'].map(c => code(c, 'Chemotherapy', 'OPD ER')), code('DEMO-R02', 'MRI', 'INP ICU'), code('DEMO-R03', 'CT', 'INP ICU'), code('DEMO-M02', 'Other', '')];
 const accounts = new Map([['BUPA', 'BUPA'], ['BUPA ARAMCO', 'BUPA']]), months = ['2026-12', '2027-01'];
 const load = n => ({ months, lines: all.filter(l => l.in_load.split(' ').includes(String(n))) });
 /* Everything that a page calculates after a load */
 function calculate(saved, date, set = S) {
-  const now = E.prepare(saved, { codes, settings: set, accounts }), past = E.prepare(saved, { codes, settings: set, accounts, anyDate: true }).lines.filter(l => E.monthOf(l.service_date) < E.monthOf(date));
+  const now = E.prepare(saved, { codes, settings: set, accounts }), past = now.lines.filter(l => E.monthOf(l.service_date) < E.monthOf(date));
   const jan = now.lines.filter(l => E.monthOf(l.service_date) === E.monthOf(date)), g = k => jan.filter(l => l.group === k), rule = k => F.limit_rules.find(r => r.limit_group === k);
   const history = E.history(['2026-10', '2026-11', '2026-12'].flatMap(m => E.monthlyResult(past, m)));
   return { now, past, jan, history, opd: g('OPD'), OPD: sum2(g('OPD'), 'OPD', OPD), INP: sum2(g('INP'), 'INP', rule('INP')), ICU: sum2(g('ICU'), 'ICU', rule('ICU')), outside: E.outsideRate(jan), targets: E.targets(g('OPD'), history, OPD, set) };
@@ -39,12 +39,12 @@ const sum2 = (l, g, rule) => E.summary(E.totals(l, g), rule);
 const start = all.filter(l => l.in_load === 'history'), one = E.applyLoad(start, load(1), S), two = E.applyLoad(one.lines, load(2), S);
 is('Load 1', one.state, 'Complete'); is('Load 2', two.state, 'Complete');
 const a = calculate(one.lines, '2027-01-26'), b = calculate(two.lines, '2027-01-26');
-/* By hand. P12 with Bupa Aramco is not a new patient. P23 (not billed), P24 (cancelled) and P28 (unknown contractor) do not count. */
+/* By hand. P12 with Bupa Aramco is not a new patient. P24 (cancelled) and P28 (unknown contractor) do not count. */
 is('Load 1: patients', a.OPD.count, 17); is('Load 1: counted charge', a.OPD.counted, 11840); is('Load 1: not in limit', a.OPD.excluded, 8440); is('Load 1: eligible', a.OPD.eligible, 20280);
 /* Load 2: one line cancelled (−200), a late charge (+120), a new patient (+480) */
 is('Load 2: patients', b.OPD.count, 18); is('Load 2: counted charge', b.OPD.counted, 12240); is('Load 2: average', b.OPD.average, 680); is('Load 2: limit total', b.OPD.limit_total, 20700); is('Load 2: room left', b.OPD.room_left, 8460);
 is('Fewer than 50 patients', b.OPD.status, 'Not enough data');
-is('Not billed yet', E.money(b.now.not_billed.reduce((t, l) => t + l.amount, 0)), 160); is('Waiting: unknown department and contractor', b.now.waiting.map(l => l.patient_id).sort(), ['P14', 'P28']);
+is('Waiting: unknown department and contractor', b.now.waiting.map(l => l.patient_id).sort(), ['P14', 'P28']);
 is('ICU nights', b.ICU.count, 2); is('ICU counted', b.ICU.counted, 9600);
 /* P15: 12, 13, 14. P16: 15, 16. P25: 20 (ward was the last room of the day), 21, 22. P26: 1 and 2 January */
 is('Ward nights', b.INP.count, 10); is('INP counted', b.INP.counted, 16640); is('INP not in limit: 500.01 and MRI', b.INP.excluded, 1680);
@@ -59,7 +59,7 @@ is('Packages', b.outside.packages, { cases: 1, amount: 9600 }); is('One-day case
   is('DR05 by diagnosis', dr('main_diagnosis').map(x => [x.item, x.counted]), [['Cough', 400], ['No diagnosis', 400]]); is('DR05 by service: the same total', dr('service_name').reduce((t, x) => t + x.counted, 0), 800);
   is('Charge by type adds up', E.money(E.byType(b.opd).reduce((t, x) => t + x.amount, 0)), b.OPD.eligible);
 }
-/* The history, by hand: 300 patients and 384,000 in Orthopedics. Chemotherapy is out, also before the code starts. */
+/* The history, by hand: 300 patients and 384,000 in Orthopedics. Chemotherapy is out of the past months too. */
 is('Normal average, Orthopedics', b.history.get('OPD › Orthopedics'), { patients: 300, counted: 384000 }); is('Normal average, Oncology', b.history.get('OPD › Oncology'), { patients: 30, counted: 7200 });
 is('A late charge of December goes to December', [a.history.get('OPD › Family Medicine'), b.history.get('OPD › Family Medicine')], [{ patients: 240, counted: 96000 }, { patients: 241, counted: 96144 }]);
 is('Two specialties, one patient', b.history.get('OPD').patients, 213 + 213 + 215);
@@ -103,9 +103,20 @@ is('89.99%', st(103488.5), 'Within limit'); is('90%', st(103500), 'Warning'); is
 is('100%', st(115000), 'Over limit'); is('119.99%', st(137988.5), 'Over limit'); is('120%', st(138000), 'Above tolerance'); is('0 patients', sum(0, 0).status, 'Not enough data'); is('49 patients', sum(49, 90000).status, 'Not enough data'); is('50 patients', sum(50, 90000).status, 'Above tolerance');
 { const l = Array.from({ length: 11500 }, () => ({ patient_id: 'P', amount: .1, reason: '' })); is('11,500 times 0.10 is exactly the limit', E.summary(E.totals(l, 'OPD'), small).status, 'Over limit'); }
 {
-  const x = p => ({ group: 'INP', category: 'Medication', service_code: 'X', unit_price: p, service_date: '2027-01-05' }); is('500.00', E.exclusionReason(x(500), new Map(), S), ''); is('500.01', E.exclusionReason(x(500.01), new Map(), S), 'Medication above SAR 500 a unit'); is('500.01 in OPD counts', E.exclusionReason({ ...x(500.01), group: 'OPD' }, new Map(), S), '');
-  const i = E.codeIndex([code('OPD', 'C', 'Other', 'Approved', '2027-01-10', '2027-01-20')]), on = d => E.exclusionReason({ group: 'OPD', service_code: 'C', service_date: d }, i, S);
-  is('A code: before, first day, last day, after', ['2027-01-09', '2027-01-10', '2027-01-20', '2027-01-21'].map(on), ['', 'Other', 'Other', '']);
+  const x = p => ({ group: 'INP', department: 'INP', contractor: 'BUPA', category: 'Medication', service_code: 'X', unit_price: p, service_date: '2027-01-05' }); is('500.00', E.exclusionReason(x(500), new Map(), S), ''); is('500.01', E.exclusionReason(x(500.01), new Map(), S), 'Medication above SAR 500 a unit'); is('500.01 in OPD counts', E.exclusionReason({ ...x(500.01), group: 'OPD', department: 'OPD' }, new Map(), S), '');
+  /* The exclusion table: insurer, code, and one Yes or No for each department */
+  const long = 'DEMO-31-CHARACTERS-LONG-CODE-XY', i = E.codeIndex([code('DEMO-A', 'CT', 'INP'), code('demo-b', 'MRI', 'OPD ER INP ICU'), code(long, 'Other', 'OPD'), code('DEMO-N', '', 'OPD'), { ...code('DEMO-Y', 'CT', ''), excluded_opd: 'Yes', excluded_er: 'No' }]);
+  const why = (service_code, department, contractor = 'BUPA') => E.exclusionReason({ service_code, department, contractor, group: E.groupOf({ department }) }, i, S);
+  is('A code: OPD no, ER no, INP yes, ICU no', ['OPD', 'ER', 'INP', 'ICU'].map(d => why('DEMO-A', d)), ['', '', 'CT', '']);
+  is('A code: small letters and a space at the end are the same', [why('DEMO-B', 'OPD'), why('Demo-b ', 'ER')], ['MRI', 'MRI']);
+  is('A code of another insurer does not count', why('DEMO-B', 'OPD', 'DEMO INSURER'), '');
+  is('A code with 31 characters, and never a part of a code', [long.length, why(long, 'OPD'), why(long.slice(0, 30), 'OPD')], [31, 'Other', '']);
+  is('No category, and Yes or No as a text from an import', [why('DEMO-N', 'OPD'), why('DEMO-Y', 'OPD'), why('DEMO-Y', 'ER')], ['No category', 'CT', '']);
+  /* Chemotherapy leaves the actual and the target, also in the months before. One patient has 1,000 + 1,000 chemotherapy, the other one 1,000 */
+  const l = (patient_id, specialty, service_code, service_date) => ({ patient_id, visit_id: patient_id + service_date, contractor: 'BUPA', department: 'OPD', specialty, doctor: specialty, service_code, category: 'C', quantity: 1, unit_price: 1000, company_share: 1000, service_date, line_status: 'Active' });
+  const ls = ['2026-12-05', '2027-01-05'].flatMap(d => [l('P1', 'A', 'DEMO-V', d), l('P1', 'A', 'DEMO-H01', d), l('P2', 'B', 'DEMO-V', d)]), s1 = { ...S, min_patients_history: 1 };
+  const row = list => { const x = E.prepare(ls, { codes: list, settings: s1 }).lines, of = m => x.filter(y => E.monthOf(y.service_date) === m), t = E.targets(of('2027-01'), E.history(E.monthlyResult(of('2026-12'), '2026-12')), OPD, s1).rows.find(r => r.level === 'Specialty' && r.item === 'A'); return [t.average, E.money(t.target_today)]; };
+  is('Chemotherapy leaves the actual and the target', [row([]), row(codes)], [[2000, 1533.33], [1000, 1150]]);
 }
 { const r = [{ ...OPD, valid_to: '2027-01-14' }, { ...OPD, limit_amount: 1200, valid_from: '2027-01-15' }]; is('The limit changes in the month', ['2027-01-14', '2027-01-15', '2026-12-31'].map(d => (E.limitRule(r, 'OPD', d) || {}).limit_amount), [1150, 1200, undefined]); }
 { /* 10 patients a day for 7 days, then 12 or 13 */
@@ -239,11 +250,11 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
     is('Running rule: the old one ends the day before, past days keep their limit', [w.change.valid_to, w.change.limit_amount, w.add.valid_from, on('2027-01-26'), on('2027-01-31'), on('2027-02-01')], ['2027-01-31', 1150, '2027-02-01', 1150, 1150, 1200]); }
   is('Only a new last day: the same rule, no second one', Object.keys(C.limitRuleRows(L({ valid_to: '2027-02-05' }), { today, old })), ['change']);
   /* Exclusion codes */
-  const known = c => /^DEMO/.test(c), codes = [{ exclusion_id: 'EX-1', code: 'DEMO-1', limit_group: 'INP', category: 'MRI', valid_from: '2027-01-01', valid_to: '', state: 'Approved', added_by: 'A' }], ex = more => C.problemOfExclusion({ code: 'DEMO-2', limit_group: 'INP', category: 'MRI', valid_from: today, valid_to: '', ...more }, { codes, known, today }) === '';
-  is('Exclusion: unknown, no category, yesterday, today, end before start', [ex({ code: 'X' }), ex({ category: '' }), ex({ valid_from: '2027-01-26' }), ex({}), ex({ valid_to: '2027-01-26' })], [false, false, false, true, false]);
-  is('Exclusion: chemotherapy starts on day 1 of the month', [today, '2027-01-01'].map(valid_from => ex({ category: 'Chemotherapy', limit_group: 'OPD', valid_from })), [false, true]);
-  is('Exclusion: the same code twice, in another group, after a rejection', [ex({ code: 'DEMO-1' }), ex({ code: 'DEMO-1', limit_group: 'OPD' }), C.problemOfExclusion({ ...codes[0], valid_from: today }, { codes: [{ ...codes[0], state: 'Rejected' }], known, today }) === ''], [false, true, true]);
-  is('Exclusion: only another person approves', ['A', 'B'].map(u => C.mayApprove(codes[0], u, known)), [false, true]);
+  const row = code('DEMO-1', 'MRI', 'INP ICU'), ex = more => C.problemOfExclusion({ ...code('DEMO-2', 'MRI', 'INP'), ...more }, { codes: [row] }) === '';
+  is('Exclusion: insurer, code, name and category are needed', [ex({}), ex({ insurer: '' }), ex({ service_code: ' ' }), ex({ service_name: '' }), ex({ category: '' })], [true, false, false, false, false]);
+  is('Exclusion: a code has up to 50 characters, a name up to 200', [ex({ service_code: 'X'.repeat(50) }), ex({ service_code: 'X'.repeat(51) }), ex({ service_name: 'X'.repeat(200) }), ex({ service_name: 'X'.repeat(201) })], [true, false, true, false]);
+  is('Exclusion: only Yes or No. "Confirm" and empty are refused', ['Yes', 'No', false, 'Confirm', '', undefined].map(excluded_opd => ex({ excluded_opd })), [true, true, true, false, false, false]);
+  is('Exclusion: the same code twice, also in small letters. Another insurer is fine, and the row itself can be saved again', [ex({ service_code: 'demo-1 ' }), ex({ service_code: 'DEMO-1', insurer: 'DEMO insurer' }), C.problemOfExclusion(row, { codes: [row], old: row }) === ''], [false, true, true]);
   /* Names, addresses, dates, two people */
   is('Action: the same name with other spaces or letters is the same', ['Review specialty charge', ' review  SPECIALTY charge ', 'Rest', 'Call the patients'].map(n => C.problemOfAction(n, F.action_types) === ''), [false, false, false, true]);
   const team = (team_name, address = 'a@b.test', manager = 'M') => C.problemOfTeam({ team_name, address, manager }, F.teams) === '';
@@ -262,37 +273,37 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
 /* ---------- 6. The columns of Dotcare (columns.js). Invented lines ---------- */
 {
   const ROOM = 'DEMO Room', T = fs.readFileSync(path.join(__dirname, 'tables.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/).slice(1).map(x => x.split(','));
-  const m = (kind, source_value, maps_to) => ({ kind, source_value, maps_to }), map = [m('Visit class', '1', 'OPD'), m('Visit class', '4', 'ER'), m('Visit class', '2', 'Inpatient'), m('Room class', 'ICU', 'ICU'), m('Room class', 'DEMO WARD', 'INP'), m('Hospital', '7', 'AHJ'),
+  const m = (kind, source_value, maps_to) => ({ kind, source_value, maps_to }), map = [m('Visit class', 'DEMO OPD', 'OPD'), m('Visit class', 'DEMO ER', 'ER'), m('Visit class', 'DEMO IN', 'Inpatient'), m('Room class', 'ICU', 'ICU'), m('Room class', 'DEMO WARD', 'INP'), m('Hospital', '7', 'AHJ'),
     ...[...new Set(all.map(l => l.specialty))].filter(Boolean).map(x => m('Specialty', x, x))];
   const base = Object.fromEntries(K.COLUMNS.map(x => [x.from, null])), load = { load_id: 'LD-1', loaded_on: '2027-01-26' };
-  const api = o => ({ ...base, VisitID: 1, PatientCode: 'DEMO-P1', VisitDate: '2027-01-01T08:00:00', ServiceDate: '2027-01-05T09:30:00', ContractorID: 9, ContractorEnName: 'BUPA', EntityID: 7, VisitClassificationID: 1, Mainevisit: 'Orthopedics', VisitDoctorName: 'DR01', ProductCode: 'DEMO-L01', ServiceEnName: 'Lab', ProductClassification: 'LAB Services', Quantity: 1, UnitPrice: 100, Price: 90, CompanyShare: 90, PatientShare: 0, PackageRole: 'Standalone', PriceInvalidReason: 'Valid Transaction', ...o });
-  const line = o => K.toLine(K.fromApi(api(o), load), map, ROOM), inp = o => line({ VisitClassificationID: 2, RoomClassEnName: 'DEMO WARD', ...o });
-  is('Columns: the table Charge line has the same columns, in the same order', T.filter(x => x[0] === 'Charge line').map(x => x[4]), ['line_key', 'load_id', 'loaded_on', ...K.COLUMNS.map(x => x.name)]);
-  is('Columns: OPD, ER, INP, ICU, and an unknown room waits', [line({}), line({ VisitClassificationID: 4 }), inp({}), inp({ RoomClassEnName: 'ICU' }), inp({ RoomClassEnName: 'DEMO unknown' })].map(l => l.department), ['OPD', 'ER', 'INP', 'ICU', '']);
+  const api = o => ({ ...base, VisitID: 1, PatientCode: 'DEMO-P1', VisitDate: '2027-01-01T08:00:00', ServiceDate: '2027-01-05T09:30:00', ContractorEnName: 'BUPA', EntityID: 7, VisitClassification: 'DEMO OPD', Mainevisit: 'Orthopedics', VisitDoctorName: 'DR01', AdmittedDoctorEnName: 'DR02', ProductCode: 'DEMO-L01', ServiceEnName: 'Lab', ProductClassification: 'LAB Services', Quantity: 1, UnitPrice: 100, CompanyShare: 90, ...o });
+  const line = o => K.toLine(K.fromApi(api(o), load), map, ROOM), inp = o => line({ VisitClassification: 'DEMO IN', RoomClassEnName: 'DEMO WARD', ...o });
+  is('Columns: the table Service Line has the same columns, in the same order', T.filter(x => x[0] === 'Service Line').map(x => x[4]), ['line_key', 'load_id', 'loaded_on', ...K.COLUMNS.map(x => x.name)]);
+  is('Columns: OPD, ER, INP, ICU, and an unknown room waits', [line({}), line({ VisitClassification: 'DEMO ER' }), inp({}), inp({ RoomClassEnName: 'ICU' }), inp({ RoomClassEnName: 'DEMO unknown' })].map(l => l.department), ['OPD', 'ER', 'INP', 'ICU', '']);
   is('Columns: the month comes from the service date, not from the visit date', line({ VisitDate: '2026-12-30T10:00:00', ServiceDate: '2027-01-02T00:13:02.063' }).service_date, '2027-01-02');
   const nights = (...l) => E.totals(E.prepare(l, { settings: S }).lines, 'INP').count;
   is('Columns: a lab line and 10 ampoules give no night', nights(inp({ ID: 1 }), inp({ ID: 2, ProductClassification: 'Medication', Quantity: 10 })), 0);
   is('Columns: a room line with quantity 3 gives 3 nights', nights(inp({ ID: 1, ProductClassification: ROOM, Quantity: 3 })), 3);
-  is('Columns: without the category of a room night there are no nights', E.prepare([K.toLine(K.fromApi(api({ VisitClassificationID: 2, RoomClassEnName: 'ICU', ProductClassification: ROOM }), load), map, '')], { settings: S }).lines[0].night, 0);
-  is('Columns: only a valid transaction counts, for now', [line({}).billed, line({ PriceInvalidReason: 'DEMO other' }).billed], [true, false]);
-  is('Columns: package, by ID or by role', [line({}), line({ ServicePackageID: 7 }), line({ PackageRole: 'Component' })].map(l => l.package_code), ['', '7', 'Component']);
+  is('Columns: without the category of a room night there are no nights', E.prepare([K.toLine(K.fromApi(api({ VisitClassification: 'DEMO IN', RoomClassEnName: 'ICU', ProductClassification: ROOM }), load), map, '')], { settings: S }).lines[0].night, 0);
+  is('Columns: the doctor of the visit in OPD and ER, the admitted doctor in INP and ICU', [line({}), line({ VisitClassification: 'DEMO ER' }), inp({}), inp({ RoomClassEnName: 'ICU' })].map(l => l.doctor), ['DR01', 'DR01', 'DR02', 'DR02']);
+  is('Columns: a package only in INP and ICU', [line({ ServicePackageID: 7 }), inp({ ServicePackageID: 7 }), inp({})].map(l => l.package_code), ['', '7', '']);
   let e = ''; try { const x = api({}); delete x.CompanyShare; K.fromApi(x, load); } catch (q) { e = q.message; } is('Columns: a missing column stops the load', e, 'Dotcare did not send: CompanyShare');
-  is('Columns: no personal column is saved', K.COLUMNS.filter(x => /EnName$/.test(x.from) && /Patient|Client|Reserved/.test(x.from) || /Insurance|Identification|Policy/.test(x.from)).length, 0);
+  is('Columns: no personal column is saved', K.COLUMNS.filter(x => /EnName$/.test(x.from) && /Patient|Reserved/.test(x.from) || /Insurance|Identification|Policy/.test(x.from)).length, 0);
   /* The small test set, written with the column names of Dotcare, gives the same figures. One-day cases need a column that is not known yet, so INP is left out */
-  const back = l => api({ ID: l.i, VisitID: l.visit_id, PatientCode: l.patient_id, ServiceDate: l.service_date + 'T10:00:00', ContractorEnName: l.contractor, VisitClassificationID: { OPD: 1, ER: 4 }[l.department], Mainevisit: l.specialty, VisitDoctorName: l.doctor, ProductCode: l.service_code, ServiceEnName: l.service_name, ProductClassification: l.category, Quantity: l.quantity, UnitPrice: l.unit_price, Price: l.net_amount, CompanyShare: l.company_share, PriceInvalidReason: l.billed ? 'Valid Transaction' : 'DEMO not billed' });
+  const back = l => api({ ID: l.i, VisitID: l.visit_id, PatientCode: l.patient_id, ServiceDate: l.service_date + 'T10:00:00', ContractorEnName: l.contractor, VisitClassification: 'DEMO ' + l.department, Mainevisit: l.specialty, VisitDoctorName: l.doctor, ProductCode: l.service_code, ServiceEnName: l.service_name, ProductClassification: l.category, Quantity: l.quantity, UnitPrice: l.unit_price, CompanyShare: l.company_share });
   const set = two.lines.map((l, i) => ({ ...l, i })).filter(l => ['OPD', 'ER'].includes(l.department) && l.line_status !== 'Cancelled').map(l => K.toLine(K.fromApi(back(l), load), map, ROOM)), x = calculate(set, '2027-01-26');
   is('Columns: the same patients, charge and items not in the limit as the test set', [x.OPD.count, x.OPD.counted, x.OPD.excluded], [b.OPD.count, b.OPD.counted, b.OPD.excluded]);
   const tg = c => c.targets.rows.map(r => [r.path, r.target_today, r.normal_average].join()); is('Columns: the same targets and normal averages', tg(x), tg(b));
 
   /* Every column on a card is a column of a table */
   const has = new Set(T.map(x => x[0] + '.' + x[4]));
-  is('Columns: each column of Charge line has a use', K.COLUMNS.filter(x => !x.use).length, 0);
-  is('Columns: the columns that the calculation reads are in the table', ['patient_id', 'visit_id', 'service_at', 'company_share', 'specialty', 'doctor', 'category', 'unit_price', 'quantity'].every(x => has.has('Charge line.' + x)), true);
+  is('Columns: each column of Service Line has a use', K.COLUMNS.filter(x => !x.use).length, 0);
+  is('Columns: the columns that the calculation reads are in the table', ['patient_id', 'visit_id', 'service_at', 'company_share', 'specialty', 'visit_doctor', 'admitted_doctor', 'category', 'unit_price', 'quantity'].every(x => has.has('Service Line.' + x)), true);
 }
 
 /* ---------- 7. The monthly trend ---------- */
 {
-  const l = (patient_id, service_date, company_share, o) => ({ patient_id, visit_id: patient_id + service_date, service_date, department: 'OPD', specialty: 'Orthopedics', doctor: 'A', service_code: 'X', category: 'C', quantity: 1, unit_price: 1, company_share, billed: true, line_status: 'Active', ...o });
+  const l = (patient_id, service_date, company_share, o) => ({ patient_id, visit_id: patient_id + service_date, service_date, department: 'OPD', specialty: 'Orthopedics', doctor: 'A', service_code: 'X', category: 'C', quantity: 1, unit_price: 1, company_share, line_status: 'Active', ...o });
   const lines = E.prepare([l('P1', '2026-10-05', 1000), l('P1', '2026-12-05', 1000), l('P1', '2026-12-09', 400), l('P2', '2026-12-09', 600), l('P1', '2026-12-06', 9000, { specialty: 'Cardiology' })], { settings: S }).lines, ms = ['2026-10', '2026-11', '2026-12'], t = E.trend(lines, 'specialty', 'Orthopedics', ms);
   is('Trend: average of each month, and no figure for a month without patients', t.map(x => x.average), [1000, null, 1000]);
   is('Trend: a patient of two months counts in each', t.map(x => x.patients), [1, 0, 2]);

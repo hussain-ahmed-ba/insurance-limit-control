@@ -2,7 +2,7 @@
 
 Insurance Limit Control. 28 Dec 2026. Status: **DRAFT, not approved.** For Akmal and Hussain.
 
-**Verdict:** the new version has its own 17 tables. The tables of today stay as they are, so that we can go back. The raw rows of Dotcare are in one table, Charge line. No calculated figure is saved. Before real data, IT must answer the open columns (part 5). From which Dotcare column each figure is made: COLUMNS.md.
+**Verdict:** the new version has its own 17 tables. The tables of today stay as they are, so that we can go back. The raw rows of Dotcare are in one table, Service Line. No calculated figure is saved. Before real data, IT must answer the open columns (part 5). From which Dotcare column each figure is made: COLUMNS.md.
 
 **Labels.** All tables and fields here are PROPOSED, except where a rule in BUSINESS-RULES.md says DECIDED. Technical names are suggestions.
 
@@ -10,14 +10,14 @@ Insurance Limit Control. 28 Dec 2026. Status: **DRAFT, not approved.** For Akmal
 
 ```mermaid
 erDiagram
-  LOAD_RUN ||--o{ CHARGE_LINE : "brings"
+  LOAD_RUN ||--o{ SERVICE_LINE : "brings"
   ACCOUNT ||--o{ LIMIT_RULE : "has"
   BUSINESS_UNIT ||--o{ LIMIT_RULE : "has"
-  ACCOUNT ||--o{ CHARGE_LINE : "pays"
-  BUSINESS_UNIT ||--o{ CHARGE_LINE : "is the hospital of"
-  SPECIALTY ||--o{ CHARGE_LINE : "gets"
+  ACCOUNT ||--o{ SERVICE_LINE : "pays"
+  BUSINESS_UNIT ||--o{ SERVICE_LINE : "is the hospital of"
+  SPECIALTY ||--o{ SERVICE_LINE : "gets"
   ACCOUNT ||--o{ EXCLUSION_CODE : "has"
-  EXCLUSION_CODE }o--o{ CHARGE_LINE : "takes out, by code"
+  EXCLUSION_CODE }o--o{ SERVICE_LINE : "takes out, by code"
   ACCOUNT ||--o{ SCENARIO_RULE : "has"
   BUSINESS_UNIT ||--o{ SCENARIO_RULE : "has"
   SCENARIO_RULE ||--|{ RULE_ACTION : "has THEN lines"
@@ -35,7 +35,7 @@ erDiagram
     integer lines_expected
     integer lines_saved
   }
-  CHARGE_LINE {
+  SERVICE_LINE {
     text line_key PK
     text load_id FK
     text visit_id
@@ -43,16 +43,17 @@ erDiagram
     datetime service_at
     text contractor FK
     integer hospital FK
-    integer visit_class
+    text visit_class
     text room_class
     text specialty FK
-    text doctor
+    text visit_doctor
+    text admitted_doctor
     text service_code
     text category
     decimal quantity
     decimal unit_price
     decimal company_share
-    text line_check
+    text package_id
   }
   ACCOUNT {
     text account_id PK
@@ -80,12 +81,14 @@ erDiagram
     date valid_to
   }
   EXCLUSION_CODE {
-    text exclusion_id PK
-    text insurer FK
-    text limit_group
-    text code
+    text insurer PK
+    text service_code PK
+    text service_name
     text category
-    text state
+    yesno excluded_opd
+    yesno excluded_er
+    yesno excluded_inp
+    yesno excluded_icu
   }
   SCENARIO_RULE {
     text rule_id PK
@@ -146,10 +149,10 @@ The tables of today are **never changed**. They stay, so that we can go back. Th
 |---|---|
 | Account, Business unit, Activity log, Map source values | Own copy, the same fields |
 | Limit rule, Specialty, Action type, Action, Alert, System settings | Own copy, with changed or added fields (parts 3 and 4) |
-| Visit, Charge, Night stay, Doctor, Diagnosis | Left behind. **Charge line** holds all of it, PROPOSED: Dotcare sends one row with everything, and the calculation needs one row |
+| Visit, Charge, Night stay, Doctor, Diagnosis | Left behind. **Service Line** holds all of it, PROPOSED: Dotcare sends one row with everything, and the calculation needs one row |
 | Daily result | Left behind. The page calculates it |
 | Alert subscription | Left behind. A scenario rule with an alert replaces it |
-| – | **New:** Load run, Charge line, Exclusion code, Scenario rule, Rule action, Team, Action specialty |
+| – | **New:** Load run, Service Line, Exclusion code, Scenario rule, Rule action, Team, Action specialty |
 
 **Copy once, on the day of the change:** Account, Business unit, Limit rule, Specialty, Action type, System settings, and the open actions. After that nobody writes in the old tables, and their daily load stops.
 
@@ -158,7 +161,7 @@ The tables of today are **never changed**. They stay, so that we can go back. Th
 ## 2. Data flow
 
 ```text
-Dotcare API → Load run → Charge line      (raw rows as they come, this month and last month)
+Dotcare API → Load run → Service Line      (raw rows as they come, this month and last month)
             → the page reads the rows      (only of the newest complete load)
             → columns.js: our names, OPD / ER / INP / ICU, room nights
             → engine.js: calculates every figure, target and trend. NOTHING of it is saved
@@ -196,7 +199,7 @@ Proof of each load (RULE-47, RULE-48).
 | 12 | Reason | reason | Text 200 | Yes, for On hold and Failed | | Patients fell 28% | A |
 | 13 | Accepted by, note | accepted_by, accept_note | Text | Only after On hold | | Admin A | U |
 
-### 3.2 Charge line
+### 3.2 Service Line
 The raw rows of Dotcare. One row is one charge of one service. The largest table, and the only source of every figure. The column "Key or link" starts with the name of the Dotcare column. The code that reads them is `code/columns.js`.
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
@@ -205,37 +208,35 @@ The raw rows of Dotcare. One row is one charge of one service. The largest table
 | 2 | Load | load_id | Text 20 | Yes | → Load run | LD-0084 | A |
 | 3 | Loaded on | loaded_on | Date and time | Yes |  | 27 Jan 2027 12:03 | A |
 | 4 | Line ID | line_id | Text 30 | Yes | `ID`. One charge counts once | 100001 | D |
-| 5 | Visit ID | visit_id | Text 30 | Yes | `VisitID`. Visits a patient | DEMO-V0012 | D |
+| 5 | Visit ID | visit_id | Text 30 | Yes | `VisitID`. Visits a patient, package stays | DEMO-V0012 | D |
 | 6 | Patient ID | patient_id | Text 30 | Yes | `PatientCode`. Unique patients, nights | DEMO-P0007 | D |
 | 7 | Visit date | visit_date | Date and time | Yes | `VisitDate`. Check: a service is never before its visit | 12 Jan 2027 09:00 | D |
 | 8 | Service date | service_at | Date and time | Yes | `ServiceDate`. Decides the day and the month. The time decides the last room of a day | 12 Jan 2027 09:40 | D |
 | 9 | Discharge date | discharge_date | Date and time | No | `PhysicianDischargeDate`. Check: no room night after the discharge |  | D |
-| 10 | Contractor ID | contractor_id | Whole number | Yes | `ContractorID`. Check of the contractor | 9 | D |
-| 11 | Contractor | contractor | Text 100 | Yes | `ContractorEnName`. Finds the account | Bupa | D |
+| 10 | Contractor | contractor | Text 100 | Yes | `ContractorEnName`. Finds the account and the insurer | Bupa | D |
+| 11 | Contractor client | client_name | Text 200 | No | `ContractorClientEnName`. Saved only. No figure uses it | DEMO client | D |
 | 12 | Hospital | hospital | Whole number | Yes | `EntityID`. Finds the business unit. **To confirm** | 7 | D |
-| 13 | Visit class | visit_class | Whole number | Yes | `VisitClassificationID`. OPD, ER or inpatient | 1 | D |
+| 13 | Visit class | visit_class | Text 60 | Yes | `VisitClassification`. OPD, ER or inpatient, as a text. **To confirm** | DEMO OPD | D |
 | 14 | Room class | room_class | Text 60 | No | `RoomClassEnName`. ICU or INP. **To confirm** | ICU | D |
-| 15 | Specialty | specialty | Text 100 | Yes | `Mainevisit`. Main Visit Specialty. The specialty of every service of the visit | Orthopedics | D |
-| 16 | Doctor | doctor | Text 100 | Yes | `VisitDoctorName`. The doctor of a charge. PLACEHOLDER: the decision is the doctor who ORDERED the service, and no such column was seen. **To confirm** | Dr B | D |
-| 17 | Service code | service_code | Text 30 | Yes | `ProductCode`. Exclusion codes, service rows | DEMO-R02 | D |
-| 18 | Service name | service_name | Text 200 | Yes | `ServiceEnName`. Name on the screen | MRI | D |
-| 19 | Service code of the insurer | insurer_code | Text 30 | No | `ProductContractorCode`. Exclusion codes, if the list of the insurer has these codes. **To confirm** | DEMO-B02 | D |
-| 20 | Category | category | Text 60 | Yes | `ProductClassification`. Charge by type, medication, room lines | Radiology | D |
-| 21 | Quantity | quantity | Decimal | Yes | `Quantity`. Nights of a room line, quantity of a service | 1 | D |
-| 22 | Unit price | unit_price | Decimal 2 | Yes | `UnitPrice`. Medication price rule. One unit, before discount | 1,600.00 | D |
-| 23 | Net amount | net_amount | Decimal 2 | Yes | `Price`. Second choice of the amount that counts. The whole line, after discount | 1,040.00 | D |
-| 24 | Company share | company_share | Decimal 2 | Yes | `CompanyShare`. The revenue: the amount that counts | 1,040.00 | D |
-| 25 | Patient share | patient_share | Decimal 2 | Yes | `PatientShare`. Check: net amount = company share + patient share | 0.00 | D |
-| 26 | Tax | tax_amount | Decimal 2 | No | `CompanyTaxAmount`. Check: tax is not inside the company share | 156.00 | D |
-| 27 | Package ID | package_id | Text 30 | No | `ServicePackageID`. Package stays |  | D |
-| 28 | Package role | package_role | Text 30 | No | `PackageRole`. Package stays. "Standalone" = no package | Standalone | D |
-| 29 | Diagnosis | diagnosis | Text 2,000 | No | `AllDiagnoses`. Rows by diagnosis. One text, without a code. **To confirm** | Knee pain | D |
-| 30 | Line check | line_check | Text 60 | Yes | `PriceInvalidReason`. Only "Valid Transaction" counts. **To confirm** | Valid Transaction | D |
-| 31 | Is paid | is_paid | Text 10 | No | `IsPaid`. Billed or not. **To confirm** | No | D |
-| 32 | Invoice number | doc_number | Text 30 | No | `DocNumber`. Billed or not. **To confirm** |  | D |
-| 33 | Statement | statement | Text 10 | No | `Statement`. Billed or not. **To confirm** | No | D |
+| 15 | Main Visit Specialty | specialty | Text 100 | Yes | `Mainevisit`. Main Visit Specialty. The specialty of every service of the visit | Orthopedics | D |
+| 16 | Specialty of the service | service_specialty | Text 100 | No | `SpecialtyEnName`. Saved only. The figures use Main Visit Specialty | Radiology | D |
+| 17 | Visit doctor | visit_doctor | Text 100 | OPD and ER: yes | `VisitDoctorName`. The doctor of a charge in OPD and ER | Dr B | D |
+| 18 | Admitted doctor | admitted_doctor | Text 100 | INP and ICU: yes | `AdmittedDoctorEnName`. The doctor of a charge in INP and ICU | Dr C | D |
+| 19 | Service ID | service_id | Text 30 | No | `ServiceID`. Saved only. The number of the service in Dotcare | 5001 | D |
+| 20 | Service code | service_code | Text 50 | Yes | `ProductCode`. Exclusion codes, service rows | DEMO-R02 | D |
+| 21 | Service name | service_name | Text 200 | Yes | `ServiceEnName`. Name on the screen | MRI | D |
+| 22 | Service code of the insurer | insurer_code | Text 50 | No | `ProductContractorCode`. Saved only. Needed if the exclusion list has the codes of the insurer | DEMO-B02 | D |
+| 23 | Service name of the insurer | insurer_service_name | Text 200 | No | `ProductContractorEnName`. Saved only. Name of the service at the insurer | MRI | D |
+| 24 | Category | category | Text 60 | Yes | `ProductClassification`. Charge by type, medication, room nights. **To confirm** | Radiology | D |
+| 25 | Quantity | quantity | Decimal | Yes | `Quantity`. Nights of a room line, quantity of a service | 1 | D |
+| 26 | Unit price | unit_price | Decimal 2 | Yes | `UnitPrice`. Medication price rule in INP and ICU. One unit | 1,600.00 | D |
+| 27 | Company share | company_share | Decimal 2 | Yes | `CompanyShare`. The amount that counts. The whole line | 1,040.00 | D |
+| 28 | Package ID | package_id | Text 30 | No | `ServicePackageID`. Package stays, only in INP and ICU |  | D |
+| 29 | Diagnosis | diagnosis | Text 2,000 | No | `AllDiagnoses`. Rows by diagnosis. One text, without a code | Knee pain | D |
 
-**Never saved,** because no figure uses it: patient name, identity number, insurance card, policy number, employer of the patient, name of the person who booked.
+**Every row counts.** Dotcare sends only rows that are done and billed, so there is no check of it and no column for it (Hussain, 28 Dec).
+
+**Never saved,** because no figure uses it: patient name, identity number, insurance card, policy number, name of the person who booked.
 
 **Not calculated here.** The department (OPD, ER, INP, ICU), the reason "Not in limit" and the nights are found by the page. So a new exclusion code or a new mapping works at once.
 
@@ -246,7 +247,7 @@ A copy of today, with one more field.
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
-| 1 | Name | specialty | Text 100 | Yes | PK. The same name as in Charge line | Orthopedics | D |
+| 1 | Name | specialty | Text 100 | Yes | PK. The same name as in Service Line | Orthopedics | D |
 | 2 | Open to campaigns | campaign_open | Yes or no | Yes | New | Yes | U |
 
 ### 3.4 Account
@@ -273,7 +274,7 @@ The same as today.
 | Table | New? | Main fields |
 |---|---|---|
 | Limit rule | Change | Insurer, business unit AHJ, limit group, limit, warning from, over limit from, above tolerance from, patients or nights needed, busy day, valid from, valid to |
-| Exclusion code | New | Insurer, limit group, code, category, valid from, valid to, state (Proposed, Approved, Ended, Rejected), added by, approved by |
+| Exclusion code | New | 8 columns: insurer, service code, service name, category, and Yes or No for OPD, ER, INP and ICU. No dates and no approval |
 | **Price exclusion rule** | **Not needed now** | The price above which INP and ICU medication does not count is one System setting (`medication_price`). A table is needed only when a second insurer or category has its own price |
 | Scenario rule, Rule action | New | Part 4.1 and 4.2. The four tables Rule condition, Condition item, Rule check and Rule action item of 27 Dec are not needed any more |
 | Action type | Change | Part 4.3. The list exists today. New: direction, result measured by, is a campaign, always needs approval, what it can be about, limit groups, text for the team |
@@ -370,14 +371,20 @@ The technical names are the names in the code (`code/engine.js` and `code/rules.
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
-| 1 | Exclusion ID | exclusion_id | Text 10 | Yes | PK | EX-001 | A |
-| 2 | Insurer | insurer | Text 20 | Yes | RULE-12. The page gives only the codes of this insurer to the calculation | Bupa | U |
-| 3 | Limit group | limit_group | Choice: OPD and ER, INP and ICU | Yes | In the code: OPD or INP | OPD and ER | U |
-| 4 | Code | code | Text 30 | Yes | → Service | DEMO-H01 | U |
-| 5 | Category | category | Text 60 | Yes | Shown as the reason | Chemotherapy | U |
-| 6 | Valid from, valid to | valid_from, valid_to | Date | From: yes | Chemotherapy starts on day 1 of a month | 1 Jan 2027 | U |
-| 7 | State | state | Choice: Proposed, Approved, Ended, Rejected | Yes | Only Approved counts | Approved | A |
-| 8 | Added by, approved by | added_by, approved_by | Text 50 | Added by: yes | Two different Admins | Admin A, Admin B | A |
+| 1 | Insurer | insurer | Text 100 | Yes | PK with 2. → Account, by its name | Bupa | U |
+| 2 | Service code | service_code | Text 50 | Yes | PK with 1. Compared with Product Code of Service Line | DEMO-R02 | U |
+| 3 | Service name | service_name | Text 200 | Yes | Only to read. Never used to match | MRI | U |
+| 4 | Category | category | Text 60 | Yes | Shown as the reason | MRI | U |
+| 5 | Excluded in OPD | excluded_opd | Yes or no | Yes | Yes = not in the limit in OPD | No | U |
+| 6 | Excluded in ER | excluded_er | Yes or no | Yes | Yes = not in the limit in ER | No | U |
+| 7 | Excluded in INP | excluded_inp | Yes or no | Yes | Yes = not in the limit in INP | Yes | U |
+| 8 | Excluded in ICU | excluded_icu | Yes or no | Yes | Yes = not in the limit in ICU | Yes | U |
+
+- **The rule:** a line is not in the limit when its insurer and code are in this table, and the column of its department says Yes. The patient still counts.
+- **Same text:** capital letters, small letters and spaces around the code make no difference. A code is always a text, never a number: "0012" is not "12".
+- **At once, for all months.** There are no dates and no approval. After a change the actual and the target of every month are calculated again. The Activity log keeps who changed what, and when.
+- **Only Yes or No.** "Confirm" is not a value. Use No until the claims team answers, so the service counts.
+- **Read all rows.** The list can have more than 5,000 rows, and Dataverse gives 5,000 at a time. If you read only the first page, codes are missing and there is no error.
 
 **Action.** Changes. One task for one team.
 
@@ -475,24 +482,22 @@ The columns come from **two** example rows, both inpatient. Every column of part
 
 | # | Question | Why | Until then |
 |---|---|---|---|
-| 1 | Which column means "done and billed": IsPaid, DocNumber or Statement? How many days after the service is it filled? | Only these charges count | Every "Valid Transaction" counts. A placeholder, not a decision |
-| 2 | Which column has the doctor who ordered the service? Is there a doctor code? | RULE-54. Without a code, two doctors with one name count as one | The doctor of the visit |
-| 3 | How does a cancelled or refunded line look? | It must not count | A minus lowers the charge. A line that disappears is gone after the next load |
-| 4 | Which category does a room night have? One row for each night, or one row with a quantity? | Nights of INP and ICU | No nights, so INP and ICU show "Not enough data" |
-| 5 | All values of Room class. Is it the room at the time of the service, or the last room of the visit? | ICU or INP | An unknown room waits in "Map source values" |
-| 6 | Which column says examination, follow-up or one-day case? | Filter, and one-day cases have no limit | No filter. One-day cases count in INP |
-| 7 | Is there a main diagnosis with its code? | Rows by diagnosis | The whole text is one diagnosis |
-| 8 | Is visit class 1 OPD and 4 ER? Which hospital number is AHJ? Does Bupa Aramco have its own contractor number? | Hospital and account | "Map source values" |
-| 9 | Can one load send two whole months, and say how many rows it sent? How many rows are that? | A load replaces two months | – |
-| 10 | Are the codes of the exclusion list the codes of the hospital (ProductCode) or of the insurer (ProductContractorCode)? | With the wrong one nothing is taken out, and there is no error | ProductCode |
+| 1 | How does a cancelled or refunded line look? | It must not count | A minus lowers the charge. A line that disappears is gone after the next load |
+| 2 | Which category does a room night have? One row for each night, or one row with a quantity? | Nights of INP and ICU | No nights, so INP and ICU show "Not enough data" |
+| 3 | All values of Room class. Is it the room at the time of the service, or the last room of the visit? | ICU or INP | An unknown room waits in "Map source values" |
+| 4 | Which column says examination, follow-up or one-day case? | Filter, and one-day cases have no limit | No filter. One-day cases count in INP |
+| 5 | Is there a main diagnosis with its code? | Rows by diagnosis | The whole text is one diagnosis |
+| 6 | Visit Classification: an export of 28 Dec has the texts Outpatient, ER and Inpatient. Are there others? Which hospital number is AHJ? Which contractor name does Bupa Aramco have? | Department, hospital and account | "Map source values" |
+| 7 | Can one load send two whole months, and say how many rows it sent? How many rows are that? | A load replaces two months | – |
+| 8 | Are the codes of the exclusion list the codes of the hospital (ProductCode) or of the insurer (ProductContractorCode)? | With the wrong one nothing is taken out, and there is no error | ProductCode. An export of 28 Dec has lines that match it. The claims team confirms |
 
 ## 6. States
 
 | Item | States and moves | Who |
 |---|---|---|
 | Load run | Waiting → Running → Complete, On hold or Failed. On hold → Complete or Running. Failed → Running | The app. An Admin for On hold |
-| Charge line | Active, Cancelled or Credit, as Dotcare sends it in the newest load | Dotcare |
-| Exclusion code | Proposed → Approved or Rejected. Approved → Ended | Two different Admins |
+| Service Line | Active, Cancelled or Credit, as Dotcare sends it in the newest load | Dotcare |
+| Exclusion code | No states. Each column is Yes or No. Each change is in the Activity log | An Admin |
 | Scenario rule | Off ↔ On. Never deleted | An Admin |
 | Action | See BUSINESS-RULES.md, States of an action | Insurance and the owner team |
 
@@ -502,7 +507,7 @@ The columns come from **two** example rows, both inpatient. Every column of part
 
 | Role | Limit status, Targets, Drill-down | Diagnosis | Loads (System settings) | Suggestions | Send actions | Exclusions | Scenario rules | Patient list for a task | Doctor names |
 |---|---|---|---|---|---|---|---|---|---|
-| Insurance Admin | See | See | See, accept a load, load again | See, decide | Yes | Add, approve another person's | Create, change, switch off | See | Yes |
+| Insurance Admin | See | See | See, accept a load, load again | See, decide | Yes | Add, change, import | Create, change, switch off | See | Yes |
 | Insurance team | See | See | No | See, decide | Yes | See | See | See | Yes |
 | OPD Coordinator | See, own business unit | No | No | See, own tasks | No | No | No | No | Yes |
 | Management | See | See | No | See | No | See | See | No | Yes |
@@ -517,8 +522,8 @@ Doctor names for all roles: decided by Hussain, 27 Dec. Diagnosis, Loads and pat
 
 | Check | Result |
 |---|---|
-| Each new table has a rule | Yes: RULE-47, 48 (Load run), 53 to 57 (Charge line), 11, 12 (Exclusion code), 23 and 59 to 61 (Scenario rule, Rule action) |
-| Each measure has its columns | Yes, see MEASURES.md. A test compares the table Charge line with `code/columns.js` |
+| Each new table has a rule | Yes: RULE-47, 48 (Load run), 53 to 57 (Service Line), 11, 12 (Exclusion code), 23 and 59 to 61 (Scenario rule, Rule action) |
+| Each measure has its columns | Yes, see MEASURES.md. A test compares the table Service Line with `code/columns.js` |
 | Each state has a way out | Yes, part 6 |
 | Tables without a use | None. Own limit is taken out |
 
@@ -530,10 +535,10 @@ Source: the PDF of Hussain and Akmal, 17 Dec 2026, 16 tables. The app is built o
 
 | # | In the model of 17 Dec | Now |
 |---|---|---|
-| 1 | Visit, Charge, Night stay, Doctor and Diagnosis are five tables | One table, Charge line. PROPOSED |
-| 2 | Charge has one "Amount (SAR)" | Company share counts. Net amount is the second choice |
-| 3 | Charge has "Billed on" and "Line status" | Not seen in the two examples. Questions 1 and 3 of part 5 |
-| 4 | Charge has "Done by" one doctor | The doctor who ordered it. Question 2 of part 5 |
+| 1 | Visit, Charge, Night stay, Doctor and Diagnosis are five tables | One table, Service Line. PROPOSED |
+| 2 | Charge has one "Amount (SAR)" | Company share counts. The net amount is not loaded |
+| 3 | Charge has "Billed on" and "Line status" | Not needed: every row that Dotcare sends is done and billed. A cancelled line: question 1 of part 5 |
+| 4 | Charge has "Done by" one doctor | OPD and ER: the doctor of the visit. INP and ICU: the admitted doctor |
 | 5 | Specialty has an ID | Dotcare sends the name. The name is the key |
 | 6 | Daily result: one row for each limit rule and day | Not saved. The page calculates it |
 | 7 | Alert subscription | Scenario rules send the alerts. The Teams chat moves to System settings |

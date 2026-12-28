@@ -2,6 +2,13 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
+**Version 7.** Changed since version 6:
+
+- **The exclusion table is simple:** insurer, service code, service name, category, and Yes or No for OPD, ER, INP and ICU. No dates and no approval. The code has 50 characters.
+- **The final 26 columns of Dotcare.** Three are new: Unit Price, Entity ID and ID. Every line counts, so there is no check for "billed", and "Not billed yet" is gone. The doctor: visit doctor in OPD and ER, admitted doctor in INP and ICU.
+- **The raw table is called Service Line,** the name that you use.
+- **Five corrections for the new Drill-down:** part 12 of the guide, after the list of faults.
+
 **Version 6.** Read [reference/COLUMNS.md](reference/COLUMNS.md) first. It has the new ERD, the Dotcare column behind each of our columns, and the formula of every figure with these columns. Three things are different now:
 
 - **No calculated figure is saved.** The page reads the raw rows and calculates. The tables Daily result, Monthly result and Daily target are gone.

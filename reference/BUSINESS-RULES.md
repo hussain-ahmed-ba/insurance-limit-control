@@ -7,8 +7,8 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 ## 3. Business rules
 
 ### Amount and count
-- **RULE-01** Limit total = unique patients in the month × limit. OPD and ER share it. Each patient counts once, when at least one charge is done and billed. DECIDED. A patient with only cancelled charges does not count. PROPOSED. Bupa and Bupa Aramco are one account. DECIDED. A limit that changes in the month: each day has its own limit, the month result has the limit of the last day. PROPOSED
-- **RULE-02** Counted charge = company share − excluded charge. Only charges that are done and billed. Example: a service costs 1,000, the patient pays 10%, so 900 counts. DECIDED. Charges that are done but not billed show apart, as "Not billed yet". PROPOSED. The amount that counts is a setting: company share, or the net amount before patient share. PROPOSED
+- **RULE-01** Limit total = unique patients in the month × limit. OPD and ER share it. Each patient counts once, when at least one charge comes from Dotcare. DECIDED. A patient with only cancelled charges does not count. PROPOSED. Bupa and Bupa Aramco are one account. DECIDED. A limit that changes in the month: each day has its own limit, the month result has the limit of the last day. PROPOSED
+- **RULE-02** Counted charge = company share − excluded charge. Every line that Dotcare sends is done and billed, so the app does not check it. DECIDED. Example: a service costs 1,000, the patient pays 10%, so 900 counts. DECIDED. For now only the company share counts, and Settings shows no choice. DECIDED. The code can use the net amount, but it is not loaded
 - **RULE-03** Average = counted charge ÷ unique patients. Loss = the part above the limit total. Months are not netted. DECIDED
 - **RULE-04** A patient who came only for chemotherapy still counts as a patient. DECIDED
 - **RULE-05** An excluded item stays visible, marked "Not in limit" with its reason. DECIDED
@@ -19,8 +19,8 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 - **RULE-08** INP and ICU: some services are not covered by the daily rate. Insurance gives the list, by code. They are not in the limit. DECIDED
 - **RULE-09** Medication is excluded in INP and ICU when the **contract unit price is above {500}**. Exactly {500} is not excluded. Working value: a unit is the pack. "Above 500, inpatient only" DECIDED. If the price is for a day or for a pack is OPEN
 - **RULE-10** Some kinds of stay have no limit a night, for example day cases and package stays. Insurance gives the list. DECIDED
-- **RULE-11** Exclusion uses the service or product code, never words in a name. PROPOSED
-- **RULE-12** Each code has an insurer, a limit group, a start date, and an end date if needed. A code counts as excluded only when it is Approved. PROPOSED
+- **RULE-11** Exclusion uses the insurer and the Product Code, never words in a name. Capital and small letters are the same. PROPOSED
+- **RULE-12** The exclusion list has 8 columns: insurer, service code, service name, category, and Yes or No for OPD, ER, INP and ICU. A line is not in the limit when the column of its department says Yes. No dates and no approval: a change counts at once, for all months, in the actual and in the target. DECIDED
 
 ### Allowed a day and forecast
 - **RULE-13** Expected patients = patients so far + new patients a day × days left. DECIDED. There are two paces: the last 7 full days, and since day 1. The screen shows both. "Expected" in rules and alerts is the worse one, with the higher expected used %. PROPOSED
@@ -55,7 +55,7 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 - **RULE-36** At month end, suggestions and drafts expire. Sent actions continue. PROPOSED
 - **RULE-37** A patient who visits two specialties counts once for Bupa and once in each specialty. DECIDED. The old balance of own limits is not needed: the targets always add up to the limit (RULE-50)
 - **RULE-38** Data is late when the last planned load is not Complete within {2} hours after its time. Before that, the app shows the last figures with their date. Late data gives no suggestions. DECIDED; the 2 hours are PROPOSED. If the load arrives later, the figures update, and the rules run at once. PROPOSED
-- **RULE-39** When chemotherapy codes are approved, the current month is recalculated from day 1 and logged. Past days show the new figure too, because no calculated figure is saved. Alerts that were sent stay in the history. Until codes are approved, the screen says "Chemotherapy not yet excluded". DECIDED
+- **RULE-39** When chemotherapy codes are added, all months are calculated again, and the change is in the Activity log. Past days show the new figure too, because no calculated figure is saved. Alerts that were sent stay in the history. While no code has Yes for OPD or ER, the screen says "Chemotherapy not yet excluded". DECIDED
 - **RULE-40** Doctor names show on screens and in messages, for all teams, also in the collective Teams message. DECIDED. A message never holds a patient name or patient ID. DECIDED
 - **RULE-41** If only the email or only the Teams message fails, only that one is sent again. The follow-up continues. PROPOSED
 - **RULE-42** The rules run after every load that is Complete, and when an Admin changes a rule, a limit or a code. Each task line has a mark "Sending": "Without approval" or "With approval". The mark decides. Tasks about a doctor, for HR or about follow-ups always need approval, and an Admin cannot change that. DECIDED. A new line starts with "With approval". An action with an opposite action is never sent at once. PROPOSED
@@ -113,9 +113,9 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
 
   The counted charge of this month is only in step 5. If it were also in the weight, every specialty would show the same used %, and nobody would stand out. Patients are the real number so far, never a forecast. Everything is calculated again at each load
 - **RULE-50** The split goes in steps: limit total → OPD and ER → specialty → doctor. Each level adds up to the level above. OPD and ER keep one shared limit of 1,150, and each has a target as a benchmark. A specialty that works in OPD and in ER has one row in each. Only for OPD and ER now. INP and ICU later, by nights. DECIDED
-- **RULE-51** Normal average. A doctor uses the own history, also when it is high. DECIDED. Then the screen shows "Usually above the specialty" when the normal average is more than {20%} above the one of the specialty. PROPOSED. A new doctor, or one with fewer than {10} patients in the {3} months, uses the normal average of the specialty. DECIDED; the {10} is PROPOSED. A new specialty uses the one of the department. PROPOSED. Approved exclusion codes count for all {3} months, also when a code starts later. Otherwise chemotherapy of October moves the target of January. PROPOSED
+- **RULE-51** Normal average. A doctor uses the own history, also when it is high. DECIDED. Then the screen shows "Usually above the specialty" when the normal average is more than {20%} above the one of the specialty. PROPOSED. A new doctor, or one with fewer than {10} patients in the {3} months, uses the normal average of the specialty. DECIDED; the {10} is PROPOSED. A new specialty uses the one of the department. PROPOSED. Exclusion codes count for all {3} months. Otherwise chemotherapy of October moves the target of January. PROPOSED
 - **RULE-52** A review starts when the average is above the target today. "Against its own normal" shows as a reason: it says if the specialty or doctor really changed. DECIDED. A row with fewer than {10} patients shows its target, but no status and no review. Alerts: RULE-69. An alert keeps the figure of that day, because the target moves. PROPOSED
-- **RULE-54** A charge belongs to the doctor who **ordered** it, not to the doctor who did it. DECIDED. The specialty of a charge is the Main Visit Specialty. DECIDED. No column with the ordering doctor was seen yet, so the code uses the doctor of the visit. OPEN
+- **RULE-54** A charge belongs to the **doctor of the visit** in OPD and ER, and to the **admitted doctor** in INP and ICU. DECIDED. The specialty of a charge is the Main Visit Specialty. DECIDED.
 
 ### Nights, packages and diagnosis (added 27 Dec)
 
@@ -266,13 +266,12 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 - A new month starts: sent actions continue (RULE-36).
 - Reminder fails: shown in the Activity log.
 
-**J4. Change the exclusion list.** Admin adds or imports codes. A second person approves. They apply from their start date.
-- Duplicate code for the same insurer, group and dates: blocked, and the existing row is named.
-- Unknown code: listed as "Not found in Dotcare", not applied.
-- Code with no category: listed for correction, still counted.
-- Added by mistake: set an end date, or reject it before approval.
-- Chemotherapy code approved: the current month is recalculated from day 1 (RULE-39). The code must be valid from day 1.
-- Other codes: a code counts from its first day (Valid from), so earlier days do not change. The normal average is calculated again with every approved code (RULE-51). Refunds after month end are OPEN.
+**J4. Change the exclusion list.** Admin adds or imports codes. They count at once, for all months.
+- Duplicate code for the same insurer: blocked, and the existing row is named.
+- "Confirm" or an empty cell: refused. Use No until the claims team answers, so the service counts.
+- No category: refused.
+- Added by mistake: set the four columns to No.
+- After every change, all months are calculated again: the actual and the target. Refunds after month end are OPEN.
 
 **J5. Build or change a rule.** The Admin chooses Add rule, Edit or Copy. The Admin ticks the WHEN lines, fills the THEN lines, reads CHECK, and chooses "Save, keep it off" or "Save and switch on". For a rule that is On: "Save" or "Save and switch off".
 - No name, no ticked line, no THEN line, or an empty action, team, name or number: cannot be saved, and the form says what is missing.
@@ -308,7 +307,6 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 | Load is empty, or the month falls more than {20%} | On hold. An Admin accepts the fall, or loads again. An empty load can only be loaded again | PROPOSED |
 | Same load comes twice, or two loads at once | The month is replaced, so nothing changes. The second load waits | PROPOSED |
 | Dotcare sends fewer lines than it says | Failed. Old figures stay | PROPOSED |
-| Charge is done, not billed yet | Shown apart as "Not billed yet", does not count | DECIDED that it does not count (Hussain); the line is PROPOSED |
 | Line cancelled or changed later | The month and the day are right after the next load. Alerts and tasks keep the figure of their day | DECIDED |
 | Late charge for last month | Added to the month of the service. Weights calculated again | PROPOSED |
 | Late charge for an older month | Comes only when an Admin loads the history again | PROPOSED |
@@ -329,7 +327,7 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 | More than 5,000 lines | The page reads all parts, and compares the number with the load. If it is not equal: no new figures, and a message |
 | The clock of the computer is wrong | The app uses the time of the load, in the time of Saudi Arabia |
 | A day had no visitor | It is calculated at the next opening, with the mark "Calculated later" |
-| Contact Center, CRM and other teams | They see saved tasks only. Their page never reads a charge line |
+| Contact Center, CRM and other teams | They see saved tasks only. Their page never reads a service line |
 
 **J8. Read a target.** Insurance opens Targets or the Drill-down.
 - New doctor, or few patients in the history: the normal average of the specialty, and the screen says so.

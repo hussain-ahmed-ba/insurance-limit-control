@@ -1,11 +1,12 @@
 /* Insurance Limit Control: from which Dotcare column does each of our columns come?
-   Version 1, 28 Dec 2026. DRAFT, tested with invented lines only.
+   Version 2, 28 Dec 2026. DRAFT, tested with invented lines only.
 
    Two steps:
-     fromApi(row, load)   when a load runs: one row of Dotcare → one row of the table Charge line. Nothing is calculated.
-     toLine(row, map)     when the page opens: one row of Charge line → one line for engine.js.
-   ok = true: seen in two example lines. ok = false: IT must still confirm it. The questions are in OPEN.
-   Never add the patient's name, identity number, insurance card, policy number or employer. No figure uses them. */
+     fromApi(row, load)   when a load runs: one row of Dotcare → one row of the table Service Line. Nothing is calculated.
+     toLine(row, map)     when the page opens: one row of Service Line → one line for engine.js.
+   Every row that Dotcare sends is done and billed, so there is no check of it.
+   ok = true: the name and the use are clear. ok = false: a value must still be confirmed. The questions are in OPEN.
+   Never add the patient's name, identity number, insurance card or policy number. No figure uses them. */
 (function (root, make) {
   if (typeof module === 'object' && module.exports) module.exports = make();
   else root.LimitColumns = make();
@@ -15,47 +16,40 @@
   const c = (name, from, ok, use) => ({ name, from, ok, use });
   const COLUMNS = [
     c('line_id', 'ID', true, 'One charge counts once'),
-    c('visit_id', 'VisitID', true, 'Visits a patient'),
+    c('visit_id', 'VisitID', true, 'Visits a patient, package stays'),
     c('patient_id', 'PatientCode', true, 'Unique patients, nights'),
     c('visit_date', 'VisitDate', true, 'Check: a service is never before its visit'),
     c('service_at', 'ServiceDate', true, 'Decides the day and the month. The time decides the last room of a day'),
     c('discharge_date', 'PhysicianDischargeDate', true, 'Check: no room night after the discharge'),
-    c('contractor_id', 'ContractorID', true, 'Check of the contractor'),
-    c('contractor', 'ContractorEnName', true, 'Finds the account'),
+    c('contractor', 'ContractorEnName', true, 'Finds the account and the insurer'),
+    c('client_name', 'ContractorClientEnName', true, 'Saved only. No figure uses it'),
     c('hospital', 'EntityID', false, 'Finds the business unit'),
-    c('visit_class', 'VisitClassificationID', true, 'OPD, ER or inpatient'),
+    c('visit_class', 'VisitClassification', false, 'OPD, ER or inpatient, as a text'),
     c('room_class', 'RoomClassEnName', false, 'ICU or INP'),
     c('specialty', 'Mainevisit', true, 'Main Visit Specialty. The specialty of every service of the visit'),
-    c('doctor', 'VisitDoctorName', false, 'The doctor of a charge. PLACEHOLDER: the decision is the doctor who ORDERED the service, and no such column was seen'),
+    c('service_specialty', 'SpecialtyEnName', true, 'Saved only. The figures use Main Visit Specialty'),
+    c('visit_doctor', 'VisitDoctorName', true, 'The doctor of a charge in OPD and ER'),
+    c('admitted_doctor', 'AdmittedDoctorEnName', true, 'The doctor of a charge in INP and ICU'),
+    c('service_id', 'ServiceID', true, 'Saved only. The number of the service in Dotcare'),
     c('service_code', 'ProductCode', true, 'Exclusion codes, service rows'),
     c('service_name', 'ServiceEnName', true, 'Name on the screen'),
-    c('insurer_code', 'ProductContractorCode', false, 'Exclusion codes, if the list of the insurer has these codes'),
-    c('category', 'ProductClassification', true, 'Charge by type, medication, room lines'),
+    c('insurer_code', 'ProductContractorCode', true, 'Saved only. Needed if the exclusion list has the codes of the insurer'),
+    c('insurer_service_name', 'ProductContractorEnName', true, 'Saved only. Name of the service at the insurer'),
+    c('category', 'ProductClassification', false, 'Charge by type, medication, room nights'),
     c('quantity', 'Quantity', true, 'Nights of a room line, quantity of a service'),
-    c('unit_price', 'UnitPrice', true, 'Medication price rule. One unit, before discount'),
-    c('net_amount', 'Price', true, 'Second choice of the amount that counts. The whole line, after discount'),
-    c('company_share', 'CompanyShare', true, 'The revenue: the amount that counts'),
-    c('patient_share', 'PatientShare', true, 'Check: net amount = company share + patient share'),
-    c('tax_amount', 'CompanyTaxAmount', true, 'Check: tax is not inside the company share'),
-    c('package_id', 'ServicePackageID', true, 'Package stays'),
-    c('package_role', 'PackageRole', true, 'Package stays. "Standalone" = no package'),
-    c('diagnosis', 'AllDiagnoses', false, 'Rows by diagnosis. One text, without a code'),
-    c('line_check', 'PriceInvalidReason', false, 'Only "Valid Transaction" counts'),
-    c('is_paid', 'IsPaid', false, 'Billed or not'),
-    c('doc_number', 'DocNumber', false, 'Billed or not'),
-    c('statement', 'Statement', false, 'Billed or not')
+    c('unit_price', 'UnitPrice', true, 'Medication price rule in INP and ICU. One unit'),
+    c('company_share', 'CompanyShare', true, 'The amount that counts. The whole line'),
+    c('package_id', 'ServicePackageID', true, 'Package stays, only in INP and ICU'),
+    c('diagnosis', 'AllDiagnoses', true, 'Rows by diagnosis. One text, without a code')
   ];
 
   const OPEN = {
-    billed: 'Which column means done and billed: IsPaid, DocNumber or Statement? How many days after the service is it filled?',
-    doctor: 'Which column has the doctor who ordered the service, and is there a doctor code?',
     cancelled: 'How does a cancelled or refunded line look?',
     room_category: 'Which ProductClassification does a room night have?',
+    visit_class: 'Which texts does VisitClassification have for OPD, ER and inpatient?',
+    codes: 'Is ProductCode the code of the exclusion list?',
     visit_type: 'Which column says examination, follow-up or one-day case?'
   };
-
-  /* PLACEHOLDER, not a decision: every valid line counts until IT answers. This is the only place to change. */
-  const isBilled = row => row.line_check === 'Valid Transaction';
 
   const empty = v => v === undefined || v === null || v === '';
 
@@ -74,18 +68,18 @@
      So only a room line may give the room class to engine.js. Without this, 10 ampoules would be 10 nights. */
   function toLine(row, map, room_category) {
     const to = (kind, value) => (map.find(m => m.kind === kind && String(m.source_value) === String(value)) || {}).maps_to || '';
-    const visit = to('Visit class', row.visit_class), room = !empty(room_category) && row.category === room_category;
+    const visit = to('Visit class', row.visit_class), inpatient = visit === 'Inpatient', room = !empty(room_category) && row.category === room_category;
     return {
       line_id: row.line_id, visit_id: row.visit_id, patient_id: row.patient_id, contractor: row.contractor, business_unit: to('Hospital', row.hospital),
-      department: visit === 'Inpatient' ? to('Room class', row.room_class) : visit,
-      specialty: to('Specialty', row.specialty), doctor: row.doctor, service_code: row.service_code, service_name: row.service_name, category: row.category,
+      department: inpatient ? to('Room class', row.room_class) : visit,
+      specialty: to('Specialty', row.specialty), doctor: inpatient ? row.admitted_doctor : row.visit_doctor, service_code: row.service_code, service_name: row.service_name, category: row.category,
       service_date: String(row.service_at).slice(0, 10), service_time: String(row.service_at).slice(11, 16),
-      quantity: Number(row.quantity), unit_price: Number(row.unit_price), net_amount: Number(row.net_amount), company_share: Number(row.company_share),
+      quantity: Number(row.quantity), unit_price: Number(row.unit_price), company_share: Number(row.company_share),
       room_class: room ? row.room_class : '',
-      package_code: !empty(row.package_id) || !empty(row.package_role) && row.package_role !== 'Standalone' ? String(row.package_id || row.package_role) : '',
-      main_diagnosis: row.diagnosis, visit_type: '', line_status: 'Active', billed: isBilled(row)
+      package_code: inpatient ? String(row.package_id) : '',
+      main_diagnosis: row.diagnosis, visit_type: '', line_status: 'Active'
     };
   }
 
-  return { COLUMNS, OPEN, isBilled, fromApi, toLine };
+  return { COLUMNS, OPEN, fromApi, toLine };
 }));

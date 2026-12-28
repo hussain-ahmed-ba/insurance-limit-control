@@ -10,7 +10,7 @@ For Akmal (developer) and Hussain. The numbers in the column "Changes" are the o
 |---|---|---|---|
 | 0. Check and answer | We know that Dotcare sends what we need | none | Now |
 | 1. Three data flows | The app has its own data, 3 times a day, and it is checked | 28, 29, 30, 31, 6, 37, 40 | Phase 0 is answered |
-| 2. Right numbers | The app counts the right amount against the right limit | Corrections, 1, 3, 4, 13, 25, 34, 38 | Phase 1 works |
+| 2. Right numbers | The app counts the right amount against the right limit | Corrections, 1, 4, 13, 25, 34 | Phase 1 works |
 | 3. Not in limit | Chemotherapy and other excluded items are taken out | 2, 5, 16, 17, 35 | Phase 2 works |
 | 4. Targets | Each department, specialty and doctor has a target that adds up to the limit | 14, 15 | Phase 3 works |
 | 5. Daily picture | Insurance sees the cause of the gap: per day, by diagnosis, by service | 7, 8, 9, 10, 11, 12, 32, 33, 41, 43, 44 | Phase 2 works |
@@ -20,7 +20,7 @@ For Akmal (developer) and Hussain. The numbers in the column "Changes" are the o
 
 Phase 5 does not depend on phases 3 and 4, so Akmal can build it earlier. One exception: change 11, "What drives the gap", needs the targets of phase 4.
 
-**Why this order:** every later part uses the charge lines and the counted charge. If phase 1 or 2 is wrong, every target, suggestion and message after it is wrong too. Phase 3 comes before phase 4, because chemotherapy in the history moves the targets of all others.
+**Why this order:** every later part uses the service lines and the counted charge. If phase 1 or 2 is wrong, every target, suggestion and message after it is wrong too. Phase 3 comes before phase 4, because chemotherapy in the history moves the targets of all others.
 
 The test app of today goes on as it is. The old load and its tables stop when the last screen that reads them is replaced (phases 2 to 6).
 
@@ -28,7 +28,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 
 | Question | Who | Why |
 |---|---|---|
-| Does the Dotcare API send the 5 fields of DATA.md, part 5? "Done and billed" is the first one | Dotcare owner (name needed), Akmal | Phases 1 to 5 need them |
+| The open columns of DATA.md, part 5. The first two: how does a cancelled line look, and which lines are room nights? | Dotcare owner (name needed), Akmal | Phases 1 to 5 need them |
 | Can one load send two whole months? How many lines a month? How long does a load take? | Dotcare owner, Akmal | A load replaces both months, 3 times a day |
 | May the app keep patient ID with diagnosis, and how long? | Privacy owner (name needed) | No real data before this answer |
 | Is the company share without tax? | Hussain checks some lines | The amount that counts |
@@ -41,7 +41,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 ## Phase 1. Three data flows
 
 - **Build:** the history load, the load 3 times a day, the new month. The states Waiting, Running, Complete, On hold and Failed. System settings, part "Loads" (only for an Admin). The notes "Data is late" and "Load on hold". A message to the Admin and Akmal when a load fails.
-- **Tables:** Own copies of the tables that stay (DATA.md, part 1), Load run, Charge line, Specialty.
+- **Tables:** Own copies of the tables that stay (DATA.md, part 1), Load run, Service Line, Specialty.
 - **Code that is ready:** `fromApi` and `toLine` in `code/columns.js`, `applyLoad`, `pageIsOld` and `prepare` in `code/engine.js`.
 - **Needs:** the answers of phase 0.
 - **Done when:**
@@ -58,31 +58,31 @@ The test app of today goes on as it is. The old load and its tables stop when th
 
 ## Phase 2. Right numbers
 
-- **Build:** the corrections (list A in the prototype). The amount that counts is a setting, with company share as the first value. Warning, Over limit and Above tolerance read from the limit rule. Status only from 50 patients, or 10 for a row. Nights from the room lines. The care sentence.
+- **Build:** the corrections (list A in the prototype). The amount that counts is the company share. Warning, Over limit and Above tolerance read from the limit rule. Status only from 50 patients, or 10 for a row. Nights from the room lines. The care sentence.
 - **Tables:** Limit rule (Above tolerance from).
 - **Day of the change:** old days stay as they were. Open actions go on.
 - **Done when:**
   - A service of 1,000 with 10% patient share counts as 900.
-  - 100 patients, 120,000 net, 15% patient share: 88.7% used by company share. With the setting on net amount: 104.3%.
+  - 100 patients, 120,000 net, 15% patient share: 88.7% used by company share.
   - 5,000 patients, 6,000,000: average 1,200, above the limit 250,000.
   - OPD plus ER is the total, and Patients shows the same number as Limit status.
   - For INP and ICU, the charge of all specialty rows is equal to the card. The rows show no nights, average or status (RULE-70).
   - A stay of 2 nights in ICU and 3 in the ward gives 2 and 3.
-  - A charge that is not billed yet does not count, and shows apart.
   - A patient with Bupa and Bupa Aramco counts once.
   - 99.996% shows as 100.00% and is still Warning.
   - No alert to a team that may not see amounts holds an amount.
 
 ## Phase 3. Not in limit
 
-- **Build:** Settings > Exclusions for service and medication codes: add, import, correct, approve by a second Admin, end date. The medication price rule. The recalculation of the current month and of the 3 months of history when a chemotherapy code is approved. The note "Chemotherapy not yet excluded". Packages and one-day cases shown apart.
+- **Build:** Settings > Exclusions, one table with 8 columns: add, change, import. No dates and no approval. The medication price rule. After a change, this month and the 3 months of history are calculated again: the actual and the target. The note "Chemotherapy not yet excluded". Packages and one-day cases shown apart.
 - **Tables:** Exclusion code. The medication price is a System setting.
 - **Needs:** chemotherapy codes from Pharmacy and Insurance. Without them the phase can go live with the note.
 - **Done when:**
   - 100 patients, 125,000 eligible, 15,000 excluded: average 1,100.00, used 95.7%, room left 5,000.
   - One more patient with chemotherapy only: 101 patients, average 1,089.11, room left 6,150.
   - INP medication at 500.00 is counted, at 500.01 it is not.
-  - The person who added a code cannot approve it.
+  - A code that is Yes in INP and No in OPD is taken out in INP, and counts in OPD.
+  - Small letters in a code make no difference. All rows of the list are read, also after the first 5,000.
 
 ## Phase 4. Targets
 

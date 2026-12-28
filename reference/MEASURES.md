@@ -13,10 +13,10 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 5. **The exact figure decides.** Rounding is only for the screen. 99.996% shows as 100.00% and is still Warning.
 6. **Not known is not zero.** If a figure cannot be calculated, the screen shows "–", and a rule that checks it is not true.
 7. **A credit is not a visit** (PROPOSED). A credit is a line with a minus. It lowers the charge. It adds no patient, no day visited, no visit, no service and no night.
-8. **A line that waits or is not billed counts nowhere,** also not as a patient. The app checks "not billed" first, then "unknown department, specialty or contractor".
+8. **A line that waits counts nowhere,** also not as a patient. It waits when its department, specialty or contractor is unknown. Every other line that Dotcare sends is done and billed, so it counts.
 9. **Nothing calculated is saved** (Hussain, 28 Dec). The page reads the raw lines and calculates each time it opens. Only an Alert and an Action keep the figure of the day they were made.
-10. **"Reads columns" names the columns of the table Charge line.** Another table is named in front, for example Limit rule.limit_amount. From which Dotcare column each one comes: COLUMNS.md.
-11. **Each formula uses only the lines that count.** They belong to the month (`service_at`), the newest complete load (`load_id`), Bupa (`contractor`), AHJ (`hospital`) and the limit group (`visit_class`, `room_class`). They are billed, not cancelled, and have a known specialty. So the cards do not repeat these columns.
+10. **"Reads columns" names the columns of the table Service Line.** Another table is named in front, for example Limit rule.limit_amount. From which Dotcare column each one comes: COLUMNS.md.
+11. **Each formula uses only the lines that count.** They belong to the month (`service_at`), the newest complete load (`load_id`), Bupa (`contractor`), AHJ (`hospital`) and the limit group (`visit_class`, `room_class`). They are not cancelled, and have a known specialty. So the cards do not repeat these columns.
 
 **Example A:** 100 patients, 125,000 eligible, 15,000 not in limit, limit 1,150. **Example B:** 400 patients, 480,000 counted, 35 new patients a day, 21 days left.
 
@@ -42,9 +42,9 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 
 #### Eligible charge
 - **Tells you:** All charges of the month, before anything is taken out
-- **Equation:** Sum of the company share of all lines that are done and billed
+- **Equation:** Sum of the company share of all lines that Dotcare sends
 - **Example:** A: 125,000
-- **Data:** Company share, line status, billed, department, service date
+- **Data:** Company share, line status, department, service date
 - **Reads columns:** company_share
 - **Formula with columns:** SUM(company_share)
 - **When:** After each load
@@ -54,29 +54,15 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: prepare, totals
 
-#### Not billed yet
-- **Tells you:** Work that is done, and will count later
-- **Equation:** Sum of the company share of all lines of this month that are done, but not billed. Only the chosen limit group: OPD and ER, INP, or ICU
-- **Example:** 160 for one consultation. It is not in the counted charge
-- **Data:** Company share, billed
-- **Reads columns:** company_share, line_check, is_paid, doc_number, statement
-- **Formula with columns:** SUM(company_share) of the lines that are not billed. Which column means "billed": IT answers
-- **When:** After each load
-- **Special cases:** A patient with only such lines is not counted yet
-- **Today:** New, PROPOSED
-- **Screen:** Limit status, under Counted charge
-- **Saved in:** Not saved. The page calculates it
-- **Code:** engine.js: prepare
-
 #### Not in limit
 - **Tells you:** What the contract leaves out of the limit
-- **Equation:** Sum of the lines with an approved exclusion code, plus INP and ICU medication with a unit price above {500}
+- **Equation:** Sum of the lines whose insurer and code are in the exclusion list with Yes for their department, plus INP and ICU medication with a unit price above {500}
 - **Example:** A: 15,000. A medication of 500.00 counts, one of 500.01 does not
-- **Data:** Service code, list of exclusion codes, unit price, category, service date
-- **Reads columns:** company_share, service_code, category, unit_price, service_at; Exclusion code.code, limit_group, state, valid_from, valid_to; setting medication_price
-- **Formula with columns:** SUM(company_share) WHERE service_code = Exclusion code.code AND state = Approved AND service_at from valid_from to valid_to. For INP and ICU also WHERE category = "Medication" AND unit_price > medication_price
-- **When:** After each load, and when a code is approved
-- **Special cases:** By code, never by words in a name. Only codes that are Approved and valid on the service date. For the last {3} full months, an approved code counts on every date, also before its first or after its last day. The patient still counts
+- **Data:** Contractor, service code, department, exclusion list, unit price, category
+- **Reads columns:** company_share, contractor, service_code, visit_class, room_class, category, unit_price; Exclusion code.insurer, service_code, excluded_opd, excluded_er, excluded_inp, excluded_icu; setting medication_price
+- **Formula with columns:** SUM(company_share) WHERE contractor = Exclusion code.insurer AND service_code = Exclusion code.service_code AND the column of the department (excluded_opd, excluded_er, excluded_inp or excluded_icu) = Yes. For INP and ICU also WHERE category = "Medication" AND unit_price > medication_price
+- **When:** After each load, and when the list changes
+- **Special cases:** By code, never by words in a name. Capital and small letters are the same. The list has no dates, so a code counts in every month: this month and the last {3} full months. So the line leaves the actual and the target. The patient still counts
 - **Today:** New. Today everything counts
 - **Screen:** Limit status, Drill-down
 - **Saved in:** Not saved. The page calculates it
@@ -98,7 +84,7 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 
 #### Unique patients
 - **Tells you:** How many different people came this month
-- **Equation:** Number of different patient IDs with at least one line that counts: done, billed, and with a known department, specialty and contractor
+- **Equation:** Number of different patient IDs with at least one line that counts: not cancelled, and with a known department, specialty and contractor
 - **Example:** One patient in OPD, ER and two specialties = 1
 - **Data:** Patient ID, service date
 - **Reads columns:** patient_id
@@ -405,10 +391,10 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** For each one: counted charge, patients, average, and share = its counted charge ÷ all counted charge × 100
 - **Example:** Orthopedics 191,000 of 1,144,974 = 16.7%
 - **Data:** Counted charge, patient ID, specialty, doctor, service code
-- **Reads columns:** company_share, patient_id, specialty, doctor, service_code
-- **Formula with columns:** GROUP BY specialty (or doctor, or service_code): SUM(company_share), COUNT DISTINCT(patient_id). Share = own SUM ÷ total SUM × 100
+- **Reads columns:** company_share, patient_id, specialty, visit_doctor (INP and ICU: admitted_doctor), service_code
+- **Formula with columns:** GROUP BY specialty (or visit_doctor, or service_code): SUM(company_share), COUNT DISTINCT(patient_id). Share = own SUM ÷ total SUM × 100
 - **When:** After each load
-- **Special cases:** The charges add up to the total. The patients do not, because one patient can have two specialties. A charge belongs to the doctor who ordered it. No such column was seen yet, so the code uses the doctor of the visit until IT answers. INP and ICU: only charge and share. A stay with 6 nights in Internal Medicine and 4 in Orthopedics would give 10 nights to both
+- **Special cases:** The charges add up to the total. The patients do not, because one patient can have two specialties. OPD and ER: a charge belongs to the doctor of the visit. INP and ICU: to the admitted doctor. INP and ICU: only charge and share. A stay with 6 nights in Internal Medicine and 4 in Orthopedics would give 10 nights to both
 - **Today:** Changed: today OPD + ER is double the total. The new calculation counts each line once
 - **Screen:** Limit status, Drill-down
 - **Saved in:** Not saved. The page calculates it
@@ -419,7 +405,7 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Counted charge − patients × limit
 - **Example:** 100 patients, 139,500: 139,500 − 115,000 = +24,500
 - **Data:** Counted charge, patients, limit
-- **Reads columns:** company_share, patient_id, specialty, doctor; Limit rule.limit_amount
+- **Reads columns:** company_share, patient_id, specialty, visit_doctor; Limit rule.limit_amount
 - **Formula with columns:** Counted charge − COUNT DISTINCT(patient_id) × limit_amount
 - **When:** After each load
 - **Special cases:** The limit is for the account, not for a specialty. So this is only a comparison. Not for INP and ICU: a night belongs to the whole stay, not to one specialty
@@ -461,10 +447,10 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Services: number of lines ÷ patients. Visits: number of visits ÷ patients
 - **Example:** 90 lines for 30 patients = 3.0 services a patient
 - **Data:** Lines, visit ID, patient ID
-- **Reads columns:** line_id, visit_id, patient_id, specialty, doctor
+- **Reads columns:** line_id, visit_id, patient_id, specialty, visit_doctor
 - **Formula with columns:** COUNT(line_id) ÷ COUNT DISTINCT(patient_id). Visits: COUNT DISTINCT(visit_id) ÷ COUNT DISTINCT(patient_id)
 - **When:** After each load
-- **Special cases:** The quantity does not count: 2 boxes on one line = 1 service. Lines that are not in the limit count here, because the doctor ordered them. A credit does not
+- **Special cases:** The quantity does not count: 2 boxes on one line = 1 service. Lines that are not in the limit count here too. A credit does not
 - **Today:** New
 - **Screen:** Drill-down
 - **Saved in:** Not saved. The page calculates it
@@ -489,8 +475,8 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Number of visits and amount, for packages and for one-day cases
 - **Example:** 1 package 9,600, 1 one-day case 2,800
 - **Data:** Package code, visit type
-- **Reads columns:** visit_id, company_share, package_id, package_role
-- **Formula with columns:** COUNT DISTINCT(visit_id), SUM(company_share) WHERE package_id is filled OR package_role is not "Standalone". One-day cases: no column known yet, IT answers
+- **Reads columns:** visit_id, company_share, package_id
+- **Formula with columns:** COUNT DISTINCT(visit_id), SUM(company_share) WHERE package_id is filled, only INP and ICU. One-day cases: no column known yet, IT answers
 - **When:** After each load
 - **Special cases:** Only inpatient. OPD packages count in OPD and ER. No limit here, so the exclusion codes do not matter
 - **Today:** New
@@ -507,10 +493,10 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Counted charge ÷ patients, over the last {3} full months
 - **Example:** C: 480,000 ÷ 300 = 1,600
 - **Data:** Lines of the last {3} full months
-- **Reads columns:** company_share, patient_id, service_at, visit_class, specialty, doctor; setting history_months, min_patients_history
-- **Formula with columns:** SUM(company_share) of the last history_months full months ÷ COUNT DISTINCT(patient_id + month of service_at). GROUP BY visit_class, specialty, doctor
+- **Reads columns:** company_share, patient_id, service_at, visit_class, specialty, visit_doctor; setting history_months, min_patients_history
+- **Formula with columns:** SUM(company_share) of the last history_months full months ÷ COUNT DISTINCT(patient_id + month of service_at). GROUP BY visit_class, specialty, visit_doctor
 - **When:** On day 1 of a month, and when a load or a code changes these months
-- **Special cases:** Patients are counted for each month. Fewer than {10} patients in the history: the normal average of the level above, and the screen says so. The total has no level above: it is always its own. Approved exclusion codes are taken out of all {3} months
+- **Special cases:** Patients are counted for each month. Fewer than {10} patients in the history: the normal average of the level above, and the screen says so. The total has no level above: it is always its own. Exclusion codes are taken out of all {3} months
 - **Today:** New
 - **Screen:** Targets (click a name), Drill-down
 - **Saved in:** Not saved. The page calculates it
@@ -591,7 +577,7 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** For each month: counted charge ÷ unique patients of that month
 - **Example:** Orthopedics: October 155,000 ÷ 100 = 1,550. November 1,600. December 1,650. Now 85,000 ÷ 50 = 1,700, against a normal average of 1,600
 - **Data:** Lines of the last {3} full months and of this month
-- **Reads columns:** company_share, patient_id, service_at, specialty, doctor, visit_class
+- **Reads columns:** company_share, patient_id, service_at, specialty, visit_doctor, visit_class
 - **Formula with columns:** GROUP BY month of service_at: Counted charge ÷ COUNT DISTINCT(patient_id), WHERE specialty (or doctor) = the name
 - **When:** After each load
 - **Special cases:** A patient counts once in each month. A month without patients: "–". This month is not finished. It is information: no status, no alert, no task. A specialty in OPD and in ER: a patient of both counts once in a month here, but once in each department in the normal average
@@ -684,7 +670,7 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Reads columns:** company_share, category
 - **Formula with columns:** SUM(company_share) WHERE category = "Medication" ÷ Counted charge × 100
 - **When:** After each load
-- **Special cases:** Medication that is not in the limit is left out of both. For last month, an approved code counts on every date
+- **Special cases:** Medication that is not in the limit is left out of both. The exclusion list counts for last month too
 - **Today:** New
 - **Screen:** None now
 - **Saved in:** Not saved. The page calculates it
@@ -709,7 +695,7 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** (Services a patient of the doctor ÷ services a patient of the specialty − 1) × 100
 - **Example:** 3.6 against 3.0 = 20% more.
 - **Data:** Services a patient
-- **Reads columns:** line_id, patient_id, doctor, specialty
+- **Reads columns:** line_id, patient_id, visit_doctor, specialty
 - **Formula with columns:** (COUNT(line_id) ÷ COUNT DISTINCT(patient_id) of the doctor ÷ the same of the specialty − 1) × 100
 - **When:** After each load
 - **Special cases:** It starts a review, never a cap. A doctor in two specialties is compared with the one that has most of the patients
@@ -753,7 +739,7 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Expected average at month end on the day of sending, compared with {7} days after Done. Lower = Improved. Equal or higher = No improvement
 - **Example:** 1,362 when it was sent, 1,331 after: Improved
 - **Data:** Average of the doctor, the specialty or the account, whichever the action should change
-- **Reads columns:** service_at, company_share, patient_id, specialty, doctor; Action.measured_by, measured_item, average_before
+- **Reads columns:** service_at, company_share, patient_id, specialty, visit_doctor; Action.measured_by, measured_item, average_before
 - **Formula with columns:** Expected charge ÷ Expected patients, compared with Action.average_before
 - **When:** On the day of sending, and {7} days after Done
 - **Special cases:** Expected average = (charge now + charge a day × days left) ÷ expected patients, with the worse pace. After the month end: the final average
@@ -822,6 +808,6 @@ The doctors of the first specialty share its 75,000 in the same way. 20 patients
 
 `code/test-lines.csv` has invented lines: 3 months of history and one January. The first column says in which load a line comes. `code/test-expected.csv` has the result of each measure after load 1 and load 2. `node code/test.js` checks both, and all cases before, on and after a limit.
 
-It has one line for each difficult case: a patient in OPD and ER, two specialties, Bupa and Bupa Aramco, a cancelled line, a patient with only cancelled lines, a line that is not billed, a credit, two equal services on one day, two late charges, chemotherapy, medication at 500.00 and 500.01, a new doctor, a doctor in OPD and ER, no diagnosis, ICU and ward on one day, a room line with 2 nights, a stay over the month end, a one-day case, a package, an unknown department and an unknown contractor.
+It has one line for each difficult case: a patient in OPD and ER, two specialties, Bupa and Bupa Aramco, a cancelled line, a patient with only cancelled lines, a credit, two equal services on one day, two late charges, chemotherapy, medication at 500.00 and 500.01, a new doctor, a doctor in OPD and ER, no diagnosis, ICU and ward on one day, a room line with 2 nights, a stay over the month end, a one-day case, a package, an unknown department and an unknown contractor.
 
 The set is small. So January has no status: it has fewer than {50} patients, and its rows have fewer than {10}. The history has more, so there the level of {10} patients is tested. The forecast has its own cases.
