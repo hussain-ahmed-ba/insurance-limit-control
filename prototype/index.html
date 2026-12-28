@@ -105,7 +105,7 @@ dialog.big{max-width:860px}.nl>.m{width:58px}.nl{border:1px solid var(--line);bo
 .hw{background:#e8e3ff;color:#43308f;font-size:11px;font-weight:600;line-height:17px;height:18px;border-radius:9px;padding:0 7px;margin-left:5px;vertical-align:middle;letter-spacing:0;text-transform:none;white-space:nowrap}.dv{border-style:dashed;border-color:#7a66c9}.eq{background:var(--head);border-radius:9px;padding:9px 11px}
 .hl .card:has(>header .nt),.hl .kpi:has(.nt),.hl .pill:has(.nt),.hl .care:has(.nt),.hl .kv:has(.nt),.hl .row:has(>.nt),.hl .ban:has(.nt),.hl .tbl thead th:has(.nt),.hl .tbl tr:has(>th[scope] .nt){outline:2px solid #e8891c;outline-offset:-1px}.hl .care:has(.nt){border-radius:9px;padding:4px 8px}.hl .row:has(>.nt){border-radius:9px;outline-offset:5px}
 /* one line above the Drill-down, ticks in Actions, "Show more" */
-.sum{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:12px 18px;margin-bottom:14px}.two.even{align-items:start}@media(min-width:1180px){.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two.even .bar{grid-template-columns:minmax(150px,1.5fr) minmax(0,1fr) 104px}}.two.even .bars{min-height:0;flex:none}.more1{padding:12px 18px}.more1 .row{margin:0}
+.sum{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:12px 18px;margin-bottom:14px}.two.even{align-items:start}@media(min-width:1180px){.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two.even .bar{grid-template-columns:minmax(150px,1.5fr) minmax(0,1fr) 104px}}.two.even .bars{min-height:0;flex:none}.more1{padding:12px 18px}.more1 .row{margin:0}.spark{display:block;width:100%;max-width:420px;height:54px;margin:4px 0}.bar .spark{height:46px;margin:0}.spark line{stroke:var(--pri);stroke-width:2;vector-effect:non-scaling-stroke}.spark .part{stroke-dasharray:3 4}.spark .nrm{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:7 5}.spark circle{fill:var(--pri)}
 .ck1{width:18px;height:18px;accent-color:var(--pri);flex:none}.ckl{display:flex;gap:9px;align-items:center;font-weight:600;min-height:36px;cursor:pointer}.ckc{width:36px}tr.on td{background:color-mix(in srgb,var(--soft) 55%,var(--solid))!important}.btn:disabled{opacity:.5;cursor:default}
 .nowd{font-size:13px}.nowd td,.nowd th{padding:9px 7px}.nowd .btn{padding:6px 9px;font-size:12.5px}.nowd td:nth-child(2){min-width:0}.nowd .acts{min-width:66px;flex-wrap:nowrap}.nowd .nm{min-width:150px}.bar1 .src{flex:0 1 200px;min-width:120px}.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.k5 b{font-size:clamp(15px,1.55vw,20px)}@media(max-width:1000px){.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}.rnd{border-radius:50%;width:30px;height:30px;font-weight:600;font-size:13px}.rnd[aria-current]{background:var(--pri);color:var(--prit)}.rnd:disabled{opacity:.4}.pgr{gap:6px;margin:12px 0 0}.pgr select{border:1px solid var(--line);border-radius:9px;background:var(--solid);color:var(--ink);padding:6px 8px;font:inherit}
 .bar1{align-items:center}.bar1>.row{margin:0;gap:8px}.none1{text-align:center;padding:36px 12px}.none1 svg{width:22px;height:22px;color:var(--mut)}.none1 b{display:block;margin:6px 0}.btn.bad{color:var(--red)}.safe{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:10px 14px;margin:0 0 16px}
@@ -135,7 +135,7 @@ Insurance Limit Control. 27 Dec 2026. Status: **DRAFT, not approved.** For Akmal
 
 One card for each figure. The prototype shows the same cards: choose "Developer" above the app, then "How?" beside a figure. The steps, in the order in which the code runs, are in CALCULATION-FLOW.md. The code is in the folder `code/`.
 
-## 1. Eight rules for every measure
+## 1. Eleven rules for every measure
 
 1. **One place.** The page calculates a figure once, with `code/engine.js`. Screens, rules and messages use that result.
 2. **Unique patients are counted again on each level.** Never add them up.
@@ -145,6 +145,9 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 6. **Not known is not zero.** If a figure cannot be calculated, the screen shows "–", and a rule that checks it is not true.
 7. **A credit is not a visit** (PROPOSED). A credit is a line with a minus. It lowers the charge. It adds no patient, no day visited, no visit, no service and no night.
 8. **A line that waits or is not billed counts nowhere,** also not as a patient. The app checks "not billed" first, then "unknown department, specialty or contractor".
+9. **Nothing calculated is saved** (Hussain, 28 Dec). The page reads the raw lines and calculates each time it opens. Only an Alert and an Action keep the figure of the day they were made.
+10. **"Reads columns" names the columns of the table Charge line.** Another table is named in front, for example Limit rule.limit_amount. From which Dotcare column each one comes: COLUMNS.md.
+11. **Each formula uses only the lines that count.** They belong to the month (`service_at`), the newest complete load (`load_id`), Bupa (`contractor`), AHJ (`hospital`) and the limit group (`visit_class`, `room_class`). They are billed, not cancelled, and have a known specialty. So the cards do not repeat these columns.
 
 **Example A:** 100 patients, 125,000 eligible, 15,000 not in limit, limit 1,150. **Example B:** 400 patients, 480,000 counted, 35 new patients a day, 21 days left.
 
@@ -157,6 +160,8 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Fall % = (patients of the old load − patients of the new load) ÷ patients of the old load × 100. The same for the charge
 - **Example:** 851 patients before, 610 now: a fall of 28%. That is more than {20%}, so the load is On hold
 - **Data:** All lines of this month and last month, number of lines that Dotcare says it sent
+- **Reads columns:** patient_id, company_share, service_at, load_id; Load run.lines_expected
+- **Formula with columns:** (old COUNT DISTINCT(patient_id) − new COUNT DISTINCT(patient_id)) ÷ old COUNT DISTINCT(patient_id) × 100. The same with SUM(company_share)
 - **When:** At the end of each load, before anything is shown
 - **Special cases:** An empty load is On hold. Missing lines: Failed. Day 1 of a month has no patients yet: that is normal, because each month is compared with itself
 - **Today:** New
@@ -171,11 +176,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Sum of the company share of all lines that are done and billed
 - **Example:** A: 125,000
 - **Data:** Company share, line status, billed, department, service date
+- **Reads columns:** company_share
+- **Formula with columns:** SUM(company_share)
 - **When:** After each load
 - **Special cases:** Cancelled lines do not count. A credit has a minus and lowers the sum. An unknown department, specialty or contractor waits in "Map source values" and does not count. Inpatient packages and one-day cases are not in the INP charge: they have their own card
 - **Today:** Changed: today it comes ready from SQL (Dataflow, once a day). New: the page adds up the Dotcare lines
 - **Screen:** Limit status, as the total of Charge by type
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: prepare, totals
 
 #### Not billed yet
@@ -183,11 +190,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Sum of the company share of all lines of this month that are done, but not billed. Only the chosen limit group: OPD and ER, INP, or ICU
 - **Example:** 160 for one consultation. It is not in the counted charge
 - **Data:** Company share, billed
+- **Reads columns:** company_share, line_check, is_paid, doc_number, statement
+- **Formula with columns:** SUM(company_share) of the lines that are not billed. Which column means "billed": IT answers
 - **When:** After each load
 - **Special cases:** A patient with only such lines is not counted yet
 - **Today:** New, PROPOSED
 - **Screen:** Limit status, under Counted charge
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: prepare
 
 #### Not in limit
@@ -195,11 +204,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Sum of the lines with an approved exclusion code, plus INP and ICU medication with a unit price above {500}
 - **Example:** A: 15,000. A medication of 500.00 counts, one of 500.01 does not
 - **Data:** Service code, list of exclusion codes, unit price, category, service date
+- **Reads columns:** company_share, service_code, category, unit_price, service_at; Exclusion code.code, limit_group, state, valid_from, valid_to; setting medication_price
+- **Formula with columns:** SUM(company_share) WHERE service_code = Exclusion code.code AND state = Approved AND service_at from valid_from to valid_to. For INP and ICU also WHERE category = "Medication" AND unit_price > medication_price
 - **When:** After each load, and when a code is approved
 - **Special cases:** By code, never by words in a name. Only codes that are Approved and valid on the service date. For the last {3} full months, an approved code counts on every date, also before its first or after its last day. The patient still counts
 - **Today:** New. Today everything counts
 - **Screen:** Limit status, Drill-down
-- **Saved in:** Daily result, and the reason on each line
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: exclusionReason, totals
 
 #### Counted charge
@@ -207,11 +218,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Eligible charge − not in limit
 - **Example:** A: 125,000 − 15,000 = 110,000
 - **Data:** Eligible charge, not in limit
+- **Reads columns:** company_share, and the columns of "Not in limit"
+- **Formula with columns:** SUM(company_share) − SUM(company_share of the lines not in the limit)
 - **When:** After each load
 - **Special cases:** Two equal services on one day both count. Every screen uses this same figure
 - **Today:** Changed: the excluded items are taken out first
 - **Screen:** Limit status, Drill-down, Patients
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: totals
 
 #### Unique patients
@@ -219,11 +232,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Number of different patient IDs with at least one line that counts: done, billed, and with a known department, specialty and contractor
 - **Example:** One patient in OPD, ER and two specialties = 1
 - **Data:** Patient ID, service date
+- **Reads columns:** patient_id
+- **Formula with columns:** COUNT DISTINCT(patient_id)
 - **When:** After each load
 - **Special cases:** A patient with only chemotherapy counts. A patient with only cancelled lines does not (PROPOSED). A patient with only a credit does not (PROPOSED). Bupa and Bupa Aramco: one patient
 - **Today:** Same count, from the Dotcare lines
 - **Screen:** Limit status, Drill-down
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: totals
 
 #### Nights
@@ -231,11 +246,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Number of different pairs of patient and date with a room line
 - **Example:** ICU on 10 and 11 January, ward on 12, 13 and 14: 2 ICU nights and 3 ward nights
 - **Data:** Room class, quantity, service date, department, patient ID
+- **Reads columns:** patient_id, service_at, category, quantity, room_class
+- **Formula with columns:** COUNT DISTINCT(patient_id + date of service_at) WHERE category = the category of a room night. quantity 3 = 3 dates. The category: IT answers
 - **When:** After each load
 - **Special cases:** One room line with quantity 3 = 3 nights, each on its own date and with a third of the amount. A stay over the month end: each night in its own month. ICU and ward on one date: one night, in the unit of the last room line of that day (PROPOSED). The amount of each line stays in the unit of that line. The department says if a line is INP or ICU
 - **Today:** Changed: counted from the room lines
 - **Screen:** Limit status, INP and ICU
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: prepare, nightsByPatient
 
 #### Average
@@ -243,11 +260,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Counted charge ÷ unique patients. INP and ICU: ÷ nights
 - **Example:** A: 110,000 ÷ 100 = 1,100.00
 - **Data:** Counted charge, unique patients or nights
+- **Reads columns:** company_share, patient_id. INP and ICU: the columns of "Nights"
+- **Formula with columns:** Counted charge ÷ COUNT DISTINCT(patient_id). INP and ICU: ÷ Nights
 - **When:** After each load
 - **Special cases:** No patients: "–"
 - **Today:** Same equation, with the new counted charge
 - **Screen:** Limit status, Drill-down
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: summary
 
 #### Limit total
@@ -255,11 +274,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Unique patients × limit. INP and ICU: nights × limit
 - **Example:** A: 100 × 1,150 = 115,000
 - **Data:** Unique patients or nights, limit rule of that day
+- **Reads columns:** patient_id; Limit rule.limit_amount
+- **Formula with columns:** COUNT DISTINCT(patient_id) × Limit rule.limit_amount. INP and ICU: Nights × limit_amount
 - **When:** After each load, and when a limit changes
 - **Special cases:** A limit that changes in the month: each day uses the limit of that day, the month result uses the limit of its last day (PROPOSED)
 - **Today:** Same
 - **Screen:** Limit status
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: limitRule, summary
 
 #### Used %
@@ -267,11 +288,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Counted charge ÷ limit total × 100
 - **Example:** A: 110,000 ÷ 115,000 = 95.7%
 - **Data:** Counted charge, limit total
+- **Reads columns:** company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** Counted charge ÷ Limit total × 100
 - **When:** After each load
 - **Special cases:** No patients: "–"
 - **Today:** Changed: the excluded items are taken out first
 - **Screen:** Limit status, Alerts
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: summary
 
 #### Room left
@@ -279,11 +302,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Limit total − counted charge
 - **Example:** A: 115,000 − 110,000 = 5,000
 - **Data:** Limit total, counted charge
+- **Reads columns:** company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** Limit total − Counted charge
 - **When:** After each load
 - **Special cases:** Below 0: the card "Loss to date" shows instead
 - **Today:** Same equation
 - **Screen:** Limit status
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: summary
 
 #### Loss to date
@@ -291,11 +316,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Counted charge − limit total, when it is above 0
 - **Example:** 5,000 patients, 6,000,000: 6,000,000 − 5,750,000 = 250,000
 - **Data:** Counted charge, limit total
+- **Reads columns:** company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** MAX(0, Counted charge − Limit total)
 - **When:** After each load
 - **Special cases:** It starts at 100%, not at 120%. Months are not added together: a good month does not pay for a bad one
 - **Today:** Same equation
 - **Screen:** Limit status
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: summary
 
 #### Status
@@ -303,11 +330,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Used % below {90}: Within limit. From {90}: Warning. From {100}: Over limit. From {120}: Above tolerance
 - **Example:** A: 95.7% = Warning
 - **Data:** Used %, limit rule
+- **Reads columns:** company_share, patient_id; Limit rule.warning_from, over_from, tolerance_from, min_count
+- **Formula with columns:** Used % against warning_from, over_from and tolerance_from. COUNT < min_count: "Not enough data"
 - **When:** After each load, and when a limit rule changes
 - **Special cases:** Fewer than {50} patients or nights: "Not enough data". The exact figure decides, not the rounded one
 - **Today:** Changed: "Above tolerance" is new, and Warning starts at the level of the limit rule
 - **Screen:** Limit status, Alerts
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: status
 
 ### Group: Day by day
@@ -317,11 +346,13 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** For each date: counted charge, patients of that day, and the average of the month until that day
 - **Example:** 26 January: charge 41,200, 38 patients, average until then 1,344
 - **Data:** Service date, counted charge, patient ID
+- **Reads columns:** service_at, company_share, patient_id
+- **Formula with columns:** GROUP BY date of service_at: SUM(company_share), COUNT DISTINCT(patient_id)
 - **When:** After each load
 - **Special cases:** A patient who comes on two days is in both days, but once in the month. So the days do not add up to the month
 - **Today:** Changed: the page calculates it from the lines. If nobody opened the app on a day, that day is still there
 - **Screen:** Limit status, Day by day
-- **Saved in:** Daily result, for the values as they were shown
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: dayByDay
 
 #### Busy day
@@ -329,6 +360,8 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 - **Equation:** Patients of the day ÷ average patients a day of the {7} days before × 100, above {120%}
 - **Example:** 10 patients a day last week. 12 today = 120%: not busy. 13 = 130%: busy
 - **Data:** Patients of each day, limit rule
+- **Reads columns:** service_at, patient_id; Limit rule.busy_day_above; setting pace_days
+- **Formula with columns:** COUNT DISTINCT(patient_id) of the date ÷ average of the pace_days dates before × 100 > busy_day_above
 - **When:** After each load
 - **Special cases:** No mark on the first {7} days of the month, or when nobody came on the {7} days before. It is information, no alert and no task
 - **Today:** Same idea, calculated by the page
@@ -347,11 +380,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Last {7} days: (patients now − patients {7} days ago) ÷ {7}. Since day 1: patients now ÷ days
 - **Example:** 600 now, 390 seven days ago: 210 ÷ 7 = 30 a day
 - **Data:** Unique patients of full days
+- **Reads columns:** service_at, patient_id; setting pace_days
+- **Formula with columns:** (COUNT DISTINCT(patient_id) until the last full day − the same until pace_days earlier) ÷ pace_days. Since day 1: ÷ number of days
 - **When:** After the first load of a day
 - **Special cases:** Only patients who are new this month. A second visit adds nobody
 - **Today:** Same
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: pace
 
 #### Charge a day
@@ -359,11 +394,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Last {7} days: (charge now − charge {7} days ago) ÷ {7}. Since day 1: charge now ÷ days
 - **Example:** 600,000 now, 300,000 seven days ago: 42,857 a day
 - **Data:** Counted charge of full days
+- **Reads columns:** service_at, company_share; setting pace_days
+- **Formula with columns:** (Counted charge until the last full day − the same until pace_days earlier) ÷ pace_days. Since day 1: ÷ number of days
 - **When:** After the first load of a day
 - **Special cases:** Full days only
 - **Today:** Changed: today "since day 1" is worked out backwards from the average and the rounded expected patients. That gives a small difference. The new way is charge ÷ days
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: pace
 
 #### Expected patients
@@ -371,11 +408,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Patients now + new patients a day × days left, rounded to a whole patient
 - **Example:** B: 400 + 35 × 21 = 1,135
 - **Data:** Patients, new patients a day, days left
+- **Reads columns:** service_at, patient_id
+- **Formula with columns:** COUNT DISTINCT(patient_id) + ROUND(New patients a day × days left)
 - **When:** After the first load of a day
 - **Special cases:** Last day of the month: expected = now
 - **Today:** Same
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project
 
 #### Expected charge
@@ -383,11 +422,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Counted charge now + charge a day × days left
 - **Example:** 600,000 + (300,000 ÷ 7) × 11 = 1,071,429
 - **Data:** Counted charge, charge a day, days left
+- **Reads columns:** service_at, company_share
+- **Formula with columns:** Counted charge + Charge a day × days left
 - **When:** After the first load of a day
 - **Special cases:** Last day of the month: expected = now
 - **Today:** Same
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project
 
 #### Expected used %
@@ -395,11 +436,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Expected charge ÷ (expected patients × limit) × 100. The expected status comes from it
 - **Example:** 1,071,429 ÷ (930 × 1,150) = 100.2%, expected status Over limit
 - **Data:** Expected charge, expected patients, limit rule
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** Expected charge ÷ (Expected patients × limit_amount) × 100
 - **When:** After the first load of a day
 - **Special cases:** The worse of the two paces is used for alerts and rules
 - **Today:** Same equation. The choice of the worse pace is now written down
 - **Screen:** Limit status, Alerts
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project, forecast
 
 #### At risk
@@ -407,11 +450,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Used % now, or expected used %, is {90%} or more
 - **Example:** Used now 85%, expected 93%: at risk
 - **Data:** Used %, expected used %, limit rule
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.warning_from, min_count
+- **Formula with columns:** MAX(Used %, Expected used %) ≥ warning_from AND COUNT ≥ min_count
 - **When:** After each load
 - **Special cases:** Fewer than {50} patients: not at risk
 - **Today:** New
 - **Screen:** None now
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: atRisk
 
 #### Allowed a day
@@ -419,11 +464,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** (Limit × expected patients − counted charge) ÷ days left
 - **Example:** B: (1,150 × 1,135 − 480,000) ÷ 21 = 39,297.62
 - **Data:** Limit, expected patients, counted charge, days left
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** (limit_amount × Expected patients − Counted charge) ÷ days left
 - **When:** After the first load of a day
 - **Special cases:** Nothing left: "Smallest loss" shows instead. Last day: "–"
 - **Today:** Same
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project
 
 #### Highest average per new patient
@@ -431,11 +478,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** (Limit × expected patients − counted charge) ÷ (expected patients − patients now)
 - **Example:** B: 825,250 ÷ 735 = 1,122.79
 - **Data:** The same as Allowed a day
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** (limit_amount × Expected patients − Counted charge) ÷ (Expected patients − COUNT DISTINCT(patient_id))
 - **When:** After the first load of a day
 - **Special cases:** It must also cover patients who come back. No new patients expected: "–"
 - **Today:** Same
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project
 
 #### Smallest loss
@@ -443,11 +492,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Counted charge − limit × expected patients, when it is above 0
 - **Example:** 1,000 patients, 1,400,000, 40 new a day, 5 days left: 1,400,000 − 1,380,000 = 20,000
 - **Data:** Counted charge, limit, expected patients
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** MAX(0, Counted charge − limit_amount × Expected patients)
 - **When:** After the first load of a day
 - **Special cases:** More new patients than expected make it smaller
 - **Today:** New. Today the screen says "None left"
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: project
 
 #### Met or missed
@@ -455,11 +506,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Charge of the last full day ≤ "Allowed a day" that was calculated the day before = Met. Otherwise Missed
 - **Example:** Allowed 39,298, charged 41,200: Missed
 - **Data:** Charge of the last full day, allowed a day of the day before
+- **Reads columns:** service_at, company_share, patient_id; Limit rule.limit_amount
+- **Formula with columns:** SUM(company_share) of the last full day ≤ Allowed a day, calculated from the lines until the day before
 - **When:** After the first load of a day
 - **Special cases:** Day 1 has no day before: "–"
 - **Today:** New
 - **Screen:** Limit status, Month-end forecast
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: metOrMissed
 
 #### New patients needed
@@ -467,6 +520,8 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Loss ÷ (limit − usual charge of an invited patient), rounded up
 - **Example:** Loss 130,000, usual charge 500: 130,000 ÷ 650 = 200
 - **Data:** Loss, limit, usual charge of an invited patient
+- **Reads columns:** company_share, patient_id, specialty, service_at; Limit rule.limit_amount
+- **Formula with columns:** ROUND UP(Loss ÷ (limit_amount − Usual charge of an invited patient))
 - **When:** When a task for more campaigns is made
 - **Special cases:** The usual charge is at or above the limit: no figure, because more patients would not help
 - **Today:** New
@@ -481,11 +536,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** For each one: counted charge, patients, average, and share = its counted charge ÷ all counted charge × 100
 - **Example:** Orthopedics 191,000 of 1,144,974 = 16.7%
 - **Data:** Counted charge, patient ID, specialty, doctor, service code
+- **Reads columns:** company_share, patient_id, specialty, doctor, service_code
+- **Formula with columns:** GROUP BY specialty (or doctor, or service_code): SUM(company_share), COUNT DISTINCT(patient_id). Share = own SUM ÷ total SUM × 100
 - **When:** After each load
-- **Special cases:** The charges add up to the total. The patients do not, because one patient can have two specialties. A charge belongs to the doctor who ordered it. INP and ICU: only charge and share. A stay with 6 nights in Internal Medicine and 4 in Orthopedics would give 10 nights to both
+- **Special cases:** The charges add up to the total. The patients do not, because one patient can have two specialties. A charge belongs to the doctor who ordered it. No such column was seen yet, so the code uses the doctor of the visit until IT answers. INP and ICU: only charge and share. A stay with 6 nights in Internal Medicine and 4 in Orthopedics would give 10 nights to both
 - **Today:** Changed: today OPD + ER is double the total. The new calculation counts each line once
 - **Screen:** Limit status, Drill-down
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: rows
 
 #### Against the Bupa limit
@@ -493,6 +550,8 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Counted charge − patients × limit
 - **Example:** 100 patients, 139,500: 139,500 − 115,000 = +24,500
 - **Data:** Counted charge, patients, limit
+- **Reads columns:** company_share, patient_id, specialty, doctor; Limit rule.limit_amount
+- **Formula with columns:** Counted charge − COUNT DISTINCT(patient_id) × limit_amount
 - **When:** After each load
 - **Special cases:** The limit is for the account, not for a specialty. So this is only a comparison. Not for INP and ICU: a night belongs to the whole stay, not to one specialty
 - **Today:** Same
@@ -505,6 +564,8 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** The {5} specialties with the largest amount above their target today
 - **Example:** Orthopedics +24,500, Cardiology +18,000
 - **Data:** Plus or minus of each specialty (Targets)
+- **Reads columns:** company_share, patient_id, specialty, visit_class, service_at; Limit rule.limit_amount; settings top_number, min_patients_row
+- **Formula with columns:** Plus or minus of each specialty, largest first, the first top_number. Only COUNT DISTINCT(patient_id) ≥ min_patients_row
 - **When:** After each load
 - **Special cases:** Only specialties with {10} patients or more, and only those above. OPD and ER only: INP and ICU have no target yet, so Limit status shows "Charge by specialty" there
 - **Today:** New
@@ -517,11 +578,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Counted charge for each service category. Below it, the items not in the limit for each reason
 - **Example:** Radiology 310,000. Not in limit, chemotherapy: 146,000
 - **Data:** Service category, counted charge, reason
+- **Reads columns:** company_share, category, and the columns of "Not in limit"
+- **Formula with columns:** GROUP BY category: SUM(company_share). Lines not in the limit: GROUP BY Exclusion code.category
 - **When:** After each load
 - **Special cases:** All rows together = eligible charge
 - **Today:** New
 - **Screen:** Limit status
-- **Saved in:** Monthly result, for the medication share
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: byType
 
 #### Services and visits a patient
@@ -529,18 +592,22 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Services: number of lines ÷ patients. Visits: number of visits ÷ patients
 - **Example:** 90 lines for 30 patients = 3.0 services a patient
 - **Data:** Lines, visit ID, patient ID
+- **Reads columns:** line_id, visit_id, patient_id, specialty, doctor
+- **Formula with columns:** COUNT(line_id) ÷ COUNT DISTINCT(patient_id). Visits: COUNT DISTINCT(visit_id) ÷ COUNT DISTINCT(patient_id)
 - **When:** After each load
 - **Special cases:** The quantity does not count: 2 boxes on one line = 1 service. Lines that are not in the limit count here, because the doctor ordered them. A credit does not
 - **Today:** New
 - **Screen:** Drill-down
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: rows
 
 #### By diagnosis or by service
 - **Tells you:** What is behind a doctor's charge
 - **Equation:** Counted charge, patients and quantity for each main diagnosis, or for each service
 - **Example:** Knee pain 12,400 from 9 patients
-- **Data:** Main diagnosis of the visit, service code
+- **Data:** Diagnosis text of the visit, service code
+- **Reads columns:** company_share, patient_id, quantity, diagnosis, service_code, service_name
+- **Formula with columns:** GROUP BY diagnosis, or BY service_code: SUM(company_share), COUNT DISTINCT(patient_id), SUM(quantity)
 - **When:** When the user opens a doctor
 - **Special cases:** No diagnosis: the row "No diagnosis". Both ways give the same total. No target and no status here
 - **Today:** Changed: the diagnosis is new
@@ -553,11 +620,13 @@ Each figure in this group has two versions: with the pace of the **last {7} full
 - **Equation:** Number of visits and amount, for packages and for one-day cases
 - **Example:** 1 package 9,600, 1 one-day case 2,800
 - **Data:** Package code, visit type
+- **Reads columns:** visit_id, company_share, package_id, package_role
+- **Formula with columns:** COUNT DISTINCT(visit_id), SUM(company_share) WHERE package_id is filled OR package_role is not "Standalone". One-day cases: no column known yet, IT answers
 - **When:** After each load
 - **Special cases:** Only inpatient. OPD packages count in OPD and ER. No limit here, so the exclusion codes do not matter
 - **Today:** New
 - **Screen:** Limit status, INP
-- **Saved in:** Daily result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: groupOf, outsideRate
 
 ### Group: Target today
@@ -569,11 +638,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Counted charge ÷ patients, over the last {3} full months
 - **Example:** C: 480,000 ÷ 300 = 1,600
 - **Data:** Lines of the last {3} full months
+- **Reads columns:** company_share, patient_id, service_at, visit_class, specialty, doctor; setting history_months, min_patients_history
+- **Formula with columns:** SUM(company_share) of the last history_months full months ÷ COUNT DISTINCT(patient_id + month of service_at). GROUP BY visit_class, specialty, doctor
 - **When:** On day 1 of a month, and when a load or a code changes these months
 - **Special cases:** Patients are counted for each month. Fewer than {10} patients in the history: the normal average of the level above, and the screen says so. The total has no level above: it is always its own. Approved exclusion codes are taken out of all {3} months
 - **Today:** New
 - **Screen:** Targets (click a name), Drill-down
-- **Saved in:** Monthly result, one row for each month
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: monthlyResult, history, targets
 
 #### Normal charge
@@ -581,11 +652,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Patients of this month so far × normal average
 - **Example:** C: 50 × 1,600 = 80,000
 - **Data:** Patients, normal average
+- **Reads columns:** patient_id, and the columns of "Normal average"
+- **Formula with columns:** COUNT DISTINCT(patient_id) of this month × Normal average
 - **When:** After each load
 - **Special cases:** The real charge of this month is not used here. Otherwise nobody would stand out
 - **Today:** New
 - **Screen:** Targets (click a name)
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: split
 
 #### Weight
@@ -593,11 +666,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Normal charge ÷ normal charge of all in the same level
 - **Example:** C: 80,000 ÷ 184,000 = 43.48%
 - **Data:** Normal charge
+- **Reads columns:** the columns of "Normal charge"
+- **Formula with columns:** Normal charge ÷ SUM(Normal charge) of all with the same level above
 - **When:** After each load
 - **Special cases:** Targets shows the weight of the total: target charge ÷ limit total. The weights of one level add up to 100%. OPD and ER first, then the specialties inside each, then the doctors inside each specialty
 - **Today:** New
 - **Screen:** Targets
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: split
 
 #### Target today
@@ -605,11 +680,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Weight × limit total of the level above ÷ patients
 - **Example:** C: 43.48% × 172,500 ÷ 50 = 1,500
 - **Data:** Weight, limit total, patients
+- **Reads columns:** the columns of "Weight"; Limit rule.limit_amount
+- **Formula with columns:** Weight × amount of the level above ÷ COUNT DISTINCT(patient_id). The first amount = COUNT DISTINCT(patient_id) of OPD and ER × limit_amount
 - **When:** After each load. It moves when patients change
 - **Special cases:** Fewer than {10} patients this month: the target shows, without a status and without a review. Only a credit this month, so no patient: no target, "–". Nobody types a target
 - **Today:** New
 - **Screen:** Targets, Drill-down, Alerts
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: targets, targetOf, targetStatus
 
 #### Plus or minus
@@ -617,11 +694,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Counted charge − target today × patients
 - **Example:** C: 85,000 − 1,500 × 50 = +10,000
 - **Data:** Counted charge, target today, patients
+- **Reads columns:** company_share, and the columns of "Target today"
+- **Formula with columns:** Counted charge − Target today × COUNT DISTINCT(patient_id)
 - **When:** After each load
 - **Special cases:** Calculate with the exact target, not with the rounded one. All of them together = the loss or the room of the account
 - **Today:** New
 - **Screen:** Targets, Drill-down
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: targets
 
 #### Against its own normal
@@ -629,12 +708,28 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** (Average of this month ÷ normal average − 1) × 100
 - **Example:** C: 1,700 ÷ 1,600 = +6.3%
 - **Data:** Average, normal average
+- **Reads columns:** company_share, patient_id, and the columns of "Normal average"
+- **Formula with columns:** (Average ÷ Normal average − 1) × 100
 - **When:** After each load
 - **Special cases:** No normal average of its own, for example a new doctor: "–". It is a reason, not a status. "Usually above the specialty" shows when a doctor's normal average is more than {20%} above the one of the specialty
 - **Today:** New
 - **Screen:** Targets (click a name), Drill-down
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: targets
+
+#### Monthly trend
+- **Tells you:** If a specialty or doctor becomes more expensive from month to month
+- **Equation:** For each month: counted charge ÷ unique patients of that month
+- **Example:** Orthopedics: October 155,000 ÷ 100 = 1,550. November 1,600. December 1,650. Now 85,000 ÷ 50 = 1,700, against a normal average of 1,600
+- **Data:** Lines of the last {3} full months and of this month
+- **Reads columns:** company_share, patient_id, service_at, specialty, doctor, visit_class
+- **Formula with columns:** GROUP BY month of service_at: Counted charge ÷ COUNT DISTINCT(patient_id), WHERE specialty (or doctor) = the name
+- **When:** After each load
+- **Special cases:** A patient counts once in each month. A month without patients: "–". This month is not finished. It is information: no status, no alert, no task. A specialty in OPD and in ER: a patient of both counts once in a month here, but once in each department in the normal average
+- **Today:** New
+- **Screen:** Targets (click a name), Limit status (What drives the gap)
+- **Saved in:** Not saved
+- **Code:** engine.js: trend
 
 ### Group: Patients and campaigns
 
@@ -643,6 +738,8 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Number of different service dates of one patient in the month
 - **Example:** 4, 9 and 9 January = 2 days
 - **Data:** Patient ID, service date
+- **Reads columns:** patient_id, service_at
+- **Formula with columns:** GROUP BY patient_id: COUNT DISTINCT(date of service_at)
 - **When:** After each load
 - **Special cases:** Two services on one day = 1 day. INP and ICU: one stay is one visit
 - **Today:** Changed: calculated from the lines
@@ -655,6 +752,8 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Counted charge of the patient − reference of {1,000}
 - **Example:** 1,340 − 1,000 = +340. 720 − 1,000 = −280
 - **Data:** Patient ID, counted charge
+- **Reads columns:** patient_id, company_share; setting patient_reference
+- **Formula with columns:** GROUP BY patient_id: Counted charge − patient_reference
 - **When:** After each load
 - **Special cases:** The reference is not the Bupa limit, and it blocks nothing. Exactly 1,000 is not above
 - **Today:** Not changed, but the amount is a setting now
@@ -667,6 +766,8 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** Unique patients until the last full day ÷ unique patients until the same day last month × 100
 - **Example:** 765 now, 884 on the same day last month: 86.5%. A rule with "fewer than 90%" is true
 - **Data:** Unique patients of this month and last month
+- **Reads columns:** patient_id, service_at
+- **Formula with columns:** COUNT DISTINCT(patient_id) from day 1 to the last full day ÷ the same days of last month × 100
 - **When:** After the first load of a day
 - **Special cases:** Last month was shorter: its last day. No data of last month: not known, and the rule is not true
 - **Today:** New
@@ -679,11 +780,13 @@ Only for OPD and ER. Example C has three specialties with 50, 20 and 80 patients
 - **Equation:** From the last {3} full months: patients whose first visit of a month in this specialty was on this day of the month or later. Their counted charge in this specialty in that month ÷ these patients
 - **Example:** Today is the 27th. 21 patients came first on day 27 or later. Together 20,160: usual charge 960
 - **Data:** Lines of the last {3} full months, today's date
+- **Reads columns:** patient_id, service_at, specialty, company_share; settings history_months, min_patients_history
+- **Formula with columns:** GROUP BY patient_id + month + specialty, WHERE day of MIN(service_at) ≥ day of today: Counted charge ÷ number of groups
 - **When:** After the first load of a day
 - **Special cases:** Fewer than {10} such patients: the normal average of the specialty, OPD and ER together. Fewer than {10} patients in the whole history of the specialty: not known, no campaign advice
 - **Today:** New
 - **Screen:** Actions, in the reason of a task that brings more patients. It shows when the task waits for approval
-- **Saved in:** Daily target
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: usualCharge
 
 ### Group: Kept for later rules
@@ -695,6 +798,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Number of patients with 2 days visited or more, in OPD and ER
 - **Example:** 41 patients. The rule needs {10}
 - **Data:** Days visited
+- **Reads columns:** patient_id, service_at
+- **Formula with columns:** COUNT(patient_id) WHERE Days visited ≥ 2
 - **When:** After each load
 - **Special cases:** The physician decides. Nobody is refused
 - **Today:** New
@@ -707,11 +812,13 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Counted charge of medication ÷ counted charge × 100. The rise = share this month − share last month, in points
 - **Example:** 19% now, 14% last month: a rise of 5 points
 - **Data:** Service category, counted charge
+- **Reads columns:** company_share, category
+- **Formula with columns:** SUM(company_share) WHERE category = "Medication" ÷ Counted charge × 100
 - **When:** After each load
 - **Special cases:** Medication that is not in the limit is left out of both. For last month, an approved code counts on every date
 - **Today:** New
 - **Screen:** None now
-- **Saved in:** Monthly result
+- **Saved in:** Not saved. The page calculates it
 - **Code:** engine.js: medicationShare
 
 #### Campaign advice
@@ -719,6 +826,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Usual charge below {80%} of the Bupa limit: More. From {80%} up to 100%: no change. Above 100%: Fewer
 - **Example:** Limit 1,150. Usual charge 662: More. 1,094: no change. 1,374: Fewer
 - **Data:** Usual charge of an invited patient, limit, open to campaigns
+- **Reads columns:** the columns of "Usual charge of an invited patient"; Limit rule.limit_amount; Specialty.campaign_open; setting campaigns_more_below
+- **Formula with columns:** Usual charge ÷ limit_amount × 100: below campaigns_more_below = More, above 100 = Fewer
 - **When:** After each load
 - **Special cases:** Closed to campaigns, or fewer than {10} patients this month: no change. More: the lowest usual charge first. Fewer: the highest first. At most {5}
 - **Today:** New
@@ -731,6 +840,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** (Services a patient of the doctor ÷ services a patient of the specialty − 1) × 100
 - **Example:** 3.6 against 3.0 = 20% more.
 - **Data:** Services a patient
+- **Reads columns:** line_id, patient_id, doctor, specialty
+- **Formula with columns:** (COUNT(line_id) ÷ COUNT DISTINCT(patient_id) of the doctor ÷ the same of the specialty − 1) × 100
 - **When:** After each load
 - **Special cases:** It starts a review, never a cap. A doctor in two specialties is compared with the one that has most of the patients
 - **Today:** New
@@ -743,6 +854,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Counted charge of the service in the specialty ÷ counted charge of the specialty × 100
 - **Example:** MRI 62,000 of 191,000 in Orthopedics = 32%.
 - **Data:** Counted charge, service code, specialty
+- **Reads columns:** company_share, service_code, specialty
+- **Formula with columns:** Counted charge of the service_code ÷ Counted charge of the specialty × 100
 - **When:** After each load
 - **Special cases:** Only services with {10} patients or more
 - **Today:** New
@@ -755,6 +868,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Number of months without a gap, counted back from this month, with a task "Review of requested services" for this doctor
 - **Example:** November, December, January = 3. November and January = 1
 - **Data:** Earlier actions
+- **Reads columns:** Action.action_type, item, created_on
+- **Formula with columns:** COUNT of months without a gap in created_on, counted back from this month
 - **When:** After each load
 - **Special cases:** No task yet this month: counted back from last month
 - **Today:** New
@@ -769,6 +884,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** Expected average at month end on the day of sending, compared with {7} days after Done. Lower = Improved. Equal or higher = No improvement
 - **Example:** 1,362 when it was sent, 1,331 after: Improved
 - **Data:** Average of the doctor, the specialty or the account, whichever the action should change
+- **Reads columns:** service_at, company_share, patient_id, specialty, doctor; Action.measured_by, measured_item, average_before
+- **Formula with columns:** Expected charge ÷ Expected patients, compared with Action.average_before
 - **When:** On the day of sending, and {7} days after Done
 - **Special cases:** Expected average = (charge now + charge a day × days left) ÷ expected patients, with the worse pace. After the month end: the final average
 - **Today:** New
@@ -781,6 +898,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** (Patients of the specialty now − {7} days ago) ÷ {7}, before and after
 - **Example:** Dermatology 3.1 → 4.6 a day
 - **Data:** Patients of the specialty, full days
+- **Reads columns:** patient_id, specialty, service_at; Action specialty.specialty
+- **Formula with columns:** New patients a day WHERE specialty = Action specialty.specialty
 - **When:** On the day of sending, and {7} days after Done
 - **Special cases:** Only for campaign tasks. Information only: the account average decides the result
 - **Today:** New
@@ -793,6 +912,8 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Equation:** The status of the account, now or expected, is worse than in every alert of this kind this month. A specialty or doctor: a rule found it, and it had no such alert this month, also not from another rule
 - **Example:** Warning on day 12, Over limit on day 20: 2 alerts. Back to Warning on day 23: no new alert
 - **Data:** Status, expected status, target today, scenario rules with an alert line, alerts of this month
+- **Reads columns:** the columns of "Status", "Expected used %" and "Target today"; Scenario rule.account_status, look_at, above_target_pct, average_from, patients_below_pct; Alert.event, status, item, alert_on
+- **Formula with columns:** The rule is true AND there is no row in Alert with the same item and event this month, or its status was lower
 - **When:** After each load
 - **Special cases:** Each level once a month. OPD and ER, INP and ICU have their own rules and their own alerts. INP and ICU: the account only. A specialty or doctor needs {10} patients or more. The message shows amounts, and doctor names, but no patient IDs
 - **Today:** Changed: a scenario rule raises the alert. Before, it was a subscription
@@ -841,16 +962,16 @@ Truth core 2.6
 <script type="text/plain" id="md-calc" data-copy="reference/CALCULATION-FLOW.md">
 # Calculation flow, pseudocode
 
-Insurance Limit Control. 27 Dec 2026. Status: **DRAFT, not approved.** For Akmal and Hussain.
+Insurance Limit Control. 28 Dec 2026. Status: **DRAFT, not approved.** For Akmal and Hussain.
 
 The order in which the app calculates after a load. Each figure has a card in MEASURES.md. After this flow, ACTION-FLOW.md starts at Part 2.
 
-**Where it runs:** in the page, with `code/engine.js`. Dotcare lines are saved in the app's tables first. The page never calls Dotcare itself, because the access key would be visible in the browser.
+**Where it runs:** in the page, with `code/columns.js` and `code/engine.js`. Dotcare lines are saved in the app's tables first. The page never calls Dotcare itself, because the access key would be visible in the browser.
 
 **Words**
 
 - A value in { } comes from Settings or from the limit rule.
-- **Load** = all lines of this month and of last month. Dotcare sends no line ID, so a load **replaces** these two months. It never adds to them.
+- **Load** = all lines of this month and of last month. A load **replaces** these two months. It never adds to them.
 - **Line** = one charge of one service.
 - **Full day** = a day that is over, in the time of Saudi Arabia.
 - **History** = the last {3} full months. It is loaded once, by an Admin. A charge that comes later than last month needs a new history load.
@@ -885,8 +1006,7 @@ WHEN a user of Insurance, Management or OPD Coordinators opens the app
      (Dataverse gives at most 5,000 rows in one part)
   IF a month has another number of lines than the load that this
      month comes from
-    DO show "The data is not complete. Refresh", and the saved
-       figures of the last good load
+    DO show "The data is not complete. Refresh"
     END Not calculated
   ELSE
     DO go on
@@ -896,6 +1016,8 @@ GO TO PART C
 
 PART C: MAKE EACH LINE READY
 REPEAT for each line
+  DO give it our names, and find OPD, ER, INP or ICU and the room
+     nights (columns.js, COLUMNS.md)
   IF the line is cancelled
     DO leave it out, and go to the next line
   ELSE IF it is a room line with a quantity above 1
@@ -978,8 +1100,8 @@ REPEAT for each group with a limit rule. Use full days only
   ELSE
     DO mark it as not at risk
   IF it is not day 1
-    DO compare the charge of the last full day with "allowed a day"
-       of the day before: Met or Missed
+    DO calculate "allowed a day" from the lines until the day before,
+       and compare the charge of the last full day with it: Met or Missed
   ELSE
     DO show "–"
 GO TO PART G
@@ -1012,6 +1134,8 @@ REPEAT for each step, and for each row in it
     DO show "Within target"
 A specialty in OPD and in ER, or a doctor with two specialties:
 add the amounts, and count the patients again.
+MONTHLY TREND of a row: for each of the last {3} full months and this
+month, counted charge ÷ patients of that month. No patient: "–"
 GO TO PART H
 
 PART H: CAMPAIGNS (only OPD and ER)
@@ -1035,37 +1159,22 @@ REPEAT for each specialty
     DO no change
 GO TO PART I
 
-PART I: SAVE THE RESULT, ONCE
-IF the user is not from Insurance and not an Admin
-  DO show the figures. Save nothing
-  END Shown
-ELSE
+PART I: SAVE NO FIGURE, AND STOP AN OLD PAGE
+The figures of parts E to H are shown. None of them is saved.
+WHEN a user saves a task, a rule or a setting from this page
   DO read the newest load and the version of the settings again
-IF there is a newer load
-  DO show "New figures are ready. Refresh"
-  END Shown
-ELSE IF the settings changed
-  DO show "Settings changed. Refresh"
-  END Shown
-ELSE IF the results of this load are saved, with the settings of now
-  END Shown
-ELSE IF another user started to save less than 10 minutes ago
-  END Shown
-ELSE
-  DO write "Saving" on the row of this load (table Load run). If the
-     row changed since it was read, another user is saving: END Shown
-  DO save Daily result, Monthly result and Daily target.
-     A row that is there already is written over, never added
-  IF one or more days have no saved result
-    DO save them too, with the mark "Calculated later"
+  IF there is a newer load
+    DO show "New figures are ready. Refresh". Save nothing
+    END Not saved
+  ELSE IF the settings changed
+    DO show "Settings changed. Refresh". Save nothing
+    END Not saved
   ELSE
-    DO go on
-  DO write "Complete" last. If the page closes before it, the next user
-     starts again after 10 minutes
-END Saved. The background run makes alerts and tasks: PART J
+    DO save it, and write it in the Activity log
+END Saved
 
 PART J: ALERTS (from phase 6, only the background run)
-It runs also when a page saved the results of this load already.
+It reads the lines and calculates the figures itself.
 REPEAT for each alert line of each rule that is on and true
    (ACTION-FLOW.md, Part 2)
   IF the alert is about the account
@@ -1089,17 +1198,16 @@ ELSE
 END Done
 ```
 
-## What the page does with other roles
+## What the page does for each role
 
-| Who opens the app first after a load | What happens |
+| Who opens the app | What happens |
 |---|---|
-| Insurance or Admin | The page calculates, shows and saves |
-| Management or OPD Coordinator | The page calculates and shows. It saves nothing |
+| Insurance, Admin, Management, OPD Coordinator | The page reads the lines, calculates and shows. It saves no figure |
 | CRM, Contact Center and the other teams | They see their saved tasks only. The page never reads a line for them |
 
 ## If opening the app is slow
 
-The page reads the lines of 4 months. Measure first with a full month of test data. If it is slow, always read the lines of this month and last month, because each load replaces them. For the two oldest months, **Monthly result** already has the normal averages. But the usual charge of an invited patient still needs their lines, because it depends on the day of the month.
+The page reads the lines of 4 months. Measure first with a full month of test data, and ask only for the columns that the screen needs. If it is still slow, tell Hussain before you save a figure: the decision is that no calculated figure is saved.
 
 ## One limit of this way
 
@@ -1436,7 +1544,7 @@ GO TO PART 8
 
   /* ---------- 1. A load ---------- */
 
-  /* Dotcare sends no line ID. So a load always holds whole months, and it REPLACES them. It never adds to them.
+  /* A load always holds whole months, and it REPLACES them. It never adds to them. So a cancelled line that disappears is gone here too.
      saved = the lines the app has. load = { months, lines, expected_lines }.
      Card: Check of a load */
   function applyLoad(saved, load, settings) {
@@ -1458,16 +1566,11 @@ GO TO PART 8
     return { state: 'Complete', reason: '', lines: saved.filter(l => !load.months.includes(monthOf(l.service_date))).concat(load.lines) };
   }
 
-  /* May this page save the results now?
-     page = { load_id, settings_version } of the open page. now = the newest ones, read again just before saving.
-     run.settings_version = the version of the saved results. An Admin changed a limit, a code or a rule later: save again.
-     run = the saved row for this load, if there is one. */
-  function maySave(page, now, run, minutesToWait = 10) {
+  /* Is this page too old to save a task or a rule? Empty = no. The results are never saved: every page calculates them.
+     page = { load_id, settings_version } of the open page. now = the newest ones, read again just before saving. */
+  function pageIsOld(page, now) {
     if (page.load_id !== now.load_id) return 'New figures are ready. Refresh';
-    if (page.settings_version !== now.settings_version) return 'Settings changed. Refresh';
-    if (run && run.state === 'Complete') return run.settings_version === now.settings_version ? 'Already saved' : 'Save';
-    if (run && run.minutes_ago < minutesToWait) return 'Another user is saving';
-    return 'Save';                                  /* no row yet, or the first user closed the page in the middle */
+    return page.settings_version !== now.settings_version ? 'Settings changed. Refresh' : '';
   }
 
   /* ---------- 2. The lines ---------- */
@@ -1511,7 +1614,7 @@ GO TO PART 8
   function prepare(lines, { codes = [], settings, anyDate = false, accounts = null }) {
     const index = codeIndex(codes), out = { lines: [], not_billed: [], waiting: [] }, slept = new Map();
     let list = lines;
-    if (lines.some(l => l.line_id)) {               /* only if Dotcare sends a line ID after all: the last one wins */
+    if (lines.some(l => l.line_id)) {               /* the same line ID twice: the last one wins */
       const m = new Map(); lines.forEach((l, i) => m.set(l.line_id || '#' + i, l)); list = [...m.values()];
     }
     for (const line of list) {
@@ -1702,6 +1805,17 @@ GO TO PART 8
     const m = new Map();
     for (const r of monthly) { let x = m.get(r.path); if (!x) m.set(r.path, x = { patients: 0, counted: 0 }); x.patients += r.patients; x.counted += r.counted; }
     return m;
+  }
+
+  /* The average of one department, specialty or doctor in each month. OPD and ER.
+     key = 'department', 'specialty' or 'doctor'. months = ['2026-10', …]. A patient counts once in each month.
+     Lines of the full months: prepared with anyDate, as for the normal average. Card: Monthly trend */
+  function trend(lines, key, item, months) {
+    const own = lines.filter(l => l.group === 'OPD' && l[key] === item);
+    return months.map(month => {
+      const { patients, counted } = totals(own.filter(l => monthOf(l.service_date) === month), 'OPD');
+      return { month, patients, counted, average: patients ? counted / patients : null };
+    });
   }
 
   /* Splits an amount by normal charge. The charge of this month is never used here.
@@ -1899,9 +2013,9 @@ GO TO PART 8
   }
 
   return {
-    addDays, daysBetween, monthOf, dayOf, daysInMonth, monthBefore, money, percent, applyLoad, maySave, codeIndex, exclusionReason, groupOf, prepare,
+    addDays, daysBetween, monthOf, dayOf, daysInMonth, monthBefore, money, percent, applyLoad, pageIsOld, codeIndex, exclusionReason, groupOf, prepare,
     nightsByPatient, totals, status, summary, limitRule, rows, drivers, byType, outsideRate, dayByDay, pace, project, forecast, atRisk, metOrMissed, patientsNeeded,
-    monthlyResult, history, split, targets, targetOf, targetStatus, patientsAgainstNormal, sameDayLastMonth, daysVisited, cameMoreThanOnce, medicationShare,
+    monthlyResult, history, trend, split, targets, targetOf, targetStatus, patientsAgainstNormal, sameDayLastMonth, daysVisited, cameMoreThanOnce, medicationShare,
     usualCharge, campaignAdvice, monthsInARow, expectedAverage, resultOf, RANK, newAlerts, facts, PATH
   };
 }));
@@ -2711,7 +2825,15 @@ const notes=(g,d,r)=>{const pill=(i,b,x,n)=>`<div class="pill">${ic(i)}<b>${b}</
   return(S.late==2?pill('warn','Load on hold',`Figures of ${D(S.last)}. The new load looks wrong, so an Admin checks it in Settings › System settings. No suggestions until then`,29):S.late?pill('warn','Data is late',`Figures of ${D(S.last)}. The load of ${D(today())} failed, also after ${pl(S.set.retry_load,'more try')}. No suggestions until it works`,6):S.part&&S.day==top()?pill('info','Today is not a full day',`Loaded until ${times()[S.part]}. The status counts it. The forecast uses full days until ${D(S.last)}`,28):'')+(g=='OPD'&&chemoOff()?pill('info','Chemotherapy not yet excluded','Used % looks too high until the codes are approved',5):'')+(end<=S.set.rule_end_warning?pill('warn',`${r.id} ends on ${dt(r.to)}`,'After that day there is no limit to check'):'')};
 const bars=(l,max)=>`<div class="bars" style="max-height:none">${l.map(x=>`<div class="bar st"><span><b>${E(x.k)}</b><span class="m">${x.sub}</span></span><span><i class="${x.cls||''}" style="width:${Math.max(1,x.c/max*100)}%"></i></span><span class="num"><b>${x.v}</b> <span class="m">${x.s}</span></span></div>`).join('')}</div>`;
 const gapList=()=>CALC.drivers(Object.values(tg(S.day).sp).map(x=>({item:x.k,patients:x.pts,average:x.avg,target_today:x.limit,plus_minus:x.over})),S.set);
-const drivers=()=>{const l=gapList();return`<section class="card sec">${head('aim','What drives the gap'+nt(11))}<p class="m" style="margin:-6px 0 8px">Specialties above their target, largest amount first.</p>${l.length?bars(l.map(x=>({k:x.item,sub:`${n0(x.count)} patients · average ${n0(x.average)} · target ${n0(x.target_today)}`,c:x.above,cls:'hot',v:'+'+n0(x.above),s:'SAR'})),l[0].above):`<p>No specialty with at least ${S.set.min_patients_row} patients is above its target.</p>`}</section>`};
+/* Monthly trend: the last full months, and this month until the day on the screen */
+const MNAME=m=>new Date(m+'-01T00:00Z').toLocaleString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+const trendOf=(lv,k,d)=>memo('tr'+lv+k+d,()=>{const late=lateOn(d);return[...CALC.trend(pastAll().filter(x=>late||!x.src.on),DIM[lv],k,win().map(x=>'2026-'+x[0])),...CALC.trend(grp('OPD',d),DIM[lv],k,[iso(d).slice(0,7)])]});
+/* One small line. Dashed = the normal average. The last part is dashed too: this month is not finished */
+const spark=(l,norm,k)=>{const w=300,h=54,v=[...l.map(x=>x.average),norm].filter(x=>x!=null),lo=Math.min(...v),hi=Math.max(...v),X=i=>10+i*(w-20)/(l.length-1),Y=a=>hi==lo?h/2:h-10-(a-lo)/(hi-lo)*(h-20),P=l.map((x,i)=>x.average==null?null:[X(i),Y(x.average)]),say=`${k}: ${l.map(x=>MNAME(x.month)+' '+(x.average==null?'no patients':n0(x.average))).join(', ')}. Normal average ${n0(norm)}`;
+return`<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${E(say)}"><title>${E(say)}</title><line class="nrm" x1="0" x2="${w}" y1="${Y(norm)}" y2="${Y(norm)}"/>${P.map((p,i)=>i&&p&&P[i-1]?`<line class="${i==l.length-1?'part':''}" x1="${P[i-1][0]}" y1="${P[i-1][1]}" x2="${p[0]}" y2="${p[1]}"/>`:'').join('')}${P.map(p=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`:'').join('')}</svg>`};
+const pctOf=(a,b)=>a==null||!b?'–':(a>=b?'+':'−')+Math.abs((a/b-1)*100).toFixed(1)+'%';
+const drivers=()=>{const l=gapList(),on=S.sh.gt,btn=l.length?`<button class="day" data-a="sh" data-v="gt" aria-pressed="${!!on}" aria-label="${on?'Show the amounts above target':'Show the monthly trend'}" title="${on?'Show the amounts above target':'Show the monthly trend'}">${ic(on?'chart':'trend')}</button>`+nt(44):'',ms=l.length?trendOf('sp',l[0].item,S.day):[];
+return`<section class="card sec">${head('aim','What drives the gap'+nt(11),btn)}<p class="m" style="margin:-6px 0 8px">${on?`Average for each patient, ${MNAME(ms[0].month)} to ${MNAME(ms.at(-1).month)} (until ${D(S.day)}). The dashed line is the normal average.`:'Specialties above their target, largest amount first.'}</p>${!l.length?`<p>No specialty with at least ${S.set.min_patients_row} patients is above its target.</p>`:on?`<div class="bars" style="max-height:none">${l.map(x=>{const n=tg(S.day).sp[x.item].norm;return`<div class="bar st"><span><b>${E(x.item)}</b><span class="m">now ${n0(x.average)} · normal ${n0(n)}</span></span>${spark(trendOf('sp',x.item,S.day),n,x.item)}<span class="num"><b>${pctOf(x.average,n)}</b><br><span class="m">against normal</span></span></div>`}).join('')}</div>`:bars(l.map(x=>({k:x.item,sub:`${n0(x.count)} patients · average ${n0(x.average)} · target ${n0(x.target_today)}`,c:x.above,cls:'hot',v:'+'+n0(x.above),s:'SAR'})),l[0].above)}</section>`};
 /* Nights by unit, stays in both, and the cases outside the daily rate (RULE-55, 56) */
 const ward=d=>{const p={ICU:bed('ICU',d),INP:bed('INP',d)},q=CALC.outsideRate(at(d)),o={PKG:[q.packages.cases,q.packages.amount],DAY:[q.one_day_cases.cases,q.one_day_cases.amount]},both=[...p.ICU.keys()].filter(x=>p.INP.has(x)),n=g=>both.reduce((t,x)=>t+p[g].get(x),0),nights=(g,d)=>tot(g,d).count;
 return`<section class="card sec">${head('grid','Nights and stays'+nt(34))}${table(['',['Nights'],['Patients']],`<tr><td>ICU</td><td class="num"><b>${n0(nights('ICU',d))}</b></td><td class="num">${p.ICU.size}</td></tr><tr><td>Ward (INP)</td><td class="num"><b>${n0(nights('INP',d))}</b></td><td class="num">${p.INP.size}</td></tr><tr><td>Stays in ICU and ward<small>Split by the date of each room line</small></td><td class="num">${n('ICU')} ICU<br>${n('INP')} ward</td><td class="num">${both.length}</td></tr>`)}</section>${S.g=='INP'?`<section class="card sec">${head('coins','Outside the daily rate'+nt(35))}${table(['',['Cases'],['Amount (SAR)']],[['Inpatient packages','PKG'],['One-day cases','DAY']].map(([k,q])=>`<tr><td>${k}</td><td class="num"><b>${o[q][0]}</b></td><td class="num">${n0(o[q][1])}</td></tr>`).join(''))}<p class="m" style="margin-top:10px">No limit for these cases. They are not in the counted charge above.</p></section>`:''}`};
@@ -2757,11 +2879,10 @@ return filters()+`<section class="card ban ${a.st}"><span class="tile ${a.st}">$
 ${care()}${N?notes(g,D0,r):''}${unmapped()&&role()!='admin'?`<div class="pill">${ic('link')}<b>${unmapped()} source value not mapped</b><span>· ${unmapped()} line left out until an Admin maps it</span></div>`:unmapped()?`<button class="pill" data-t="set">${ic('link')}<b>${unmapped()} source value not mapped</b><span>· ${unmapped()} ${N?'line':'snapshot rows'} left out · Map in Settings</span>${ic('right')}</button>`:''}
 ${kpis(a,r)}
 `+(N?`<div class="two even">${opd?drivers():spCard}${fcCard}</div>${opd?'':`<div class="duo">${ward(D0)}</div>`}<section class="card sec more1"><div class="row"><b>Show more</b>${[...(opd?[['sp','Charge by specialty','']]:[]),['ty','Charge by type',nt(12)],['dd','Day by day',nt(41)]].map(([k,n,q])=>`<button class="fch" data-a="sh" data-v="${k}" aria-pressed="${!!S.sh[k]}" aria-expanded="${!!S.sh[k]}">${n}</button>${S.sh[k]?'':q}`).join('')}${nt(43)}</div></section>${opd&&S.sh.sp?spCard:''}${S.sh.ty?byType(a):''}${S.sh.dd?dayCard(g,D0,r):''}`:`<div class="two">${fcCard}${spCard}</div>${dayCard(g,D0,r)}${allFig(g,a,w,s,r,D0)}`)};
-/* ---------- Data: who saves the results, and when not ---------- */
+/* ---------- Data: nothing calculated is saved ---------- */
 const saveCard=()=>{const p={load_id:S.loads[0].id,settings_version:3},m=sent(S.last),n=tryLoad(m.slice(3),{expected_lines:m.length}),R=[
-['The first Insurance or Admin user opens the app after a load',CALC.maySave(p,p,null),'The page saves the results'],['A second user opens it at the same time',CALC.maySave(p,p,{state:'Running',minutes_ago:2}),'This page only shows the figures'],['The first user closed the page before the end',CALC.maySave(p,p,{state:'Running',minutes_ago:25}),'The next user does it again. Nothing is there twice'],['It is already done',CALC.maySave(p,p,{state:'Complete',settings_version:3}),'All others read the saved results'],
-['The page is open since yesterday',CALC.maySave(p,{...p,load_id:'LD-0099'},null),'Nothing is saved or sent from old figures'],['An Admin changed a limit in the meantime',CALC.maySave(p,{...p,settings_version:4},null),'Nothing is saved with the old limit'],['Not all lines came',n.state,n.reason+'. The old figures stay']];
-return`<section class="card sec">${head('users','Results are saved once for each load'+nt(40))}<p class="m" style="margin:-6px 0 12px">For the developer, not a part of the app. The page calculates. These answers come from maySave and applyLoad in code/engine.js.</p>${table(['Situation','The app answers','What happens'],R.map(x=>`<tr><td><b>${x[0]}</b></td><td><span class="chip ${x[1]=='Save'?'':x[1]=='Failed'?'over':'none'}">${x[1]}</span></td><td>${E(x[2])}</td></tr>`).join(''))}</section>`};
+['The page is open, and nothing changed',CALC.pageIsOld(p,p)||'Go on','A task or a rule can be saved'],['The page is open since yesterday',CALC.pageIsOld(p,{...p,load_id:'LD-0099'}),'Nothing is saved or sent from old figures'],['An Admin changed a limit in the meantime',CALC.pageIsOld(p,{...p,settings_version:4}),'Nothing is saved with the old limit'],['Not all lines came',n.state,n.reason+'. The old figures stay']];
+return`<section class="card sec">${head('users','No calculated figure is saved'+nt(40))}<p class="m" style="margin:-6px 0 12px">For the developer, not a part of the app. Each page calculates from the raw lines. Before a user saves a task or a rule, the app checks if the page is too old. These answers come from pageIsOld and applyLoad in code/engine.js.</p>${table(['Situation','The app answers','What happens'],R.map(x=>`<tr><td><b>${x[0]}</b></td><td><span class="chip ${x[1]=='Go on'?'':x[1]=='Failed'?'over':'none'}">${x[1]}</span></td><td>${E(x[2])}</td></tr>`).join(''))}</section>`};
 /* Loads: a part of System settings, for an Admin. The other tables are only for the developer. */
 const loadParts=()=>{const s=S.set,t=times(),nw=S.now>MON.days,sh=nw?1:0,l=S.loads,last=l[0],used=new Set(win(sh).map(x=>x[0])),mo=hist(sh).mo,nx=S.part<t.length-1?`${D(S.now)}, ${t[S.part+1]}`:`${D(S.now+1)}, ${t[0]}`,a=tg(full(top())),b=tg(full(top()),1),stl=x=>`<span class="chip ${x=='Complete'?'':x=='Failed'?'over':'warn'}">${x}</span>`,run1=l.find(x=>x.flow=='Today'&&x.st=='Complete');
 
@@ -2946,7 +3067,8 @@ ${li(1,`Normal average: ${n2(x.norm)}`,x.src=='Own history'?`Last ${win().length
 ${li(2,`Normal charge: ${sar(x.nc)}`,`${n0(x.pts)} patients so far this month × ${n2(x.norm)}.`)}
 ${li(3,`Weight: ${(x.w*100).toFixed(2)}%`,`${n0(x.nc)} ÷ ${n0(sum)}, the normal charge of all ${lv=='dep'?'departments':lv=='sp'?'specialties in '+E(up.k):'doctors in '+E(up.k)}.`)}
 ${li(4,`Target today: ${n2(x.limit)} for each patient`,`Weight × ${sar(up.amt)} (${lv=='dep'?`${n0(t.n)} patients × ${n0(rule('OPD',d).limit)}`:'target of '+E(up.k)+' for all its patients'}) = ${sar(x.amt)}, ÷ ${n0(x.pts)} patients.`)}
-${li(5,`${x.over>0?'Plus':'Minus'}: ${sar(Math.abs(x.over))}`,`Counted this month ${sar(x.c)}, average ${n2(x.avg)}.${x.vsN==null?' No own history, so no comparison with its own normal.':` Against its own normal: ${x.vsN>=0?'+':'−'}${Math.abs(x.vsN).toFixed(1)}%.`}`)}<div class="foot"><button class="btn p" data-close>Close</button></div>`)},
+${li(5,`${x.over>0?'Plus':'Minus'}: ${sar(Math.abs(x.over))}`,`Counted this month ${sar(x.c)}, average ${n2(x.avg)}.${x.vsN==null?' No own history, so no comparison with its own normal.':` Against its own normal: ${x.vsN>=0?'+':'−'}${Math.abs(x.vsN).toFixed(1)}%.`}`)}
+<h3 style="font-size:15px;margin:18px 0 8px">Monthly trend${nt(44)}</h3>${(m=>`${spark(m,x.norm,k)}${table(['Month',['Counted charge (SAR)'],['Patients'],['Average'],['Against normal']],m.map((y,i)=>`<tr><td>${MNAME(y.month)}${i==m.length-1?`<small>until ${D(d)}</small>`:''}</td><td class="num">${n0(y.counted)}</td><td class="num">${n0(y.patients)}</td><td class="num"><b>${y.average==null?'–':n0(y.average)}</b></td><td class="num">${pctOf(y.average,x.norm)}</td></tr>`).join(''))}`)(trendOf(lv,k,d))}<div class="foot"><button class="btn p" data-close>Close</button></div>`)},
 ldacc(){const fall=S.loads[0].why;form('Accept this load?',`${E(fall)}. The app then uses these figures.`,[{n:'note',l:'Why is it right?',t:'area',v:''}],'Accept',f=>{if(!f.note.trim())return'Write a note.';Object.assign(S.loads[0],{st:'Complete',nw:linesOf(S.now,0),why:'Accepted by '+S.user+': '+f.note.trim()});log('Load accepted',S.loads[0].id,'State','On hold','Complete',f.note);S.cut=S.now-1;ldDone()})},
 ldagain(){addLoad(S.now,0,'Complete','Loaded again by '+S.user);log('Load started again',S.loads[0].id,'','','Complete');ldDone();toast('The load is complete. The rules have run.')},
 plist(v){const a=actBy(v),inv=/^Invite/.test(a.act),m={};if(inv){for(const l of HL)if(l.m==12&&!l.on&&a.items.includes(l.sp))m[l.p]=Math.max(m[l.p]||0,l.d)}else for(const l of L)if(inG(l,'OPD')&&vis(l,top())&&(a.lv!='sp'||a.items.includes(l.sp)))(m[l.p]??=new Set).add(l.d);const r=Object.entries(m).filter(([,x])=>inv||x.size>1).sort(([,x],[,y])=>inv?y-x:y.size-x.size);dlg(`<h2>Patient list</h2><p>${E(a.act)}. ${n0(r.length)} patients${r.length>30?', the first 30 are shown':''}. Patient IDs only, no names and no amounts. ${inv?'They came in December and not this month.':`They came more than once this month${a.lv=='sp'?' to '+E(a.item):''}. Change a date only when the physician agrees.`}</p>${table(['Patient ID',inv?'Last visit':['Days visited']],r.slice(0,30).map(([p,x])=>`<tr><td class="id">${p}</td><td ${inv?'':'class="num"'}>${inv?x+' Dec':x.size}</td></tr>`).join(''))}<div class="foot"><button class="btn p" data-close>Close</button></div>`)},
@@ -3028,7 +3150,7 @@ const NOTE={
 6:{t:'Note: Data is late',s:'status',c:'late',now:'Old figures look like new ones.',nw:'If a load fails, also after one more try, or does not finish within 2 hours, a note shows the date of the last figures. Rules make no suggestions until a load works.',why:'Nobody should act on old figures.',ex:'',dev:'Save the state of each load. A failed load changes no figure. Tell the Admin and Akmal by email and Teams.',r:'RULE-38, RULE-48'},
 7:{t:'Allowed a day, and the smallest loss',o:1,s:'status',c:'tol',now:'When nothing is left, the app says "None left".',nw:'It says SAR 0 and shows the smallest loss still possible.',why:'"None left" does not say how bad it is.',ex:'1,000 patients, 1,400,000 charged, 40 new patients a day, 5 days left. The smallest loss is 20,000.',dev:'Smallest loss = counted charge − limit × expected patients. Never below 0. "Allowed a day" keeps its formula.',r:'RULE-14, 16'},
 8:{t:'Highest average per new patient',o:1,s:'status',now:'Not on the screen.',nw:'It shows how much each new patient may cost on average until the month ends. The rows "Expected patients" and "Expected charge" show what it is made of.',why:'A daily total is hard to use. An amount for one patient is easy to compare.',ex:'400 patients, 480,000 charged, 35 new a day, 21 days left. The answer is 1,122.79.',dev:'(Limit × expected patients − counted charge) ÷ expected new patients. This amount must also cover patients who come back.',r:'RULE-15'},
-9:{t:'Last full day: Met or Missed',o:1,s:'status',now:'Not on the screen.',nw:'The charge of the last full day is compared with the amount that was allowed the day before.',why:'Insurance sees each day if the plan works.',ex:'',dev:'Save "Allowed a day" for every full day in the Daily result table. Compare the next full day with that saved value.',r:'RULE-17, RULE-53'},
+9:{t:'Last full day: Met or Missed',o:1,s:'status',now:'Not on the screen.',nw:'The charge of the last full day is compared with the amount that was allowed the day before.',why:'Insurance sees each day if the plan works.',ex:'',dev:'Calculate "Allowed a day" from the lines until the day before, and compare the charge of the last full day with it. Nothing is saved.',r:'RULE-17, RULE-53'},
 10:{t:'First 7 days: last month\'s pace',s:'status',c:'first',now:'The forecast uses very few days, so it jumps.',nw:'For the first 7 days, the forecast uses the pace of last month and says so.',why:'Two or three days are not enough for a forecast.',ex:'',dev:'Keep last month\'s patients a day and charge a day. The number of days is in System settings.',r:'RULE-18'},
 11:{t:'What drives the gap',s:'status',now:'Specialties are sorted by charge only.',nw:'The specialties with the largest amount above their own target come first, 5 at most.',why:'The largest charge is not always the problem. A large specialty can be within the limit.',ex:'',dev:'Amount above = counted charge − patients × target today. INP and ICU have no targets yet: there the limit is used. Only specialties with at least 10 patients. The top number is in System settings.',r:'F5, RULE-31'},
 12:{t:'Charge by type',s:'status',now:'Not on the screen.',nw:'The charge is split into consultation, lab, radiology, medication and more. Striped bars are not in the limit, with their reason.',why:'It shows what the money is spent on.',ex:'',dev:'Group the charge lines by service type. Excluded lines are grouped by reason.',r:'RULE-05'},
@@ -3048,7 +3170,7 @@ const NOTE={
 28:{t:'Three data flows, from Dotcare',s:'set',now:'A Dataflow brings the figures from SQL, once a day.',nw:'The app keeps its own charge lines, and the page calculates everything from them. Flow 1 loads 3 months of history once. Flow 2 loads this month and last month, 3 times a day. Flow 3 moves the 3 months on day 1 of each month.',why:'The app can calculate itself, also the targets.',ex:'Press "Next load" in the bar above the app. A part of today comes in, and the status and the targets change.',dev:'Save the lines in the tables Load run, Visit and Charge line. The page never calls Dotcare itself, because the access key would be visible in the browser. The page reads the lines and calculates with code/engine.js. BI is only a check outside the app.',r:'RULE-47, RULE-53'},
 29:{t:'Checks of a load',s:'set',c:'hold',now:'A wrong load is visible to everybody at once.',nw:'When the patients or the charge of the month fall more than 20%, the load waits. An Admin accepts it with a note, or loads again. Until then the old figures stay.',why:'A half load would lower every number and hide a loss.',ex:'Choose the demo case "A load is on hold", then press Load again.',dev:'States of a load: Waiting, Running, Complete, On hold, Failed. People see new figures only when the load is Complete. Two loads never run at the same time.',r:'RULE-48'},
 30:{t:'Late and cancelled charges: a load replaces the months',s:'set',c:'fix',go:'load',now:'Nobody sees when an old day changes.',nw:'Dotcare sends no line ID. So each load gets all charges of this month and last month again, and replaces them. Late, changed and cancelled charges are right without extra work. A late charge goes to the month of its service date. Past days stay as they were shown.',why:'Adding new charges to the old ones would count some of them twice.',ex:'Choose the demo case "Late and cancelled charges", then press "Next load": one charge is cancelled, one late charge belongs to 12 January, one to December.',dev:'Save the new lines under the ID of the load. Switch to them only when the load is Complete, then remove the old ones. If a late charge belongs to one of the 3 months, calculate the weights again.',r:'RULE-48'},
-31:{t:'New month and weights',s:'set',c:'month',now:'Does not exist.',nw:'On 1 February the weights come from November, December and January. October stays saved. The table shows the old and the new weights.',why:'Everybody can see why a target moved.',ex:'',dev:'Table Monthly result: one row for each month and each department, specialty and doctor. Never add up patients of doctors. Approved exclusion codes count for all 3 months.',r:'RULE-47, 49, 51'},
+31:{t:'New month and weights',s:'set',c:'month',now:'Does not exist.',nw:'On 1 February the weights come from November, December and January. October stays saved. The table shows the old and the new weights.',why:'Everybody can see why a target moved.',ex:'',dev:'Nothing is saved: the page calculates each month from the lines, for each department, specialty and doctor. Never add up patients of doctors. Approved exclusion codes count for all 3 months.',r:'RULE-47, 49, 51'},
 32:{t:'By diagnosis, or by service',s:'drill',now:'Below a doctor there are only services.',nw:'Below a doctor, choose "By diagnosis, then services" or "By service". Both give the same total.',why:'A doctor with difficult cases costs more. The diagnosis shows it.',ex:'',dev:'Link: main diagnosis of the visit. A visit without one goes to "No diagnosis". These rows have no target and no status. OPD Coordinators and the teams do not see diagnoses.',r:'RULE-57'},
 33:{t:'Filters for dates and visit type',s:'drill',now:'Only one day can be chosen.',nw:'Choose the first day, and examination or follow-up. The table then shows amounts only.',why:'To look at one week, or only at follow-ups.',ex:'',dev:'With a filter on, show no status and no target: 1,150 is for the whole month and all visits. Count the patients again for the chosen dates.',r:'RULE-57'},
 34:{t:'Nights from the room lines',s:'status',g:'INP',now:'Nights come from a separate count.',nw:'One room line for one date is one night, in ICU or in the ward. A stay in both is split by date.',why:'The limit a night is different in ICU and in the ward.',ex:'4 days in ICU and 4 in the ward: 4 nights against 6,200 and 4 against 5,000.',dev:'Table Room night, made from the charge lines of the room. The number of nights that Dotcare sends is only a check. Rows of a specialty, doctor or service show charge and share only: a night belongs to the whole stay, so two specialties would both count it.',r:'RULE-55'},
@@ -3057,15 +3179,16 @@ const NOTE={
 37:{t:'Bupa and Bupa Aramco are one account',s:'set',now:'A name that is not known is left out.',nw:'Each name of the insurer is mapped to an account. "BUPA" and "BUPA ARAMCO" are both the account bupa, with one limit. A patient with both counts once.',why:'It is the same contract.',ex:'A patient comes once as Bupa and once as Bupa Aramco: 1 patient, limit 1,150.',dev:'Use the screen "Map source values" of today. Give the list to the calculation (accounts). A line with an unknown name waits, and does not count.',r:'Answer of 27 Dec'},
 38:{t:'Not billed yet',s:'status',now:'Not shown.',nw:'A charge that is done but not billed does not count. Its amount shows under the counted charge.',why:'Nobody is surprised when the charge jumps later.',ex:'6 consultations are done and not billed yet. They show apart, and Used % does not change.',dev:'Dotcare must say which field means "done and billed". Proposed: the extra line on the screen.',r:'Answer of 27 Dec'},
 39:{t:'Usual charge of an invited patient',s:'sc',now:'Not on the screen.',nw:'The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. In a campaign task, a specialty that is closed for campaigns is left out.',why:'A patient who comes late in the month has fewer visits, so the average of the whole month is too high.',ex:'Limit 1,150. A new patient of Dermatology usually costs less than that, so more of them lower the average.',dev:'From the 3 full months: patients whose first visit in the specialty was on this day of the month or later. Fewer than 10 of them: use the normal average.',r:'RULE-30'},
-40:{t:'The page calculates, and saves once for each load',s:'set',now:'The figures come ready from SQL.',nw:'The first Insurance or Admin user after a load also saves the results. All others read them. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save.',why:'Two users at the same time would save everything twice.',ex:'See the table "Results are saved once for each load".',dev:'Before saving, read the newest load and the version of the settings again, and ask maySave. Write "Complete" as the last step. A page cannot work when it is closed: from phase 6 the same files also run in the background.',r:'CALCULATION-FLOW, parts B and I'},
+40:{t:'The page calculates. Nothing calculated is saved',s:'set',now:'The figures come ready from SQL.',nw:'Each page reads the raw lines and calculates every figure. Only the raw lines, the settings, the alerts and the tasks are saved. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save a task or a rule.',why:'Tables with calculated figures need a refresh all the time, and can differ from the lines.',ex:'See the table "No calculated figure is saved".',dev:'The columns of each figure are on its card (How?) and in COLUMNS.md. Before saving a task or a rule, read the newest load and the version of the settings again, and ask pageIsOld. A page cannot work when it is closed: from phase 6 the same files also run in the background.',r:'CALCULATION-FLOW, parts B and I'},
 41:{t:'Day by day, from the charge lines',s:'status',now:'The days come from SQL.',nw:'The page makes each day from the lines, with a mark on a busy day: more than 120% of the patients of a normal day.',why:'Insurance sees the day when the charge jumped.',ex:'A normal day has 40 patients. 49 patients is a busy day.',dev:'A normal day = the average of the 7 days before it. The 7 and the 120% are settings.',r:'RULE-17'},
 42:{t:'Alerts, and one message for each run',s:'alerts',now:'Each person sets subscriptions. The collective message is made by hand.',nw:'"Send an alert" is a line in THEN. After each run, one message goes to the Insurance Teams chat, with three parts: alerts, tasks sent to the teams, tasks that wait for approval. Only what is new. Nothing new: no message. The list of alerts stays behind the bell, with Acknowledge.',why:'One place for all rules, and one message in place of many.',ex:'Press "Teams message" in the bar above the app.',dev:'After each run: save the alerts (alertsToRaise), then the tasks (runRules), then make one table with messageRows and send it. The message has amounts and doctor names, but no patient IDs. The other teams still get their own message without amounts. The subscriptions of today become rules with an alert: SR-06 to SR-09 are examples. Without a background run, nothing is sent while the app is closed.',r:'Decisions of 28 Dec'},
-43:{t:'Less on each screen',s:'status',now:'Everything is open. Limit status is almost 3 screens long.',nw:'Limit status answers first: status, cause, forecast. The rest opens with "Show more" and "Show the figures per day". Drill-down has 8 columns, the others open with "More columns". Alerts open from the bell, the Dashboard from its icon. The loads are a part of System settings.',why:'A user sees the answer on the first screen.',ex:'',dev:'Closed at the start. Keep the choice of each user in the browser. "Above target" and "Within target" are for departments, specialties and doctors. "Over limit" is only for the account.',r:'Decision of 28 Dec'}};
+43:{t:'Less on each screen',s:'status',now:'Everything is open. Limit status is almost 3 screens long.',nw:'Limit status answers first: status, cause, forecast. The rest opens with "Show more" and "Show the figures per day". Drill-down has 8 columns, the others open with "More columns". Alerts open from the bell, the Dashboard from its icon. The loads are a part of System settings.',why:'A user sees the answer on the first screen.',ex:'',dev:'Closed at the start. Keep the choice of each user in the browser. "Above target" and "Within target" are for departments, specialties and doctors. "Over limit" is only for the account.',r:'Decision of 28 Dec'},
+44:{t:'Monthly trend',s:'status',now:'Does not exist.',nw:'The average for each patient, for each month, beside the normal average. In the window of a target, and in "What drives the gap" with one icon.',why:'You see if a specialty becomes more expensive, or was always like this.',ex:'October 1,550, November 1,600, December 1,650, now 1,700. Normal 1,600.',dev:'trend() with the lines of the last 3 full months and of this month. A patient counts once in each month. Information only: no status, no alert, no task.',r:'MEASURES, Monthly trend'}};
 /* Where the code of each change is */
-const CODE={25:'checks.js: problemOfLimitRule, limitRuleRows',1:'engine.js: totals, summary',2:'engine.js: exclusionReason, totals',3:'engine.js: prepare',4:'engine.js: status',5:'engine.js: exclusionReason',6:'engine.js: applyLoad',7:'engine.js: project',8:'engine.js: project',9:'engine.js: metOrMissed',10:'engine.js: forecast',11:'engine.js: drivers',12:'engine.js: byType',14:'engine.js: targets, targetOf',15:'engine.js: split, targets',16:'engine.js: codeIndex, exclusionReason',17:'engine.js: exclusionReason',18:'rules.js: checkRule, tasksOf, runRules, problemOf',19:'rules.js: runRules',20:'rules.js: atOnce, approvalFixed',22:'rules.js: followUp',23:'engine.js: expectedAverage, resultOf',28:'engine.js: applyLoad, prepare',29:'engine.js: applyLoad',30:'engine.js: applyLoad, prepare',31:'engine.js: monthlyResult, history',32:'engine.js: rows',33:'engine.js: totals, rows',34:'engine.js: prepare, nightsByPatient',35:'engine.js: groupOf, outsideRate',37:'engine.js: prepare (accounts)',38:'engine.js: prepare',39:'engine.js: usualCharge, campaignAdvice',40:'engine.js: maySave, applyLoad',41:'engine.js: dayByDay',42:'rules.js: alertsOf, alertsToRaise, messageRows'};
+const CODE={25:'checks.js: problemOfLimitRule, limitRuleRows',1:'engine.js: totals, summary',2:'engine.js: exclusionReason, totals',3:'engine.js: prepare',4:'engine.js: status',5:'engine.js: exclusionReason',6:'engine.js: applyLoad',7:'engine.js: project',8:'engine.js: project',9:'engine.js: metOrMissed',10:'engine.js: forecast',11:'engine.js: drivers',12:'engine.js: byType',14:'engine.js: targets, targetOf',15:'engine.js: split, targets',16:'engine.js: codeIndex, exclusionReason',17:'engine.js: exclusionReason',18:'rules.js: checkRule, tasksOf, runRules, problemOf',19:'rules.js: runRules',20:'rules.js: atOnce, approvalFixed',22:'rules.js: followUp',23:'engine.js: expectedAverage, resultOf',28:'engine.js: applyLoad, prepare',29:'engine.js: applyLoad',30:'engine.js: applyLoad, prepare',31:'engine.js: monthlyResult, history',32:'engine.js: rows',33:'engine.js: totals, rows',34:'engine.js: prepare, nightsByPatient',35:'engine.js: groupOf, outsideRate',37:'engine.js: prepare (accounts)',38:'engine.js: prepare',39:'engine.js: usualCharge, campaignAdvice',40:'engine.js: pageIsOld, applyLoad',44:'engine.js: trend',41:'engine.js: dayByDay',42:'rules.js: alertsOf, alertsToRaise, messageRows'};
 const FIX=[['The parts are about double the total','In the Drill-down, OPD plus ER was about two times the total charge on 27 Dec. Check first if patient rows are repeated in the load.','C12, C9'],['Two screens show different numbers of patients','Limit status and Patients must show the same number for the same day.','C8'],['Rules cover all business units','They must cover AHJ only.','C2'],['Old limit of 1,000','Some actions still show it. Always read the limit from the rule of that date.','C3'],['Amounts in alert messages','A team that may not see amounts must not get them in an email or Teams message.','C10']];
 /* Same phases as reference/PLAN.md: title, result, changes */
-const PHASE=[['Three data flows','The app has its own data, 3 times a day, and it is checked.',[28,29,30,31,6,37,40]],['Right numbers','The app counts the right amount against the right limit. The corrections of list A belong here too.',[1,3,4,13,25,34,38]],['Not in limit','Chemotherapy and other excluded items are taken out.',[16,2,5,17,35]],['Targets','Each department, specialty and doctor has a target that adds up to the limit.',[15,14]],['Daily picture','Insurance sees the cause of the gap: per day, by diagnosis, by service.',[7,8,9,10,11,12,32,33,41,43]],['Rules, suggestions and alerts','The app suggests the action, and alerts Insurance.',[18,19,20,42,39]],['Teams and follow-up','Teams answer, reminders go out, results are checked.',[21,22,23,36]],['Extra rules','They need a yes from another team first.',[24]]];
+const PHASE=[['Three data flows','The app has its own data, 3 times a day, and it is checked.',[28,29,30,31,6,37,40]],['Right numbers','The app counts the right amount against the right limit. The corrections of list A belong here too.',[1,3,4,13,25,34,38]],['Not in limit','Chemotherapy and other excluded items are taken out.',[16,2,5,17,35]],['Targets','Each department, specialty and doctor has a target that adds up to the limit.',[15,14]],['Daily picture','Insurance sees the cause of the gap: per day, by diagnosis, by service.',[7,8,9,10,11,12,32,33,41,43,44]],['Rules, suggestions and alerts','The app suggests the action, and alerts Insurance.',[18,19,20,42,39]],['Teams and follow-up','Teams answer, reminders go out, results are checked.',[21,22,23,36]],['Extra rules','They need a yes from another team first.',[24]]];
 const ASK=['Which field means "done and billed"? Is it set each day, or only once a month? The build must wait for this one.','What is the service date of each charge?','What is the department (OPD, ER, INP, ICU) and the hospital of each charge? A stay in ICU and ward has both.','What is the visit type (examination, follow-up)?','Which diagnosis is the main one?','Can one load send two whole months again, and say how many lines it sent? How many lines are that, and how long does it take?','Is the company share without tax?','Can each team get its own role, and see only its own rows?'];
 const outer=()=>{const N=isNew(),V=isDev();$('#outer').innerHTML=`<b>Prototype v3</b><span class="osw" role="group" aria-label="View"><button data-mode="now" aria-pressed="${!N}">Current app</button><button data-mode="new" aria-pressed="${N&&!V}">With changes</button><button data-mode="dev" aria-pressed="${V}">Developer</button></span>${V?`<button data-nums="1" aria-pressed="${!!S.nums}">Highlight changes: ${S.nums?'on':'off'}</button><button data-list>Explain the changes</button><button data-meas>All figures</button><button data-flow>Action flow</button>`:''}${N?`<label>Demo case <select id="case">${Object.entries(CASE).map(([k,x])=>`<option value="${k}" ${k==S.cs?'selected':''}>${x[0]}</option>`).join('')}</select></label><label>Role <select id="role">${Object.keys(ROLE).map(k=>`<option ${k==S.user?'selected':''}>${k}</option>`).join('')}</select></label>${S.now>MON.days?'':`<button data-load>Today ${D(S.now)}${S.part?', '+times()[S.part]:''} · ${S.late||S.part<times().length-1?'Next load':'Next load: '+D(S.now+1)}</button>`}<button data-next>Next day${S.now>MON.days?': '+D(S.now+1):''}</button><button data-msg>Teams message</button><button data-fail aria-pressed="${!!S.fail}">${S.fail?'Next message will fail':'Make a message fail'}</button>`:''}<button data-again>Start again</button><span>Invented data. Nothing is sent.</span>`};
 /* The pseudocode is read from the copies of reference/ACTION-FLOW.md and reference/CALCULATION-FLOW.md */
@@ -3118,6 +3241,7 @@ Status:()=>{const{a,r}=X();return`${a.used.toFixed(2)}% with the levels ${r.warn
 'Services and visits a patient':()=>{const{a}=X(),x=a.sp[0];return`${x.k}: ${c(x.rows)} services ÷ ${c(x.pts)} = ${x.svc.toFixed(1)}. Visits: ${x.vst.toFixed(1)}`},
 'By diagnosis or by service':()=>{const{a,g,d}=X(),k=a.sp[0].k,x=group(g,d,'dx',l=>l.sp==k)[0];return`${k}, ${x.k}: ${c(x.c)} for ${c(x.pts)} patients`},
 'Packages and one-day cases':()=>{const o=CALC.outsideRate(at(S.day));return`${o.packages.cases} packages, ${c(o.packages.amount)}. ${o.one_day_cases.cases} one-day cases, ${c(o.one_day_cases.amount)}`},
+'Monthly trend':()=>{const{x}=T();return`${x.k}: `+trendOf('sp',x.k,S.day).map(y=>`${MNAME(y.month)} ${y.average==null?'–':c(y.counted)+' ÷ '+c(y.patients)+' = '+n0(y.average)}`).join('. ')+`. Normal ${n0(x.norm)}`},
 'Normal average':()=>{const{x}=T(),h=hist(0,S.day).sp[x.k];return x.src=='Own history'?`${x.k}: ${c(h.c)} ÷ ${c(h.pts)} patients of ${win().length} months = ${n2(x.norm)}`:`${x.k}: ${x.src}, ${n2(x.norm)}`},
 'Normal charge':()=>{const{x}=T();return`${x.k}: ${c(x.pts)} × ${n2(x.norm)} = ${c(x.nc)}`},
 Weight:()=>{const{x,sib}=T();return`${x.k}: ${c(x.nc)} ÷ ${c(sib.reduce((t,y)=>t+y.nc,0))} (all specialties of ${x.up}) = ${(x.w*100).toFixed(2)}%`},
@@ -3138,15 +3262,15 @@ Weight:()=>{const{x,sib}=T();return`${x.k}: ${c(x.nc)} ÷ ${c(sib.reduce((t,y)=>
 'New patients a day of a task':()=>{const a=S.acts.find(a=>a.npB);return a?`${a.items[0]}: ${a.npB[0].toFixed(1)} a day when it was sent${a.npA?`, ${a.npA[0].toFixed(1)} at the check`:''}`:'No campaign task was sent'},
 Alert:()=>{const x=alerts()[0];return x?`${D(x.d)}, ${x.item}: ${x.ev}. ${x.why} The first time this month at this level`:'No alert yet'}}})();
 const liveOf=k=>{try{return NOW[k]?NOW[k]():''}catch(e){return''}};
-function card(k){const x=CARD[k],l=Object.keys(CARD),i=l.indexOf(k),d=(a,b)=>b?`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`:'',live=rule(S.g,S.day)?liveOf(k):'';dlg(`<h2>${E(k)}</h2><p class="m" style="margin:2px 0 0">${E(x.group)}</p><dl class="nd">${d('What it tells',x['Tells you'])}<div class="eq"><dt>Equation</dt><dd>${E(x.Equation)}</dd></div>${live?`<div class="eq"><dt>With the numbers of now (invented, ${GN[S.g]}, ${D(S.day)})</dt><dd>${E(live)}</dd></div>`:''}${d('Example',x.Example)}${d('Data it needs',x.Data)}${d('When it is calculated',x.When)}${d('Special cases',x['Special cases'])}${d('Today, or changed',x.Today)}${d('Screens',x.Screen)}${d('Saved in',x['Saved in'])}${d('In the code',x.Code)}</dl><div class="foot">${i?`<button class="btn" data-m="${E(l[i-1])}">Previous</button>`:''}${l[i+1]?`<button class="btn" data-m="${E(l[i+1])}">Next</button>`:''}<button class="btn" data-meas>All figures</button><button class="btn p" data-close>Close</button></div>`);$('#dlg').scrollTop=0}
-const DFLOW=`Dotcare API → Load run → Visit, Charge line              saved as they come. A load replaces this month and last month
-            → the page reads the lines → engine.js        excluded lines, patients, nights, forecast, targets
+function card(k){const x=CARD[k],l=Object.keys(CARD),i=l.indexOf(k),d=(a,b)=>b?`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`:'',live=rule(S.g,S.day)?liveOf(k):'';dlg(`<h2>${E(k)}</h2><p class="m" style="margin:2px 0 0">${E(x.group)}</p><dl class="nd">${d('What it tells',x['Tells you'])}<div class="eq"><dt>Equation</dt><dd>${E(x.Equation)}</dd></div>${live?`<div class="eq"><dt>With the numbers of now (invented, ${GN[S.g]}, ${D(S.day)})</dt><dd>${E(live)}</dd></div>`:''}${d('Example',x.Example)}${d('Data it needs',x.Data)}${isDev()?d('Reads these columns (table Charge line, if no other is named)',x['Reads columns'])+`<div class="eq"><dt>Formula with columns</dt><dd>${E(x['Formula with columns'])}</dd></div>`:''}${d('When it is calculated',x.When)}${d('Special cases',x['Special cases'])}${d('Today, or changed',x.Today)}${d('Screens',x.Screen)}${d('Saved in',x['Saved in'])}${d('In the code',x.Code)}</dl><div class="foot">${i?`<button class="btn" data-m="${E(l[i-1])}">Previous</button>`:''}${l[i+1]?`<button class="btn" data-m="${E(l[i+1])}">Next</button>`:''}<button class="btn" data-meas>All figures</button><button class="btn p" data-close>Close</button></div>`);$('#dlg').scrollTop=0}
+const DFLOW=`Dotcare API → Load run → Charge line                     raw rows, saved as they come. A load replaces this month and last month
+            → the page reads the rows → columns.js            our names, OPD / ER / INP / ICU, room nights
+            → engine.js                                       excluded lines, patients, nights, forecast, targets, trend. Nothing is saved
             → screens show the figures
-            → Daily result · Daily target · Monthly result · Room night: saved once for each load, by the first Insurance or Admin user
-            → rules.js reads the figures → Alert, Action → each team: one message with its sent tasks
+Background run, 3 times a day, the same files → rules.js → Alert, Action → each team: one message with its sent tasks
                                                           → Insurance Teams chat: one message with alerts, sent and waiting tasks`;
-const TABS=[['Load run','When data came in, and if it was good'],['Visit','One visit or stay: patient ID, department, visit type, main diagnosis'],['Charge line','One charge of one service: service date, department, ordering doctor, code, company share, billed or not'],['Room night','One night in ICU or in the ward, made from the room lines'],['Doctor, Specialty, Service, Diagnosis','Names, once'],['Monthly result','Patients and charge of a full month, for each department, specialty and doctor'],['Daily result','What the screen showed on one day'],['Daily target','Weight, target, plus or minus on one day']];
-const measPage=()=>{const l=Object.values(CARD),g=[...new Set(l.map(x=>x.group))];dlg(`<h2>Data and measures</h2><p>For the developer. This page is not part of the app. Every field is in reference/DATA.md, every table in code/tables.csv.</p><h2 style="font-size:16px">1. Data flow</h2><pre class="flow">${DFLOW}</pre><p><b>Two rules.</b> The page calculates a figure once, and every screen, rule and message uses that result. Unique patients are counted again on each level, never added up.</p>
+const TABS=[['Load run','When data came in, and if it was good'],['Charge line','One raw row of Dotcare: visit, patient, service date, doctor, code, company share. Every figure comes from here'],['Specialty','The names, and if campaigns are allowed'],['Limit rule, Exclusion code, System setting','What an Admin enters. The formulas read it']];
+const measPage=()=>{const l=Object.values(CARD),g=[...new Set(l.map(x=>x.group))];dlg(`<h2>Data and measures</h2><p>For the developer. This page is not part of the app. Every field is in reference/DATA.md, every table in code/tables.csv. The Dotcare column behind each of our columns is in reference/COLUMNS.md.</p><h2 style="font-size:16px">1. Data flow</h2><pre class="flow">${DFLOW}</pre><p><b>Two rules.</b> The page calculates a figure once, and every screen, rule and message uses that result. Unique patients are counted again on each level, never added up.</p>
 <h2 style="font-size:16px">2. Tables for the data and the targets</h2>${table(['Table','One row is'],TABS.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join(''))}
 <h2 style="font-size:16px;margin-top:20px">3. All ${l.length} figures</h2>${g.map(q=>`<h3 style="font-size:14.5px;margin:16px 0 8px">${E(q)}</h3>${table(['Figure','Equation','Function',''],l.filter(x=>x.group==q).map(x=>`<tr><td style="min-width:130px"><b>${E(x.name)}</b><small>${E(x.Screen)}</small></td><td style="min-width:200px">${E(x.Equation)}</td><td><small>${E(x.Code)}</small></td><td><button class="btn" data-m="${E(x.name)}">How?</button></td></tr>`).join(''))}`).join('')}<details style="margin-top:16px"><summary><b>Full pseudocode of the calculation</b></summary><pre class="flow">${E(CFLOW)}</pre></details><div class="foot"><button class="btn p" data-close>Close</button></div>`,1);$('#dlg').scrollTop=0};
 function flowPage(){const f=facts('OPD'),c=s=>S.acts.filter(s).length,st=(n,q,a)=>`<div class="nl"><span class="nt">${n}</span><div><b>${q}</b><p>${a}</p></div><span></span></div>`,tr=S.sc.filter(s=>s.on&&check(s).on),stop=f.stop&&'Stopped in part 1';
@@ -3190,7 +3314,7 @@ for(const m of['new','now']){swap(m);if(m=='now')for(const[t,l,i,g,d]of[['Decrea
 if(m=='now'){Object.assign(S.acts[6],{st:'Not feasible',note:'Reviewed'});log('Action status changed',S.acts[6].id,'Status','Open','Not feasible','Reviewed')}
 for(const x of alerts().slice().reverse())log('Alert raised',altId(x),'','','',x.ev+', '+scope(x.s),'System');if(m=='new')setCase('over')}
 swap('new');
-window.__t={CALC,RULES,FIRST,CARD,NOW,liveOf,cardFor,cardsOf,CODE,eng,PHASE,NOTE,tg,hist,win,vis,HL,XL,L,S,top,nextLoad,raise,mayAnswer,chemoOff,alerts,openAlerts,run,goDay,facts,check,wanted,ruleOf,rowOf,edit,ed:()=>ed,checkPart,toAct,sayIf,sayThen,plain,actNames,teamNames,ROLE,nowOf,measure,opp,sentOpp,locked,atOnce,may,RV,FLOW,CFLOW,A,ownOf,spOf,swap,setCase,paces,expected,rule,calc,group,sums,tot,grp,at,ready,notBilled,dayRows,touch,draw};
+window.__t={CALC,trendOf,RULES,FIRST,CARD,NOW,liveOf,cardFor,cardsOf,CODE,eng,PHASE,NOTE,tg,hist,win,vis,HL,XL,L,S,top,nextLoad,raise,mayAnswer,chemoOff,alerts,openAlerts,run,goDay,facts,check,wanted,ruleOf,rowOf,edit,ed:()=>ed,checkPart,toAct,sayIf,sayThen,plain,actNames,teamNames,ROLE,nowOf,measure,opp,sentOpp,locked,atOnce,may,RV,FLOW,CFLOW,A,ownOf,spOf,swap,setCase,paces,expected,rule,calc,group,sums,tot,grp,at,ready,notBilled,dayRows,touch,draw};
 draw();
 new ResizeObserver(underPoints).observe($('#view'));
 }</script></body></html>

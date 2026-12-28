@@ -1,14 +1,15 @@
 # Code for Insurance Limit Control
 
-Version 3, 28 Dec 2026 (the simple rule form). **DRAFT.** For Akmal. Tested with invented data only. It was never connected to Dataverse or Dotcare.
+Version 4, 28 Dec 2026 (the columns of Dotcare). **DRAFT.** For Akmal. Tested with invented data only. It was never connected to Dataverse or Dotcare.
 
-**In short:** all calculations and all rules are ready in two JavaScript files. You build the tables, the loads, the reading and saving, the messages and the security. Prototype v3 runs the same two files, so what Hussain tests there is what you get.
+**In short:** all calculations and all rules are ready in JavaScript files. **Which column each figure reads: reference/COLUMNS.md.** You build the tables, the loads, the reading and saving, the messages and the security. Prototype v3 runs the same two files, so what Hussain tests there is what you get.
 
 ## 1. The files
 
 | File | What it is | What you do with it |
 |---|---|---|
 | `engine.js` | All calculations. No screen, no connection | Use it as it is |
+| `columns.js` | From which Dotcare column each of our columns comes. `fromApi` saves a row, `toLine` gives it to the calculation | Use it as it is. When IT answers, change `isBilled` and the names there |
 | `rules.js` | WHEN this is true, THEN make these tasks or alerts. CHECK of the form, the one message, reminders and state moves | Use it as it is, from phase 6 |
 | `checks.js` | The input checks of all forms: limit rules, settings, exclusion codes, actions, teams, due dates, two people at once | Use it in the page, and again on the server before saving. The list is in GUIDE.md, part 15 |
 | `first-rows.js` | First rows: 25 settings, 3 limit rules, 11 action types, 10 teams, 14 **example** scenario rules (SR-14 is off). The rules are not approved: Insurance changes them first | Load them once into the tables. After that the tables are used, not this file |
@@ -37,9 +38,9 @@ Sources: Microsoft Learn, "retrieveMultipleRecords" and "Connect your code app t
 The full steps are in reference/CALCULATION-FLOW.md (parts A to J) and reference/ACTION-FLOW.md.
 
 ```text
-SERVER, 3 times a day     Dotcare → applyLoad → tables Load run, Visit, Charge line
-PAGE, when it opens       read the lines → prepare → totals, summary, rows, forecast, targets → screens
-PAGE, once for each load  maySave → save Daily result, Daily target
+SERVER, 3 times a day     Dotcare → fromApi → applyLoad → tables Load run, Charge line
+PAGE, when it opens       read the rows → toLine → prepare → totals, summary, rows, forecast, targets → screens
+PAGE, before saving       pageIsOld. Only a task, a rule or a setting is saved, never a figure
 BACKGROUND, phase 6 and 7 facts → alertsToRaise → runRules → messageRows → save and send. Once a day, first: followUp
 ```
 
@@ -49,7 +50,9 @@ BACKGROUND, phase 6 and 7 facts → alertsToRaise → runRules → messageRows �
 const E = LimitEngine, S = settings;                 // settings = { top_number: 5, pace_days: 7, … } from the table
 const accounts = new Map([['BUPA', 'bupa'], ['BUPA ARAMCO', 'bupa']]);
 
-// 1. One line = Charge line + Visit + Doctor + Service, joined. Give all months together.
+// 1. One row of Charge line → one line for the calculation. Give all months together.
+// map = the rows of Map source values. ROOM = the category of a room night (IT must tell us)
+const lines = rows.map(r => LimitColumns.toLine(r, map, ROOM));
 const now  = E.prepare(lines, { codes, settings: S, accounts });                       // this month
 const past = E.prepare(lines, { codes, settings: S, accounts, anyDate: true }).lines;  // all months, for the weights
 
@@ -63,9 +66,8 @@ const months  = ['2026-10', '2026-11', '2026-12'].flatMap(m => E.monthlyResult(p
 const targets = E.targets(month, E.history(months), rule, S);
 
 // 4. Before saving
-// savedRun: null when results_state is "Not yet". Otherwise the fields of Load run with these names:
-// { state: results_state, settings_version: results_version, minutes_ago: minutes since results_at }
-if (E.maySave(page, newest, savedRun) === 'Save') { /* save the rows, then write "Complete" as the last step */ }
+// Only for a task, a rule or a setting. No calculated figure is saved.
+const old = E.pageIsOld(page, newest);            // '' = go on. Otherwise show this text and save nothing
 ```
 
 ```js
@@ -83,7 +85,7 @@ R.checkRule(rule, ctx);  R.tasksOf(rule, ctx);  R.alertsOf(rule, ctx);   // CHEC
 
 A rule is one row of Scenario rule, with its rows of Rule action in `actions`. The names are the ones of reference/DATA.md 4.1 and 4.2. `names` and `specialties` are lists: split the text at ";", take away the spaces around each part, and give `[]` when the field is empty. Each entry must be exactly the value that the lines have. **A code or another spelling finds nobody, and there is no error.**
 
-`test.js` shows each call with invented values. In a page the files make the global names `LimitEngine`, `LimitRules`, `LimitChecks` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
+`test.js` shows each call with invented values. In a page the files make the global names `LimitColumns`, `LimitEngine`, `LimitRules`, `LimitChecks` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
 
 **Before you call them** (do this in the one file that reads the tables):
 
@@ -102,11 +104,11 @@ A rule is one row of Scenario rule, with its rows of Rule action in `actions`. T
 
 | Name | From |
 |---|---|
-| `service_date`, `department`, `service_code`, `quantity`, `unit_price`, `net_amount`, `company_share`, `line_status`, `room_class` | Charge line. `room_class` is empty for a line that is not a room |
-| `billed` | Charge line. It must be `true` or `false`. If it is missing, the line counts |
-| `visit_id`, `patient_id`, `contractor`, `visit_type`, `main_diagnosis`, `package_code` | Visit |
-| `doctor`, `specialty` | Doctor of the charge line: `doctor_name` and `specialty`. Two doctors with the same name: add the code to the name, or they count as one |
-| `service_name`, `category` | Service. The category "Medication" must have exactly this name |
+| All names | `toLine` in `columns.js` makes them from one row of Charge line. You join nothing |
+| `room_class` | Only for a room night. Dotcare puts the room class on every inpatient row, and then 10 ampoules would be 10 nights |
+| `billed` | `isBilled` in `columns.js`. A placeholder until IT answers: every "Valid Transaction" counts |
+| `doctor` | The doctor of the visit, a placeholder until IT tells us the column of the doctor who ordered. Two doctors with the same name count as one |
+| `category` | The medication rule needs exactly the name "Medication" |
 
 Dates are text, `2027-01-26`, in the time of Saudi Arabia. "Today" is the date of the load, never the clock of the computer. If one patient has ICU and ward lines on one date, put the room lines in the order of their time: the code takes the last one.
 
@@ -120,8 +122,8 @@ In prototype v3 choose **Developer**, then **How?** beside a figure. It shows th
 |---|---|
 | Connection to Dotcare | On the server only. A key in the page would be visible in the browser. The 5 open fields are in reference/DATA.md, part 5. The first one: which field means "done and billed"? |
 | Save and replace two months | Save new lines under the new load ID. Switch to them when the load is Complete, then remove the old ones of the same months |
-| Security in Dataverse | The page must not be the only lock. A Contact Center or CRM user must not be able to read Charge line, Visit or Daily result at all. Roles: reference/DATA.md, part 7 |
-| Patient list for CRM and the Contact Center | PROPOSED: the server makes the list for one task, and gives only patient IDs, only to the team of this task. These teams get no right to read Visit |
+| Security in Dataverse | The page must not be the only lock. A Contact Center or CRM user must not be able to read Charge line at all. Roles: reference/DATA.md, part 7 |
+| Patient list for CRM and the Contact Center | PROPOSED: the server makes the list for one task, and gives only patient IDs, only to the team of this task. These teams get no right to read Charge line |
 | Email and Teams | One message for each team, without amounts. One message for each run to the Insurance Teams chat, from `messageRows`: it has amounts and doctor names, but no patient ID. A Teams message holds about 28 KB, so show at most 30 rows and "and n more in the app". Try again {1} time, then mark it |
 | Background run | A page works only when somebody opens it. From phase 6 run the same files 3 times a day in the background. PROPOSED: a Power Automate flow that calls one Azure Function with these files (reference/RULES.md, part 7a). You confirm it |
 | HR review, medication share, one large service, "nobody acts" | Not now (Hussain, 28 Dec). `engine.js` can already calculate the figures |
@@ -129,11 +131,11 @@ In prototype v3 choose **Developer**, then **How?** beside a figure. It shows th
 
 ## 7. Speed
 
-With the page way, the lines of 4 months are read at each opening. Try it first with a full month of test data. If it is slow, read reference/CALCULATION-FLOW.md, "If opening the app is slow". Only the normal averages of the two oldest months can come from a saved table.
+With the page way, the lines of 4 months are read at each opening. Try it first with a full month of test data. If it is slow, read reference/CALCULATION-FLOW.md, "If opening the app is slow". No calculated figure is saved, so ask only for the columns that the screen needs.
 
 ## 8. Limits of this version
 
 - INP and ICU: limit, nights, forecast, status and alerts are only for the account. `rows()` gives no average and no nights for a specialty, doctor or service there, because a night belongs to the whole stay. No targets yet.
 - One account and one business unit are tested: Bupa, AHJ.
 - The points of GUIDE.md, part 14, have a proposed answer in the code. If the answer is another one, the code changes.
-- Tested: 214 checks here, 357 figures calculated a second time in another language, and 456 checks in the prototype. Not tested: real data, many users, speed.
+- Tested: 231 checks here, 357 figures calculated a second time in another language, and 456 checks in the prototype. Not tested: real data, many users, speed.

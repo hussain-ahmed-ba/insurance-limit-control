@@ -13,7 +13,7 @@ For Akmal (developer) and Hussain. The numbers in the column "Changes" are the o
 | 2. Right numbers | The app counts the right amount against the right limit | Corrections, 1, 3, 4, 13, 25, 34, 38 | Phase 1 works |
 | 3. Not in limit | Chemotherapy and other excluded items are taken out | 2, 5, 16, 17, 35 | Phase 2 works |
 | 4. Targets | Each department, specialty and doctor has a target that adds up to the limit | 14, 15 | Phase 3 works |
-| 5. Daily picture | Insurance sees the cause of the gap: per day, by diagnosis, by service | 7, 8, 9, 10, 11, 12, 32, 33, 41, 43 | Phase 2 works |
+| 5. Daily picture | Insurance sees the cause of the gap: per day, by diagnosis, by service | 7, 8, 9, 10, 11, 12, 32, 33, 41, 43, 44 | Phase 2 works |
 | 6. Rules, suggestions and alerts | The app suggests the action, and alerts Insurance | 18, 19, 20, 39, 42 | Phase 4 works |
 | 7. Teams and follow-up | Teams answer, reminders go out, results are checked | 21, 22, 23, 36 | Phase 6 works |
 | 8. Extra rules | Patient status | 24 | Phase 7 works |
@@ -41,15 +41,17 @@ The test app of today goes on as it is. The old load and its tables stop when th
 ## Phase 1. Three data flows
 
 - **Build:** the history load, the load 3 times a day, the new month. The states Waiting, Running, Complete, On hold and Failed. System settings, part "Loads" (only for an Admin). The notes "Data is late" and "Load on hold". A message to the Admin and Akmal when a load fails.
-- **Tables:** Load run, Visit, Charge line, Doctor, Specialty, Service, Diagnosis, Monthly result.
-- **Code that is ready:** `applyLoad`, `maySave` and `prepare` in `code/engine.js`.
+- **Tables:** Own copies of the tables that stay (DATA.md, part 1), Load run, Charge line, Specialty.
+- **Code that is ready:** `fromApi` and `toLine` in `code/columns.js`, `applyLoad`, `pageIsOld` and `prepare` in `code/engine.js`.
 - **Needs:** the answers of phase 0.
 - **Done when:**
   - The test set in `code/` gives the number of lines, the patients and the eligible charge of `test-expected.csv` after load 1 and after load 2. The other figures of that file belong to phases 2 to 5.
   - `node code/test.js` shows that all checks are right.
   - The same load a second time changes no figure.
   - A load that is stopped in the middle changes no figure.
-  - A cancelled line lowers the month. Past days keep what they showed.
+  - A cancelled line lowers the month, and the day it belongs to.
+  - The tables of today are not changed.
+  - A lab line and 10 ampoules of an inpatient give no night.
   - A late charge of December goes to December.
   - The new month moves the 3 months, and no month is deleted.
   - For one full month, the figures are checked against BI outside the app: patients equal, company share within 1%.
@@ -57,7 +59,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 ## Phase 2. Right numbers
 
 - **Build:** the corrections (list A in the prototype). The amount that counts is a setting, with company share as the first value. Warning, Over limit and Above tolerance read from the limit rule. Status only from 50 patients, or 10 for a row. Nights from the room lines. The care sentence.
-- **Tables:** Limit rule (Above tolerance from), Daily result.
+- **Tables:** Limit rule (Above tolerance from).
 - **Day of the change:** old days stay as they were. Open actions go on.
 - **Done when:**
   - A service of 1,000 with 10% patient share counts as 900.
@@ -85,7 +87,8 @@ The test app of today goes on as it is. The old load and its tables stop when th
 ## Phase 4. Targets
 
 - **Build:** the five steps of RULE-49, with `targets` in `code/engine.js`. The usual charge of an invited patient and the campaign advice. The screen Targets. The columns Target today, Plus or minus and Against its own normal in the Drill-down. From phase 6, alerts for a specialty or doctor use the target.
-- **Tables:** Daily target.
+- **Tables:** None. The targets are calculated.
+- **Trend:** the average of each month beside the normal average, with `trend`.
 - **Needs:** 3 full months of history, without excluded items.
 - **Done when:**
   - All cases of MEASURES.md, part 3, match.
@@ -96,7 +99,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 ## Phase 5. Daily picture, diagnosis and filters
 
 - **Build:** smallest loss still possible, highest average per new patient, Met or missed, last month's pace for the first 7 days, What drives the gap, Charge by type. Below a doctor: by diagnosis and then services, or by service. Filters for dates and visit type.
-- **Tables:** Daily result.
+- **Tables:** None. The figures are calculated.
 - **Done when:**
   - 400 patients, 480,000, 35 new a day, 21 days left: expected 1,135, allowed a day 39,297.62, per new patient 1,122.79.
   - 1,000 patients, 1,400,000, 40 new a day, 5 days left: smallest loss 20,000.

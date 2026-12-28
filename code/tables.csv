@@ -1,255 +1,194 @@
-﻿Table,New or changed,Field,Technical name,Type,Required,Key or link,Value comes from,Example (invented)
-Load run,New,Load ID,load_id,Text 20,Yes,PK,App,LD-0084
-Load run,New,Flow,flow,"Choice: History, Today, New month",Yes,,App,Today
-Load run,New,Planned time,planned_at,Date and time,Yes,,App,27 Jan 2027 12:00
-Load run,New,Started,started_at,Date and time,No,,App,27 Jan 2027 12:00
-Load run,New,Finished,finished_at,Date and time,No,,App,27 Jan 2027 12:06
-Load run,New,State,state,"Choice: Waiting, Running, Complete, On hold, Failed",Yes,,App,Complete
-Load run,New,Months in the load,months,Text 40,Yes,The two whole months that it replaces,App,"2026-12, 2027-01"
-Load run,New,Lines that Dotcare sent,lines_expected,Whole number,Yes,From Dotcare,Dotcare,"9,412"
-Load run,New,Lines that were saved,lines_saved,Whole number,Yes,Must be equal to 8,App,"9,412"
-Load run,New,Lines of this month,lines_this_month,Whole number,Yes,The app counts them. The page compares each month with them. The history load has one count for each of its months,App,
-Load run,New,lines of last month,lines_last_month,Whole number,Yes,The app counts them. The page compares each month with them. The history load has one count for each of its months,App,
-Load run,New,Patients and charge of the month,load_patients,Number,Yes,To compare with the next load,App,
-Load run,New,Patients and charge of the month,load_charge,Number,Yes,To compare with the next load,App,
-Load run,New,Try number,try_no,Whole number,Yes,,App,1
-Load run,New,Reason,reason,Text 200,"Yes, for On hold and Failed",,App,Patients fell 28%
-Load run,New,Accepted by,accepted_by,Text,Only after On hold,,User,
-Load run,New,note,accept_note,Text,Only after On hold,,User,
-Load run,New,Results saved,results_state,"Choice: Not yet, Saving, Complete",Yes,"Written by the first Insurance or Admin user. ""Complete"" is written last",App,Complete
-Load run,New,Results saved by,results_by,"Text, date and time",No,Written when the save starts. A second save of the same load is refused,App,
-Load run,New,at,results_at,"Text, date and time",No,Written when the save starts. A second save of the same load is refused,App,
-Load run,New,Settings version of the saved results,results_version,Whole number,No,"Lower than the newest version: save again. So a rule or limit that an Admin changes works at once, not at the next load (RULE-42)",App,12
-Visit,New,Visit ID,visit_id,Text 30,Yes,"PK = load ID + visit ID, so that a load that stops changes no old visit",Dotcare,DEMO-V0012
-Visit,New,Load,load_id,Text 20,Yes,→ Load run that brought it,App,LD-0084
-Visit,New,Patient ID,patient_id,Text 30,Yes,One ID for one person,Dotcare,DEMO-P0007
-Visit,New,Contractor,contractor,Text 50,Yes,"→ Account, through ""Map source values"". BUPA and BUPA ARAMCO are the account Bupa",Dotcare,BUPA
-Visit,New,Business unit,business_unit,Text 20,Yes,,Dotcare,AHJ
-Visit,New,Department,department,"Choice: OPD, ER, INP, ICU",Yes,"For OPD and ER. A stay uses the department of each line, 3.3",Dotcare,OPD
-Visit,New,Visit type,visit_type,"Choice: Examination, Follow-up, One-day case, Inpatient stay",Yes,"Filter, RULE-57",Dotcare,Examination
-Visit,New,Main diagnosis,main_diagnosis,Text 20,No,"→ Diagnosis. Empty = ""No diagnosis""",Dotcare,DEMO-DX04
-Visit,New,Visit date,visit_date,Date,Yes,,Dotcare,12 Jan 2027
-Visit,New,Discharge date,discharge_date,Date,No,Only for a stay,Dotcare,15 Jan 2027
-Visit,New,Package,package_code,Text 30,No,"Filled = package stay, RULE-56",Dotcare,DEMO-PK1
-Charge line,New,Line key,line_key,Text 40,Yes,PK = load ID + number of the line in the load. Dotcare sends no line ID,App,LD-0084-0031
-Charge line,New,Visit,visit_id,Text 30,Yes,→ Visit of the same load,Dotcare,DEMO-V0012
-Charge line,New,Load,load_id,Text 20,Yes,→ Load run that brought it,App,LD-0084
-Charge line,New,Service date,service_date,Date,Yes,Decides the day and the month,Dotcare,12 Jan 2027
-Charge line,New,Department of this charge,department,"Choice: OPD, ER, INP, ICU",Yes,Decides the limit. A stay can have ICU and INP lines,Dotcare,OPD
-Charge line,New,Business unit,business_unit,Text 20,Yes,AHJ first,Dotcare,AHJ
-Charge line,New,Room class,room_class,"Choice: ICU, Ward",Only room lines,"For the nights, RULE-55",Dotcare,Ward
-Charge line,New,Time of the room line,service_time,Time,Only room lines,"Which unit is the last one of the day",Dotcare,14:10
-Charge line,New,Ordering doctor,ordering_doctor,Text 20,Yes,"→ Doctor, RULE-54",Dotcare,DEMO-DR02
-Charge line,New,Service or product code,service_code,Text 30,Yes,→ Service,Dotcare,DEMO-R02
-Charge line,New,Quantity,quantity,Decimal,Yes,Below 0 for a credit,Dotcare,1
-Charge line,New,Unit price,unit_price,Decimal 2,Yes,"Contract price, for RULE-09",Dotcare,"1,600.00"
-Charge line,New,Net amount,net_amount,Decimal 2,Yes,"After discount, before patient share, without tax. Counts only if the setting says so",Dotcare,"1,600.00"
-Charge line,New,Tax,tax_amount,Decimal 2,No,Kept apart,Dotcare,0.00
-Charge line,New,Company share,company_share,Decimal 2,Yes,"The amount that counts, RULE-02",Dotcare,"1,312.00"
-Charge line,New,Patient share,patient_share,Decimal 2,Yes,,Dotcare,288.00
-Charge line,New,Line status,line_status,"Choice: Active, Cancelled, Credit",Yes,A cancelled line does not count. A credit has a minus,Dotcare,Active
-Charge line,New,Billed,billed,Yes or no,Yes,"Only billed lines count. The real field name comes from Dotcare",Dotcare,Yes
-Room night,"Calculated, not saved",Night ID,night_id,Text 40,Yes,PK = patient + date,App,DEMO-P0044-0112
-Room night,"Calculated, not saved",Visit,visit_id,Text 30,Yes,→ Visit,App,DEMO-V0044
-Room night,"Calculated, not saved",Night date,night_date,Date,Yes,One row for one date,App,12 Jan 2027
-Room night,"Calculated, not saved",Unit,unit,"Choice: ICU, Ward",Yes,From the department of the room line,Dotcare,ICU
-Room night,"Calculated, not saved",Source line,line_key,Text 40,Yes,"→ Charge line of the room, the last one of that date",App,LD-0084-0105
-Diagnosis,New,Code,diagnosis_code,Text 20,Yes,PK,Dotcare,DEMO-DX04
-Diagnosis,New,Name,diagnosis_name,Text 200,Yes,,Dotcare,Knee pain
-Specialty,New,Name,specialty,Text 60,Yes,PK,Dotcare,Orthopedics
-Specialty,New,Open to campaigns,campaign_open,Yes or no,Yes,"Replaces ""Campaign permission""",User,Yes
-Doctor,New,Code,doctor_code,Text 20,Yes,PK,Dotcare,DEMO-DR02
-Doctor,New,Name,doctor_name,Text 100,Yes,"Staff data",Dotcare,Dr B
-Doctor,New,Specialty,specialty,Text 60,Yes,→ Specialty,Dotcare,Orthopedics
-Service,New,Code,service_code,Text 30,Yes,PK,Dotcare,DEMO-R02
-Service,New,Name,service_name,Text 200,Yes,,Dotcare,MRI
-Service,New,Category,category,Text 60,Yes,"For ""Charge by type""",Dotcare,Radiology
-Daily result,Changes,Result ID,result_id,Text 30,Yes,PK = date + limit group,App,2027-01-26-OPD
-Daily result,Changes,Date,result_date,Date,Yes,Day in Saudi Arabia,App,26 Jan 2027
-Daily result,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,,App,OPD and ER
-Daily result,Changes,Limit rule,rule_id,Text 10,Yes,→ Limit rule,App,LR-04
-Daily result,Changes,Limit,limit_amount,Decimal 2,Yes,Copy of that day,App,"1,150.00"
-Daily result,Changes,Full day,is_full_day,Yes or no,Yes,RULE-53,App,Yes
-Daily result,Changes,Eligible charge,eligible,Decimal 2,Yes,,App,"200,000.00"
-Daily result,Changes,Not in limit,excluded,Decimal 2,Yes,,App,"14,600.00"
-Daily result,Changes,Counted charge,counted,Decimal 2,Yes,= eligible − not in limit,App,"185,400.00"
-Daily result,Changes,Not billed yet,not_billed,Decimal 2,Yes,"Shown apart, does not count. PROPOSED",App,"3,200.00"
-Daily result,Changes,Load,load_id,Text 20,Yes,→ Load run that these figures come from,App,LD-0084
-Daily result,Changes,Calculated later,calculated_later,Yes or no,Yes,Nobody opened the app on that day,App,No
-Daily result,Changes,Amount that counts,amount_basis,"Choice: Company share, Net amount",Yes,Copy of the setting of that day,App,Company share
-Daily result,Changes,Patients or nights,patients,Whole number,Yes,,App,150
-Daily result,Changes,Average,average,Decimal 2,Yes,,App,
-Daily result,Changes,limit total,limit_total,Decimal 2,Yes,,App,
-Daily result,Changes,used %,used_pct,Decimal 2,Yes,,App,
-Daily result,Changes,Status,status,"Choice: Not enough data, Within limit, Warning, Over limit, Above tolerance",Yes,"From the exact used %, not from the saved one with 2 decimals",App,Over limit
-Daily result,Changes,New a day,new_7,Decimal 2,No,,App,
-Daily result,Changes,last 7 days and since day 1,new_month,Decimal 2,No,,App,
-Daily result,Changes,Expected patients,exp_patients,Decimal 2,No,Fields 15 to 18: the worse of the two paces,App,
-Daily result,Changes,charge,exp_charge,Decimal 2,No,Fields 15 to 18: the worse of the two paces,App,
-Daily result,Changes,used %,exp_used_pct,Decimal 2,No,Fields 15 to 18: the worse of the two paces,App,
-Daily result,Changes,Allowed a day,allowed_day,Decimal 2,No,,App,"39,297.62"
-Daily result,Changes,Highest average per new patient,per_new_patient,Decimal 2,No,,App,"1,122.79"
-Daily result,Changes,Smallest loss,smallest_loss,Decimal 2,No,,App,0.00
-Daily result,Changes,Met or missed,day_result,"Choice: Met, Missed",No,Only full days,App,Met
-Daily result,Changes,"Packages, one-day cases: cases and amount",pk_cases,Number,No,"INP only, RULE-56",App,
-Daily result,Changes,"Packages, one-day cases: cases and amount",pk_amount,Number,No,"INP only, RULE-56",App,
-Daily result,Changes,"Packages, one-day cases: cases and amount",dc_cases,Number,No,"INP only, RULE-56",App,
-Daily result,Changes,"Packages, one-day cases: cases and amount",dc_amount,Number,No,"INP only, RULE-56",App,
-Monthly result,New,Row ID,month_id,Text 200,Yes,"PK = month + level + the full path: department, specialty, doctor",App,2026-12-SP-OPD-Orthopedics
-Monthly result,New,Month,month,"Date, day 1",Yes,,App,1 Dec 2026
-Monthly result,New,Level,level,"Choice: Total, Department, Specialty, Doctor, Type",Yes,,App,Specialty
-Monthly result,New,Item,item,Text 60,Yes,"With the department, when a specialty has two",App,Orthopedics
-Monthly result,New,Patients,patients,Whole number,Yes,"Counted for this item, never added up",App,120
-Monthly result,New,Counted charge,counted,Decimal 2,Yes,"Approved codes are out, RULE-51",App,"170,000.00"
-Monthly result,New,Not in limit,excluded,Decimal 2,Yes,,App,0.00
-Monthly result,New,Full month,is_full,Yes or no,Yes,Only full months give weights,App,Yes
-Daily target,New,Row ID,target_id,Text 200,Yes,"PK = result + level + the full path (`path` in the code). A specialty can be in OPD and in ER, and a doctor in two specialties",App,2027-01-26-SP-OPD-Orthopedics
-Daily target,New,Daily result,result_id,Text 30,Yes,→ Daily result,App,2027-01-26-OPD
-Daily target,New,Level,level,"Choice: Department, Specialty, Doctor",Yes,,App,Specialty
-Daily target,New,Item,item,Text 60,Yes,,App,
-Daily target,New,and the item above,parent_item,Text 60,Yes,,App,
-Daily target,New,Patients so far,patients,Whole number,Yes,,App,50
-Daily target,New,Normal average,normal_avg,Decimal 2,Yes,,App,"1,600.00"
-Daily target,New,Source of the normal average,normal_source,"Choice: Own history, Specialty, Department",Yes,RULE-51,App,Own history
-Daily target,New,Normal charge,normal_charge,Decimal 2,Yes,= 5 × 6,App,"80,000.00"
-Daily target,New,Weight,weight,Decimal 6,Yes,Inside the item above,App,0.434783
-Daily target,New,Target today,target_today,Decimal 2,Yes,,App,"1,500.00"
-Daily target,New,Counted charge,counted,Decimal 2,Yes,,App,"85,000.00"
-Daily target,New,Plus or minus,plus_minus,Decimal 2,Yes,"= 11 − 10 × 5, with the exact target",App,"10,000.00"
-Daily target,New,Usual charge of an invited patient,usual_charge,Decimal 2,Specialty only,Empty = not known. RULE-30,App,"1,582.00"
-Daily target,New,Against its own normal,vs_normal_pct,Decimal 1,Yes,,App,6.3
-Daily target,New,Usually above the specialty,above_specialty,Yes or no,Doctor only,RULE-51,App,No
-Scenario rule,New,Rule,rule_id,Text 10,Yes,PK,App,SR-01
-Scenario rule,New,Name,name,Text 100,Yes,,User,Over limit: move campaigns
-Scenario rule,New,Account,account,Text 20,Yes,→ Account,App,Bupa
-Scenario rule,New,Business unit,business_unit,Text 20,Yes,→ Business unit,App,AHJ
-Scenario rule,New,Limit group,limit_group,"Choice: OPD, INP, ICU",Yes,OPD = OPD and ER. INP and ICU: only fields 6 and 7,User,OPD
-Scenario rule,New,"Status of the account, or worse",account_status,"Choice: Warning, Over limit, Above tolerance",No,The percentages stand in Limit rule,User,Over limit
-Scenario rule,New,Now or expected,status_of,"Choice: Now, Expected",Yes,First value Now. Only used with field 6,User,Now
-Scenario rule,New,Specialty or doctor,look_at,"Choice: Specialty, Doctor",No,,User,Specialty
-Scenario rule,New,Names,names,Text 1000,No,"The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them ""; "". Empty = any",User,Cardiology; Orthopedics
-Scenario rule,New,"Above target by, %",above_target_pct,"Decimal, 0 to 1,000","Only with field 8, when 10a is empty",0 = above the target,User,30
-Scenario rule,New,Average from (SAR),average_from,"Whole number, 1 to 100,000","Only with field 8, when 10 is empty","A direct number a patient, in place of the target. Exactly this number counts",User,(empty)
-Scenario rule,New,"Fewer patients than, %",patients_below_pct,"Decimal, 1 to 100",No,Against the same day last month,User,90
-Scenario rule,New,On,on,Yes or no,Yes,,User,Yes
-Scenario rule,New,Changed by,changed_by,"Text, date and time",Yes,The later save of two people is stopped,App,
-Scenario rule,New,changed at,changed_at,"Text, date and time",Yes,The later save of two people is stopped,App,
-Rule action,New,Rule action,rule_action_id,Text 20,Yes,PK = rule + number of the line,App,SR-01-1
-Rule action,New,Rule,rule_id,Text 10,Yes,→ Scenario rule,App,SR-01
-Rule action,New,Kind,kind,"Choice: Task, Alert",Yes,"RULE-61, RULE-69",User,Task
-Rule action,New,Action type,action_type,Text 100,Only for a task,→ Action type,User,Increase campaign volume
-Rule action,New,For,for_whom,"Choice: The ones found, Chosen specialties, Whole account",Yes,"""The ones found"" needs field 8 of the rule",User,Chosen specialties
-Rule action,New,Specialties,specialties,Text 1000,"Only for ""Chosen specialties""","Exactly the names of the table Specialty. Between them ""; """,User,Dermatology
-Rule action,New,Team,team,Text 50,Only for a task,→ Team. Two teams = two lines,User,Networking
-Rule action,New,Due in days,due_days,Whole number,Only for a task,1 to 999,User,2
-Rule action,New,Sending,sending,"Choice: With approval, Without approval",Only for a task,"Fixed to ""With approval"" for doctor, HR and follow-up tasks, and for every action that an Admin added",User,Without approval
-Rule action,New,Ended,ended,Yes or no,Yes,"A removed line stays, if a task points to it",App,No
-Action type,Changes,Name,action_name,Text 100,Yes,PK. Two names cannot be the same,User,Open more appointment slots for new patients
-Action type,Changes,Direction,direction,"Choice: Increase, Decrease, None",Yes,Two opposite campaign directions wait for a choice (RULE-28). An added action has None,User,Increase
-Action type,Changes,Result measured by,measured_by,"Choice: Account, Item",Yes,RULE-35. Item = the specialty or doctor of the task,User,Account
-Action type,Changes,Is a campaign,campaign,Yes or no,Yes,Only for specialties that are open to campaigns,User,Yes
-Action type,Changes,Always needs approval,approval_fixed,Yes or no,Yes,Yes for every added action,App,No
-Action type,Changes,Can be about,about,"Choices: Account, Specialty, Doctor",Yes,"""For"" offers only these",User,Specialty
-Action type,Changes,Limit groups,groups,"Choices: OPD, INP, ICU",Yes,The form offers it only there,User,OPD
-Action type,Changes,Text for the team,team_text,Text 300,No,"Empty = the name of the rule. No amounts, no patient IDs",User,Bring new patients to these specialties:
-Action type,Changes,State,state,"Choice: Active, Off",Yes,"Off = not in the form, old tasks keep it",User,Active
-Team,New,Name,team_name,Text 50,Yes,PK,User,Networking
-Team,New,Address,address,Text 200,Yes,Email or Teams. Without it nothing can be sent,User,
-Team,New,Manager,manager,Text 100,Yes,Is told when a task is late,User,Networking manager
-Team,New,Always needs approval,approval_fixed,Yes or no,Yes,Yes for HR,App,No
-Team,New,State,state,"Choice: Active, Off",Yes,Off = no new tasks,User,Active
-Limit rule,Changes,Rule ID,rule_id,Text 10,Yes,PK,App,LR-04
-Limit rule,Changes,Account,account,Text 20,Yes,→ Account,User,bupa
-Limit rule,Changes,Business unit,business_unit,Text 20,Yes,,User,AHJ
-Limit rule,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,"In the code: OPD, INP, ICU",User,OPD and ER
-Limit rule,Changes,Limit,limit_amount,Decimal 2,Yes,"Above 0. For one patient, or for one night",User,"1,150.00"
-Limit rule,Changes,"Warning from, %",warning_from,Whole number,Yes,Below Over limit from,User,90
-Limit rule,Changes,"Over limit from, %",over_from,Whole number,Yes,,User,100
-Limit rule,Changes,"Above tolerance from, %",tolerance_from,Whole number,No,New. Above Over limit from. Empty = no such status,User,120
-Limit rule,Changes,Patients or nights needed,min_count,Whole number,Yes,"Fewer = ""Not enough data""",User,50
-Limit rule,Changes,"Busy day above, %",busy_day_above,Whole number,Yes,,User,120
-Limit rule,Changes,Valid from,valid_from,Date,From: yes,Two rules of one group never cover the same day,User,
-Limit rule,Changes,valid to,valid_to,Date,From: yes,Two rules of one group never cover the same day,User,
-Exclusion code,New,Exclusion ID,exclusion_id,Text 10,Yes,PK,App,EX-001
-Exclusion code,New,Insurer,insurer,Text 20,Yes,RULE-12. The page gives only the codes of this insurer to the calculation,User,Bupa
-Exclusion code,New,Limit group,limit_group,"Choice: OPD and ER, INP and ICU",Yes,In the code: OPD or INP,User,OPD and ER
-Exclusion code,New,Code,code,Text 30,Yes,→ Service,User,DEMO-H01
-Exclusion code,New,Category,category,Text 60,Yes,Shown as the reason,User,Chemotherapy
-Exclusion code,New,Valid from,valid_from,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
-Exclusion code,New,valid to,valid_to,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
-Exclusion code,New,State,state,"Choice: Proposed, Approved, Ended, Rejected",Yes,Only Approved counts,App,Approved
-Exclusion code,New,Added by,added_by,Text 50,Added by: yes,Two different Admins,App,
-Exclusion code,New,approved by,approved_by,Text 50,Added by: yes,Two different Admins,App,
-Action,Changes,Action ID,action_id,Text 10,Yes,PK,App,ACT-1001
-Action,Changes,Source,source,"Choice: Rule, Person",Yes,Later also AI,App,Rule
-Action,Changes,Rule,rule_id,"Text 10, whole number",Only for a rule,"→ Scenario rule, Rule action",App,
-Action,Changes,and line of the rule,action_line,"Text 10, whole number",Only for a rule,"→ Scenario rule, Rule action",App,
-Action,Changes,Action type,action_type,Text 100,Yes,→ Action type,App or User,Review specialty charge
-Action,Changes,Team,team,Text 50,Yes,→ Team,App or User,OPD Coordinators
-Action,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,,App,OPD and ER
-Action,Changes,Level,level,"Choice: Account, Specialty, Doctor, Service",Yes,,App,Specialty
-Action,Changes,Item,item,Text 300,Yes,The names as shown,App,Orthopedics
-Action,Changes,Key against a second task,key,Text 200,Only for a rule,"Action, team, group and item",App,"Review specialty charge, OPD Coordinators, OPD, Orthopedics"
-Action,Changes,Direction,direction,"Choice, yes or no",Yes,Copy of the action type,App,
-Action,Changes,campaign,campaign,"Choice, yes or no",Yes,Copy of the action type,App,
-Action,Changes,Reason,reason,"Text 1,000",Yes,With amounts. Only Insurance sees it,App,"Orthopedics averages 1,877 against its target today of 1,547"
-Action,Changes,Text for the team,team_text,Text 300,Yes,"No amounts, no patient IDs",App or User,This specialty is above its target
-Action,Changes,Kept by hand,keep,Yes or no,Yes,Yes = the rule does not take it back,User,No
-Action,Changes,State,state,"Choice: Suggested, Open, Acknowledged, In progress, Done, Not feasible, Rejected, Expired, Cancelled",Yes,Moves: mayMove in rules.js,App or User,Suggested
-Action,Changes,Created on,created_on,Date,First two: yes,,App or User,
-Action,Changes,due on,due_on,Date,First two: yes,,App or User,
-Action,Changes,ended on,ended_on,Date,First two: yes,,App or User,
-Action,Changes,Sent on,sent_on,"Date, text 50",No,"A person, or ""Rule""",App,
-Action,Changes,sent by,sent_by,"Date, text 50",No,"A person, or ""Rule""",App,
-Action,Changes,Send failed,send_failed,"Choice: Email, Teams message",No,Empty = no failure,App,
-Action,Changes,Tell when late,escalate_to,Text 100,Yes,,App or User,Medical director
-Action,Changes,Insurance reminded on,review_reminder_on,Date,No,Each only once,App,
-Action,Changes,team reminded on,reminder_on,Date,No,Each only once,App,
-Action,Changes,manager told on,escalated_on,Date,No,Each only once,App,
-Action,Changes,Answered by,answered_by,"Text 50, text 500","Note: for Rejected, Not feasible, Cancelled",,User,
-Action,Changes,note,note,"Text 50, text 500","Note: for Rejected, Not feasible, Cancelled",,User,
-Action,Changes,Result measured by,measured_by,"Choice: Account, Specialty, Doctor, None; text 60",Yes,RULE-35,App,
-Action,Changes,measured item,measured_item,"Choice: Account, Specialty, Doctor, None; text 60",Yes,RULE-35,App,
-Action,Changes,Expected average before,average_before,Decimal 2,"After sending, after the check",RULE-35,App,
-Action,Changes,after,average_after,Decimal 2,"After sending, after the check",RULE-35,App,
-Action,Changes,Account average before,account_before,Decimal 2,"After sending, after the check",,App,
-Action,Changes,after,account_after,Decimal 2,"After sending, after the check",,App,
-Action,Changes,Result,result,"Choice: Improved, No improvement",No,After {7} days,App,Improved
-Action,Changes,Ordering problem found,problem_found,"Choice: Yes, No",Only for Clinical Governance,Yes = HR review is suggested,User,No
-Action specialty,New,Row ID,action_specialty_id,Text 20,Yes,PK,App,ACT-1001-1
-Action specialty,New,Action,action_id,Text 10,Yes,→ Action,App,ACT-1001
-Action specialty,New,Specialty,specialty,Text 60,Yes,→ Specialty. In the code: items,App,Dermatology
-Action specialty,New,New patients a day,new_before,Decimal 1,No,For information only,App,
-Action specialty,New,before and after,new_after,Decimal 1,No,For information only,App,
-Alert,Changes,Alert ID,alert_id,Text 100,Yes,PK = limit group + month + level + item + basis + event + status. The rule is not in the key: two rules give one alert,App,OPD-2027-01-Account-Bupa-M-S-2
-Alert,Changes,Rule,rule_id,Text 10,Yes,→ Scenario rule,App,SR-06
-Alert,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,,App,OPD and ER
-Alert,Changes,Date,alert_on,Date,Yes,,App,8 Jan 2027
-Alert,Changes,Level,level,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
-Alert,Changes,item,item,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
-Alert,Changes,Basis,basis,"Choice: Month to date, Forecast",Yes,,App,Month to date
-Alert,Changes,What it says,event,Text 40,Yes,"Status, Few patients, Above target, Average, or the rule ID. The code compares it, so that the same alert comes once",App,Status
-Alert,Changes,Status,status,"Choice: Warning, Over limit, Above tolerance",Only for the account,,App,Over limit
-Alert,Changes,"Figure of that day, %",figure_pct,Decimal 2,No,Account: used %. Others: % above the target today,App,104.31
-Alert,Changes,Reason,reason,"Text 1,000",Yes,For the screen. It can name a doctor,App,Used 104.3% of the limit
-Alert,Changes,Message,message,Text 300,Yes,"For Teams. No amounts, no patient IDs",App,Bupa: Over limit. Used 104.3% of the limit
-Alert,Changes,Message sent on,sent_on,Date and time,No,Empty = not sent yet,App,8 Jan 2027 13:00
-Alert,Changes,Send failed,send_failed,Yes or no,Yes,,App,No
-Alert,Changes,Acknowledged by,acknowledged_by,"Text 50, date",No,,User,
-Alert,Changes,on,acknowledged_on,"Text 50, date",No,,User,
-System setting,Changes,Key,setting_key,Text 40,Yes,PK,App,top_number
-System setting,Changes,Name,setting_name,Text 100,Yes,,App,Top number
-System setting,Changes,Unit,unit,Text 40,Yes,,App,rows
-System setting,Changes,Value,setting_value,Text 60,Only some may be empty,,User,5
-System setting,Changes,Version of all settings,settings_version,Whole number,Yes,"One number for all. It goes up with each change of a setting, limit, code or rule. maySave compares it",App,12
-Map source values,Stays,Source value,source_value,Text 100,Yes,PK with the kind,Dotcare,BUPA ARAMCO
-Map source values,Stays,Kind,kind,"Choice: Contractor, Department, Specialty",Yes,,Dotcare,Contractor
-Map source values,Stays,Counts for,maps_to,Text 60,No,"Empty = its lines wait, and do not count",User,bupa
-Activity log,Stays,When,logged_at,"Date and time, text 50",Yes,"""System"" for the app",App,
-Activity log,Stays,who,user_name,"Date and time, text 50",Yes,"""System"" for the app",App,
-Activity log,Stays,What,event,Text 60,Yes,,App,Rule changed
-Activity log,Stays,Record,record,Text,Record: yes,,App,
-Activity log,Stays,field,field,Text,Record: yes,,App,
-Activity log,Stays,Old value,old_value,Text 300,No,No patient IDs,App,
-Activity log,Stays,new value,new_value,Text 300,No,No patient IDs,App,
-Activity log,Stays,Note,note,Text 500,No,,User,
+﻿Table,Table name (proposed),"New, changed or the same",Field,Technical name,Type,Required,Key or link,Value comes from,Example (invented)
+Load run,load_run_v2,New,Load ID,load_id,Text 20,Yes,PK,App,LD-0084
+Load run,load_run_v2,New,Flow,flow,"Choice: History, Today, New month",Yes,,App,Today
+Load run,load_run_v2,New,Planned time,planned_at,Date and time,Yes,,App,27 Jan 2027 12:00
+Load run,load_run_v2,New,Started,started_at,Date and time,No,,App,27 Jan 2027 12:00
+Load run,load_run_v2,New,Finished,finished_at,Date and time,No,,App,27 Jan 2027 12:06
+Load run,load_run_v2,New,State,state,"Choice: Waiting, Running, Complete, On hold, Failed",Yes,,App,Complete
+Load run,load_run_v2,New,Months in the load,months,Text 40,Yes,The two whole months that it replaces,App,"2026-12, 2027-01"
+Load run,load_run_v2,New,Lines that Dotcare sent,lines_expected,Whole number,Yes,From Dotcare,Dotcare,"9,412"
+Load run,load_run_v2,New,Lines that were saved,lines_saved,Whole number,Yes,Must be equal to 8,App,"9,412"
+Load run,load_run_v2,New,Lines of this month,lines_this_month,Whole number,Yes,The app counts them. The page compares each month with them. The history load has one count for each of its months,App,
+Load run,load_run_v2,New,lines of last month,lines_last_month,Whole number,Yes,The app counts them. The page compares each month with them. The history load has one count for each of its months,App,
+Load run,load_run_v2,New,Patients and charge of the month,load_patients,Number,Yes,To compare with the next load,App,
+Load run,load_run_v2,New,Patients and charge of the month,load_charge,Number,Yes,To compare with the next load,App,
+Load run,load_run_v2,New,Try number,try_no,Whole number,Yes,,App,1
+Load run,load_run_v2,New,Reason,reason,Text 200,"Yes, for On hold and Failed",,App,Patients fell 28%
+Load run,load_run_v2,New,Accepted by,accepted_by,Text,Only after On hold,,User,
+Load run,load_run_v2,New,note,accept_note,Text,Only after On hold,,User,
+Charge line,charge_line_v2,New,Line key,line_key,Text 60,Yes,PK = load ID + line ID. So a load that stops in the middle changes no old line,App,LD-0084-100001
+Charge line,charge_line_v2,New,Load,load_id,Text 20,Yes,→ Load run,App,LD-0084
+Charge line,charge_line_v2,New,Loaded on,loaded_on,Date and time,Yes,,App,27 Jan 2027 12:03
+Charge line,charge_line_v2,New,Line ID,line_id,Text 30,Yes,`ID`. One charge counts once,Dotcare,100001
+Charge line,charge_line_v2,New,Visit ID,visit_id,Text 30,Yes,`VisitID`. Visits a patient,Dotcare,DEMO-V0012
+Charge line,charge_line_v2,New,Patient ID,patient_id,Text 30,Yes,"`PatientCode`. Unique patients, nights",Dotcare,DEMO-P0007
+Charge line,charge_line_v2,New,Visit date,visit_date,Date and time,Yes,`VisitDate`. Check: a service is never before its visit,Dotcare,12 Jan 2027 09:00
+Charge line,charge_line_v2,New,Service date,service_at,Date and time,Yes,`ServiceDate`. Decides the day and the month. The time decides the last room of a day,Dotcare,12 Jan 2027 09:40
+Charge line,charge_line_v2,New,Discharge date,discharge_date,Date and time,No,`PhysicianDischargeDate`. Check: no room night after the discharge,Dotcare,
+Charge line,charge_line_v2,New,Contractor ID,contractor_id,Whole number,Yes,`ContractorID`. Check of the contractor,Dotcare,9
+Charge line,charge_line_v2,New,Contractor,contractor,Text 100,Yes,`ContractorEnName`. Finds the account,Dotcare,Bupa
+Charge line,charge_line_v2,New,Hospital,hospital,Whole number,Yes,`EntityID`. Finds the business unit. To confirm,Dotcare,7
+Charge line,charge_line_v2,New,Visit class,visit_class,Whole number,Yes,"`VisitClassificationID`. OPD, ER or inpatient",Dotcare,1
+Charge line,charge_line_v2,New,Room class,room_class,Text 60,No,`RoomClassEnName`. ICU or INP. To confirm,Dotcare,ICU
+Charge line,charge_line_v2,New,Specialty,specialty,Text 100,Yes,`Mainevisit`. Main Visit Specialty. The specialty of every service of the visit,Dotcare,Orthopedics
+Charge line,charge_line_v2,New,Doctor,doctor,Text 100,Yes,"`VisitDoctorName`. The doctor of a charge. PLACEHOLDER: the decision is the doctor who ORDERED the service, and no such column was seen. To confirm",Dotcare,Dr B
+Charge line,charge_line_v2,New,Service code,service_code,Text 30,Yes,"`ProductCode`. Exclusion codes, service rows",Dotcare,DEMO-R02
+Charge line,charge_line_v2,New,Service name,service_name,Text 200,Yes,`ServiceEnName`. Name on the screen,Dotcare,MRI
+Charge line,charge_line_v2,New,Service code of the insurer,insurer_code,Text 30,No,"`ProductContractorCode`. Exclusion codes, if the list of the insurer has these codes. To confirm",Dotcare,DEMO-B02
+Charge line,charge_line_v2,New,Category,category,Text 60,Yes,"`ProductClassification`. Charge by type, medication, room lines",Dotcare,Radiology
+Charge line,charge_line_v2,New,Quantity,quantity,Decimal,Yes,"`Quantity`. Nights of a room line, quantity of a service",Dotcare,1
+Charge line,charge_line_v2,New,Unit price,unit_price,Decimal 2,Yes,"`UnitPrice`. Medication price rule. One unit, before discount",Dotcare,"1,600.00"
+Charge line,charge_line_v2,New,Net amount,net_amount,Decimal 2,Yes,"`Price`. Second choice of the amount that counts. The whole line, after discount",Dotcare,"1,040.00"
+Charge line,charge_line_v2,New,Company share,company_share,Decimal 2,Yes,`CompanyShare`. The revenue: the amount that counts,Dotcare,"1,040.00"
+Charge line,charge_line_v2,New,Patient share,patient_share,Decimal 2,Yes,`PatientShare`. Check: net amount = company share + patient share,Dotcare,0.00
+Charge line,charge_line_v2,New,Tax,tax_amount,Decimal 2,No,`CompanyTaxAmount`. Check: tax is not inside the company share,Dotcare,156.00
+Charge line,charge_line_v2,New,Package ID,package_id,Text 30,No,`ServicePackageID`. Package stays,Dotcare,
+Charge line,charge_line_v2,New,Package role,package_role,Text 30,No,"`PackageRole`. Package stays. ""Standalone"" = no package",Dotcare,Standalone
+Charge line,charge_line_v2,New,Diagnosis,diagnosis,"Text 2,000",No,"`AllDiagnoses`. Rows by diagnosis. One text, without a code. To confirm",Dotcare,Knee pain
+Charge line,charge_line_v2,New,Line check,line_check,Text 60,Yes,"`PriceInvalidReason`. Only ""Valid Transaction"" counts. To confirm",Dotcare,Valid Transaction
+Charge line,charge_line_v2,New,Is paid,is_paid,Text 10,No,`IsPaid`. Billed or not. To confirm,Dotcare,No
+Charge line,charge_line_v2,New,Invoice number,doc_number,Text 30,No,`DocNumber`. Billed or not. To confirm,Dotcare,
+Charge line,charge_line_v2,New,Statement,statement,Text 10,No,`Statement`. Billed or not. To confirm,Dotcare,No
+Specialty,specialty_v2,Changes,Name,specialty,Text 100,Yes,PK. The same name as in Charge line,Dotcare,Orthopedics
+Specialty,specialty_v2,Changes,Open to campaigns,campaign_open,Yes or no,Yes,New,User,Yes
+Account,account_v2,Same,Account ID,account_id,Text 20,Yes,PK,App,bupa
+Account,account_v2,Same,Account name,account_name,Text 100,Yes,,User,Bupa
+Account,account_v2,Same,Dotcare account code,dotcare_account_code,Text 50,Yes,One account has one code,User,Bupa
+Account,account_v2,Same,Active,is_active,Yes or no,Yes,,User,Yes
+Business unit,business_unit_v2,Same,Business unit code,business_unit_code,Text 20,Yes,PK,Dotcare,AHJ
+Business unit,business_unit_v2,Same,Name,business_unit_name,Text 100,Yes,,Dotcare,AHJ
+Business unit,business_unit_v2,Same,Country,country,Text 50,Yes,,Dotcare,Saudi Arabia
+Scenario rule,scenario_rule_v2,New,Rule,rule_id,Text 10,Yes,PK,App,SR-01
+Scenario rule,scenario_rule_v2,New,Name,name,Text 100,Yes,,User,Over limit: move campaigns
+Scenario rule,scenario_rule_v2,New,Account,account,Text 20,Yes,→ Account,App,Bupa
+Scenario rule,scenario_rule_v2,New,Business unit,business_unit,Text 20,Yes,→ Business unit,App,AHJ
+Scenario rule,scenario_rule_v2,New,Limit group,limit_group,"Choice: OPD, INP, ICU",Yes,OPD = OPD and ER. INP and ICU: only fields 6 and 7,User,OPD
+Scenario rule,scenario_rule_v2,New,"Status of the account, or worse",account_status,"Choice: Warning, Over limit, Above tolerance",No,The percentages stand in Limit rule,User,Over limit
+Scenario rule,scenario_rule_v2,New,Now or expected,status_of,"Choice: Now, Expected",Yes,First value Now. Only used with field 6,User,Now
+Scenario rule,scenario_rule_v2,New,Specialty or doctor,look_at,"Choice: Specialty, Doctor",No,,User,Specialty
+Scenario rule,scenario_rule_v2,New,Names,names,Text 1000,No,"The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them ""; "". Empty = any",User,Cardiology; Orthopedics
+Scenario rule,scenario_rule_v2,New,"Above target by, %",above_target_pct,"Decimal, 0 to 1,000","Only with field 8, when 10a is empty",0 = above the target,User,30
+Scenario rule,scenario_rule_v2,New,Average from (SAR),average_from,"Whole number, 1 to 100,000","Only with field 8, when 10 is empty","A direct number a patient, in place of the target. Exactly this number counts",User,(empty)
+Scenario rule,scenario_rule_v2,New,"Fewer patients than, %",patients_below_pct,"Decimal, 1 to 100",No,Against the same day last month,User,90
+Scenario rule,scenario_rule_v2,New,On,on,Yes or no,Yes,,User,Yes
+Scenario rule,scenario_rule_v2,New,Changed by,changed_by,"Text, date and time",Yes,The later save of two people is stopped,App,
+Scenario rule,scenario_rule_v2,New,changed at,changed_at,"Text, date and time",Yes,The later save of two people is stopped,App,
+Rule action,rule_action_v2,New,Rule action,rule_action_id,Text 20,Yes,PK = rule + number of the line,App,SR-01-1
+Rule action,rule_action_v2,New,Rule,rule_id,Text 10,Yes,→ Scenario rule,App,SR-01
+Rule action,rule_action_v2,New,Kind,kind,"Choice: Task, Alert",Yes,"RULE-61, RULE-69",User,Task
+Rule action,rule_action_v2,New,Action type,action_type,Text 100,Only for a task,→ Action type,User,Increase campaign volume
+Rule action,rule_action_v2,New,For,for_whom,"Choice: The ones found, Chosen specialties, Whole account",Yes,"""The ones found"" needs field 8 of the rule",User,Chosen specialties
+Rule action,rule_action_v2,New,Specialties,specialties,Text 1000,"Only for ""Chosen specialties""","Exactly the names of the table Specialty. Between them ""; """,User,Dermatology
+Rule action,rule_action_v2,New,Team,team,Text 50,Only for a task,→ Team. Two teams = two lines,User,Networking
+Rule action,rule_action_v2,New,Due in days,due_days,Whole number,Only for a task,1 to 999,User,2
+Rule action,rule_action_v2,New,Sending,sending,"Choice: With approval, Without approval",Only for a task,"Fixed to ""With approval"" for doctor, HR and follow-up tasks, and for every action that an Admin added",User,Without approval
+Rule action,rule_action_v2,New,Ended,ended,Yes or no,Yes,"A removed line stays, if a task points to it",App,No
+Action type,action_type_v2,Changes,Name,action_name,Text 100,Yes,PK. Two names cannot be the same,User,Open more appointment slots for new patients
+Action type,action_type_v2,Changes,Direction,direction,"Choice: Increase, Decrease, None",Yes,Two opposite campaign directions wait for a choice (RULE-28). An added action has None,User,Increase
+Action type,action_type_v2,Changes,Result measured by,measured_by,"Choice: Account, Item",Yes,RULE-35. Item = the specialty or doctor of the task,User,Account
+Action type,action_type_v2,Changes,Is a campaign,campaign,Yes or no,Yes,Only for specialties that are open to campaigns,User,Yes
+Action type,action_type_v2,Changes,Always needs approval,approval_fixed,Yes or no,Yes,Yes for every added action,App,No
+Action type,action_type_v2,Changes,Can be about,about,"Choices: Account, Specialty, Doctor",Yes,"""For"" offers only these",User,Specialty
+Action type,action_type_v2,Changes,Limit groups,groups,"Choices: OPD, INP, ICU",Yes,The form offers it only there,User,OPD
+Action type,action_type_v2,Changes,Text for the team,team_text,Text 300,No,"Empty = the name of the rule. No amounts, no patient IDs",User,Bring new patients to these specialties:
+Action type,action_type_v2,Changes,State,state,"Choice: Active, Off",Yes,"Off = not in the form, old tasks keep it",User,Active
+Team,team_v2,New,Name,team_name,Text 50,Yes,PK,User,Networking
+Team,team_v2,New,Address,address,Text 200,Yes,Email or Teams. Without it nothing can be sent,User,
+Team,team_v2,New,Manager,manager,Text 100,Yes,Is told when a task is late,User,Networking manager
+Team,team_v2,New,Always needs approval,approval_fixed,Yes or no,Yes,Yes for HR,App,No
+Team,team_v2,New,State,state,"Choice: Active, Off",Yes,Off = no new tasks,User,Active
+Limit rule,limit_rule_v2,Changes,Rule ID,rule_id,Text 10,Yes,PK,App,LR-04
+Limit rule,limit_rule_v2,Changes,Account,account,Text 20,Yes,→ Account,User,bupa
+Limit rule,limit_rule_v2,Changes,Business unit,business_unit,Text 20,Yes,,User,AHJ
+Limit rule,limit_rule_v2,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,"In the code: OPD, INP, ICU",User,OPD and ER
+Limit rule,limit_rule_v2,Changes,Limit,limit_amount,Decimal 2,Yes,"Above 0. For one patient, or for one night",User,"1,150.00"
+Limit rule,limit_rule_v2,Changes,"Warning from, %",warning_from,Whole number,Yes,Below Over limit from,User,90
+Limit rule,limit_rule_v2,Changes,"Over limit from, %",over_from,Whole number,Yes,,User,100
+Limit rule,limit_rule_v2,Changes,"Above tolerance from, %",tolerance_from,Whole number,No,New. Above Over limit from. Empty = no such status,User,120
+Limit rule,limit_rule_v2,Changes,Patients or nights needed,min_count,Whole number,Yes,"Fewer = ""Not enough data""",User,50
+Limit rule,limit_rule_v2,Changes,"Busy day above, %",busy_day_above,Whole number,Yes,,User,120
+Limit rule,limit_rule_v2,Changes,Valid from,valid_from,Date,From: yes,Two rules of one group never cover the same day,User,
+Limit rule,limit_rule_v2,Changes,valid to,valid_to,Date,From: yes,Two rules of one group never cover the same day,User,
+Exclusion code,exclusion_code_v2,New,Exclusion ID,exclusion_id,Text 10,Yes,PK,App,EX-001
+Exclusion code,exclusion_code_v2,New,Insurer,insurer,Text 20,Yes,RULE-12. The page gives only the codes of this insurer to the calculation,User,Bupa
+Exclusion code,exclusion_code_v2,New,Limit group,limit_group,"Choice: OPD and ER, INP and ICU",Yes,In the code: OPD or INP,User,OPD and ER
+Exclusion code,exclusion_code_v2,New,Code,code,Text 30,Yes,→ Service,User,DEMO-H01
+Exclusion code,exclusion_code_v2,New,Category,category,Text 60,Yes,Shown as the reason,User,Chemotherapy
+Exclusion code,exclusion_code_v2,New,Valid from,valid_from,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
+Exclusion code,exclusion_code_v2,New,valid to,valid_to,Date,From: yes,Chemotherapy starts on day 1 of a month,User,
+Exclusion code,exclusion_code_v2,New,State,state,"Choice: Proposed, Approved, Ended, Rejected",Yes,Only Approved counts,App,Approved
+Exclusion code,exclusion_code_v2,New,Added by,added_by,Text 50,Added by: yes,Two different Admins,App,
+Exclusion code,exclusion_code_v2,New,approved by,approved_by,Text 50,Added by: yes,Two different Admins,App,
+Action,action_v2,Changes,Action ID,action_id,Text 10,Yes,PK,App,ACT-1001
+Action,action_v2,Changes,Source,source,"Choice: Rule, Person",Yes,Later also AI,App,Rule
+Action,action_v2,Changes,Rule,rule_id,"Text 10, whole number",Only for a rule,"→ Scenario rule, Rule action",App,
+Action,action_v2,Changes,and line of the rule,action_line,"Text 10, whole number",Only for a rule,"→ Scenario rule, Rule action",App,
+Action,action_v2,Changes,Action type,action_type,Text 100,Yes,→ Action type,App or User,Review specialty charge
+Action,action_v2,Changes,Team,team,Text 50,Yes,→ Team,App or User,OPD Coordinators
+Action,action_v2,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,,App,OPD and ER
+Action,action_v2,Changes,Level,level,"Choice: Account, Specialty, Doctor, Service",Yes,,App,Specialty
+Action,action_v2,Changes,Item,item,Text 300,Yes,The names as shown,App,Orthopedics
+Action,action_v2,Changes,Key against a second task,key,Text 200,Only for a rule,"Action, team, group and item",App,"Review specialty charge, OPD Coordinators, OPD, Orthopedics"
+Action,action_v2,Changes,Direction,direction,"Choice, yes or no",Yes,Copy of the action type,App,
+Action,action_v2,Changes,campaign,campaign,"Choice, yes or no",Yes,Copy of the action type,App,
+Action,action_v2,Changes,Reason,reason,"Text 1,000",Yes,With amounts. Only Insurance sees it,App,"Orthopedics averages 1,877 against its target today of 1,547"
+Action,action_v2,Changes,Text for the team,team_text,Text 300,Yes,"No amounts, no patient IDs",App or User,This specialty is above its target
+Action,action_v2,Changes,Kept by hand,keep,Yes or no,Yes,Yes = the rule does not take it back,User,No
+Action,action_v2,Changes,State,state,"Choice: Suggested, Open, Acknowledged, In progress, Done, Not feasible, Rejected, Expired, Cancelled",Yes,Moves: mayMove in rules.js,App or User,Suggested
+Action,action_v2,Changes,Created on,created_on,Date,First two: yes,,App or User,
+Action,action_v2,Changes,due on,due_on,Date,First two: yes,,App or User,
+Action,action_v2,Changes,ended on,ended_on,Date,First two: yes,,App or User,
+Action,action_v2,Changes,Sent on,sent_on,"Date, text 50",No,"A person, or ""Rule""",App,
+Action,action_v2,Changes,sent by,sent_by,"Date, text 50",No,"A person, or ""Rule""",App,
+Action,action_v2,Changes,Send failed,send_failed,"Choice: Email, Teams message",No,Empty = no failure,App,
+Action,action_v2,Changes,Tell when late,escalate_to,Text 100,Yes,,App or User,Medical director
+Action,action_v2,Changes,Insurance reminded on,review_reminder_on,Date,No,Each only once,App,
+Action,action_v2,Changes,team reminded on,reminder_on,Date,No,Each only once,App,
+Action,action_v2,Changes,manager told on,escalated_on,Date,No,Each only once,App,
+Action,action_v2,Changes,Answered by,answered_by,"Text 50, text 500","Note: for Rejected, Not feasible, Cancelled",,User,
+Action,action_v2,Changes,note,note,"Text 50, text 500","Note: for Rejected, Not feasible, Cancelled",,User,
+Action,action_v2,Changes,Result measured by,measured_by,"Choice: Account, Specialty, Doctor, None; text 60",Yes,RULE-35,App,
+Action,action_v2,Changes,measured item,measured_item,"Choice: Account, Specialty, Doctor, None; text 60",Yes,RULE-35,App,
+Action,action_v2,Changes,Expected average before,average_before,Decimal 2,"After sending, after the check",RULE-35,App,
+Action,action_v2,Changes,after,average_after,Decimal 2,"After sending, after the check",RULE-35,App,
+Action,action_v2,Changes,Account average before,account_before,Decimal 2,"After sending, after the check",,App,
+Action,action_v2,Changes,after,account_after,Decimal 2,"After sending, after the check",,App,
+Action,action_v2,Changes,Result,result,"Choice: Improved, No improvement",No,After {7} days,App,Improved
+Action,action_v2,Changes,Ordering problem found,problem_found,"Choice: Yes, No",Only for Clinical Governance,Yes = HR review is suggested,User,No
+Action specialty,action_specialty_v2,New,Row ID,action_specialty_id,Text 20,Yes,PK,App,ACT-1001-1
+Action specialty,action_specialty_v2,New,Action,action_id,Text 10,Yes,→ Action,App,ACT-1001
+Action specialty,action_specialty_v2,New,Specialty,specialty,Text 60,Yes,→ Specialty. In the code: items,App,Dermatology
+Action specialty,action_specialty_v2,New,New patients a day,new_before,Decimal 1,No,For information only,App,
+Action specialty,action_specialty_v2,New,before and after,new_after,Decimal 1,No,For information only,App,
+Alert,alert_v2,Changes,Alert ID,alert_id,Text 100,Yes,PK = limit group + month + level + item + basis + event + status. The rule is not in the key: two rules give one alert,App,OPD-2027-01-Account-Bupa-M-S-2
+Alert,alert_v2,Changes,Rule,rule_id,Text 10,Yes,→ Scenario rule,App,SR-06
+Alert,alert_v2,Changes,Limit group,limit_group,"Choice: OPD and ER, INP, ICU",Yes,,App,OPD and ER
+Alert,alert_v2,Changes,Date,alert_on,Date,Yes,,App,8 Jan 2027
+Alert,alert_v2,Changes,Level,level,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
+Alert,alert_v2,Changes,item,item,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
+Alert,alert_v2,Changes,Basis,basis,"Choice: Month to date, Forecast",Yes,,App,Month to date
+Alert,alert_v2,Changes,What it says,event,Text 40,Yes,"Status, Few patients, Above target, Average, or the rule ID. The code compares it, so that the same alert comes once",App,Status
+Alert,alert_v2,Changes,Status,status,"Choice: Warning, Over limit, Above tolerance",Only for the account,,App,Over limit
+Alert,alert_v2,Changes,"Figure of that day, %",figure_pct,Decimal 2,No,Account: used %. Others: % above the target today,App,104.31
+Alert,alert_v2,Changes,Reason,reason,"Text 1,000",Yes,For the screen. It can name a doctor,App,Used 104.3% of the limit
+Alert,alert_v2,Changes,Message,message,Text 300,Yes,"For Teams. No amounts, no patient IDs",App,Bupa: Over limit. Used 104.3% of the limit
+Alert,alert_v2,Changes,Message sent on,sent_on,Date and time,No,Empty = not sent yet,App,8 Jan 2027 13:00
+Alert,alert_v2,Changes,Send failed,send_failed,Yes or no,Yes,,App,No
+Alert,alert_v2,Changes,Acknowledged by,acknowledged_by,"Text 50, date",No,,User,
+Alert,alert_v2,Changes,on,acknowledged_on,"Text 50, date",No,,User,
+System setting,system_setting_v2,Changes,Key,setting_key,Text 40,Yes,PK,App,top_number
+System setting,system_setting_v2,Changes,Name,setting_name,Text 100,Yes,,App,Top number
+System setting,system_setting_v2,Changes,Unit,unit,Text 40,Yes,,App,rows
+System setting,system_setting_v2,Changes,Value,setting_value,Text 60,Only some may be empty,,User,5
+System setting,system_setting_v2,Changes,Version of all settings,settings_version,Whole number,Yes,"One number for all. It goes up with each change of a setting, limit, code or rule. An old page may not save a task or a rule: pageIsOld compares it",App,12
+Map source values,map_source_values_v2,Same,Source value,source_value,Text 100,Yes,PK with the kind,Dotcare,BUPA ARAMCO
+Map source values,map_source_values_v2,Same,Kind,kind,"Choice: Contractor, Hospital, Visit class, Room class, Specialty",Yes,,Dotcare,Contractor
+Map source values,map_source_values_v2,Same,Counts for,maps_to,Text 60,No,"Empty = its lines wait, and do not count. Visit class: 1 = OPD, 4 = ER, 2 = Inpatient. Room class: ICU or INP",User,bupa
+Activity log,activity_log_v2,Same,When,logged_at,"Date and time, text 50",Yes,"""System"" for the app",App,
+Activity log,activity_log_v2,Same,who,user_name,"Date and time, text 50",Yes,"""System"" for the app",App,
+Activity log,activity_log_v2,Same,What,event,Text 60,Yes,,App,Rule changed
+Activity log,activity_log_v2,Same,Record,record,Text,Record: yes,,App,
+Activity log,activity_log_v2,Same,field,field,Text,Record: yes,,App,
+Activity log,activity_log_v2,Same,Old value,old_value,Text 300,No,No patient IDs,App,
+Activity log,activity_log_v2,Same,new value,new_value,Text 300,No,No patient IDs,App,
+Activity log,activity_log_v2,Same,Note,note,Text 500,No,,User,

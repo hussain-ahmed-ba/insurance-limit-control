@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 5. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 6. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -49,10 +49,12 @@ The idea changed several times. If you find an older file or remember an older t
 | Today | 3 times a day | Loads all lines of this month and of last month, and **replaces** them |
 | New month | Day 1 of a month | The 3 months move by one. No month is deleted |
 
-Why replace, and not add? The field list has no ID for a charge line. If new lines were added to the old ones, some would count twice. When the month is replaced, late, changed and cancelled charges are right without extra work.
+Why replace, and not add? When the month is replaced, late, changed and cancelled charges are right without extra work, and nothing counts twice.
 
 **Technical.**
-- Tables: Load run, Visit, Charge line. Function: `applyLoad` in `engine.js`.
+- Tables: Load run, Charge line. Functions: `fromApi` and `toLine` in `columns.js`, `applyLoad` in `engine.js`.
+- **From which column each figure is made: `reference/COLUMNS.md`.** Read it before you build a table.
+- **No calculated figure is saved.** The page reads the raw rows and calculates each time it opens. Tables with results would need a refresh all the time.
 - States of a load: Waiting, Running, Complete, On hold, Failed. People see new figures only when it is **Complete**. "Complete" is written last.
 - **Failed:** the number of lines is not the number that Dotcare sent. Try again 1 time, then tell the Admin.
 - **On hold:** the patients or the charge of the month fall more than 20%, or the load is empty. An Admin accepts a fall with a note, or loads again. An empty load can only be loaded again. The old figures stay until then.
@@ -114,12 +116,14 @@ Functions: `pace`, `project`, `forecast`. Every figure has a card in `reference/
 - **Above target** starts a review. Nothing is blocked. "Against its own normal" shows beside it, so everybody sees if the specialty really changed.
 
 **Technical.**
-- Functions: `monthlyResult`, `history`, `targets`, `targetOf`. Tables: Monthly result (the 3 months), Daily target (the target as it was shown).
+- Functions: `monthlyResult`, `history`, `targets`, `targetOf`. No table: the page calculates them.
+- **Monthly trend:** the same average for each month, beside the normal average. Function `trend`. It shows in the window of a target, and in "What drives the gap" on Limit status with one icon.
+- One patient in three months counts 3 times in the normal average, once in each month.
 - **Never put the charge of this month into the weight.** Then every specialty would have the same used %, and nobody would stand out.
 - Fewer than 10 patients in the history, or a new doctor: use the normal average of the specialty. A new specialty: use the one of the department.
 - Fewer than 10 patients this month: show the target, but no status.
 - A patient of two specialties counts in both rows, but once in the total.
-- A charge belongs to the doctor who **ordered** it.
+- A charge belongs to the doctor who **ordered** it. We have not seen this column yet, so the code uses the doctor of the visit.
 - The screen Targets has a bar for OPD, ER, each specialty and each doctor: target, actual, weight. Services have no target and no bar.
 
 Detail: `reference/MEASURES.md` part 3, with more cases to test.
@@ -189,7 +193,7 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 
 **Technical, proposed. You confirm it.** Power Automate cannot run our JavaScript. So the flow calls **one Azure Function** that holds the same `engine.js` and `rules.js`. The Function reads the lines, saves the alerts and tasks, and gives back the rows of the message. The flow sends them. In this way the calculation exists only once.
 
-- **Only this run makes alerts, tasks and messages.** A page that a user opens saves the figures, never tasks.
+- **Only this run makes alerts, tasks and messages.** A page that a user opens only shows figures. It saves no figure and makes no task.
 - Only one run at a time. The answer must come in less than 120 seconds.
 - A Teams message holds about 28 KB. Show at most 30 rows, then "and n more in the app".
 - One more check by the clock, 2 hours after each planned load: if no load came, tell the Admin.
@@ -214,20 +218,25 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 
 ## 9. The tables
 
+**The tables of today are never changed.** They stay, so that we can go back. The new version has its own 17 tables. Proposed names: with `_v2`, for example `limit_rule_v2`.
+
 | | Tables |
 |---|---|
-| **New: data and targets** | Load run, Visit, Charge line, Specialty, Doctor, Service, Diagnosis, Monthly result, Daily target |
-| **New: rules and exclusions** | Exclusion code, Scenario rule, Rule action, Team, Action specialty |
-| **Changed** | Limit rule, Daily result, Action type, Action, Alert, System setting |
-| **Ends** | Alert subscription (in phase 6). The old load from SQL, when the last screen that reads it is replaced |
+| **Own copy, the same** | Account, Business unit, Map source values, Activity log |
+| **Own copy, with changes** | Limit rule, Specialty, Action type, Action, Alert, System setting |
+| **New** | Load run, Charge line, Exclusion code, Scenario rule, Rule action, Team, Action specialty |
+| **Left behind** | Daily result (the page calculates it), Alert subscription (scenario rules replace it), and Visit, Charge, Night stay, Doctor, Diagnosis (all in one Charge line now, proposed) |
 
-"New" means new compared with our notes about the app. If a table exists already, for example Visit or Doctor, change it and do not make a second one. All fields are in `code/tables.csv`. The comparison with the model of 17 December is in `reference/DATA.md` part 9.
+The daily load of today stops when the new version is accepted. To go back, open the app of today and start its load again.
+
+The drawing, the columns and every formula: `reference/COLUMNS.md`. All fields: `code/tables.csv`. The comparison with the model of 17 December: `reference/DATA.md` part 9.
 
 ## 10. The code that is ready
 
 | File | What it does |
 |---|---|
 | `code/engine.js` | All calculations. No screen, no connection, no fixed limit |
+| `code/columns.js` | From which Dotcare column each of our columns comes |
 | `code/rules.js` | The rules, the check of the form, the message, reminders, moves of a task |
 | `code/checks.js` | The input checks of all forms: what a user may save. The list is in part 15 |
 | `code/first-rows.js` | First values: 25 settings, limit rules, action types, teams, example rules |
@@ -235,7 +244,7 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 | `code/test.js` | The test. Run `node code/test.js`. All checks must be right |
 | `code/test-lines.csv`, `test-expected.csv` | A small test set, and the right figures. Load it into your test tables: your screens must show the same |
 
-The prototype runs the same two files. So what you see there is what the code does. How to call each function: `code/README.md`.
+The prototype runs the same calculation and rule files. So what you see there is what the code does. How to call each function: `code/README.md`.
 
 **You build:** the tables, the connection to Dotcare, the reading and saving, the screens in the React app, the security, email and Teams, and the background run.
 
@@ -248,7 +257,7 @@ The prototype runs the same two files. So what you see there is what the code do
 | 2. Right numbers | The right amount against the right limit | 1, 3, 4, 13, 25, 34, 38 | Phase 1 |
 | 3. Not in the limit | Excluded items are taken out | 16, 2, 5, 17, 35 | Phase 2 |
 | 4. Targets | Targets that add up to the limit | 15, 14 | Phase 3 |
-| 5. Daily picture | Insurance sees the cause of the gap | 7 to 12, 32, 33, 41, 43 | Phase 2 |
+| 5. Daily picture | Insurance sees the cause of the gap | 7 to 12, 32, 33, 41, 43, 44 | Phase 2 |
 | 6. Rules and alerts | The app makes the tasks and sends the messages | 18, 19, 20, 42, 39 | Phase 4, and the background run |
 | 7. Teams and follow-up | Answers, reminders, result check | 21, 22, 23, 36 | Phase 6 |
 | 8. Extra rules | Patient status | 24 | Phase 7 |
@@ -300,10 +309,11 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 37 | Bupa and Bupa Aramco are one account | A name that is not known is left out. | Each name of the insurer is mapped to an account. "BUPA" and "BUPA ARAMCO" are both the account bupa, with one limit. A patient with both counts once. | engine.js: prepare (accounts) | 1 |
 | 38 | Not billed yet | Not shown. | A charge that is done but not billed does not count. Its amount shows under the counted charge. | engine.js: prepare | 2 |
 | 39 | Usual charge of an invited patient | Not on the screen. | The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. In a campaign task, a specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
-| 40 | The page calculates, and saves once for each load | The figures come ready from SQL. | The first Insurance or Admin user after a load also saves the results. All others read them. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save. | engine.js: maySave, applyLoad | 1 |
+| 40 | The page calculates. Nothing calculated is saved | The figures come ready from SQL. | Each page reads the raw lines and calculates every figure. Only the raw lines, the settings, the alerts and the tasks are saved. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save a task or a rule. | engine.js: pageIsOld, applyLoad | 1 |
 | 41 | Day by day, from the charge lines | The days come from SQL. | The page makes each day from the lines, with a mark on a busy day: more than 120% of the patients of a normal day. | engine.js: dayByDay | 5 |
 | 42 | Alerts, and one message for each run | Each person sets subscriptions. The collective message is made by hand. | "Send an alert" is a line in THEN. After each run, one message goes to the Insurance Teams chat, with three parts: alerts, tasks sent to the teams, tasks that wait for approval. Only what is new. Nothing new: no message. The list of alerts stays behind the bell, with Acknowledge. | rules.js: alertsOf, alertsToRaise, messageRows | 6 |
 | 43 | Less on each screen | Everything is open. Limit status is almost 3 screens long. | Limit status answers first: status, cause, forecast. The rest opens with "Show more" and "Show the figures per day". Drill-down has 8 columns, the others open with "More columns". Alerts open from the bell, the Dashboard from its icon. The loads are a part of System settings. | – | 5 |
+| 44 | Monthly trend | Does not exist. | The average for each patient, for each month, beside the normal average. In the window of a target, and in "What drives the gap" with one icon. | engine.js: trend | 5 |
 
 **Faults of the app today, to correct as well**
 
@@ -317,16 +327,13 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 
 ## 13. Questions for you
 
-**About Dotcare. Phase 1 cannot start for real without them.**
+**About Dotcare.** Hussain asks IT and the claims team. The list, and what the code does until then, is in `reference/COLUMNS.md` part 7. The first question: which column means "done and billed"?
 
-1. Which field means "done and billed"? Is it filled each day, or once a month?
-2. What is the service date of each charge?
-3. What is the department (OPD, ER, INP, ICU) and the hospital of each charge?
-4. What is the visit type, and which diagnosis is the main one?
-5. Does the API send an ID for each charge line? If yes, a load can change single lines.
-6. Can one load send two whole months, and say how many lines it sent? How many lines are that, and how long does it take?
-7. Which doctor does it send: the one who ordered, or the one who did it?
-8. INP and ICU: is there one room line for each night? Are charges billed each day, or only at discharge?
+**About the tables**
+
+1. Is one table Charge line, in place of Visit, Charge, Night stay, Doctor and Diagnosis, fine for you?
+2. Is the ending `_v2` fine?
+3. How many rows does one month have, and how long does the page need to read 4 months?
 
 **About the build**
 

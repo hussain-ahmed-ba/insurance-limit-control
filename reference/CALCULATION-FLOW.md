@@ -1,15 +1,15 @@
 # Calculation flow, pseudocode
 
-Insurance Limit Control. 27 Dec 2026. Status: **DRAFT, not approved.** For Akmal and Hussain.
+Insurance Limit Control. 28 Dec 2026. Status: **DRAFT, not approved.** For Akmal and Hussain.
 
 The order in which the app calculates after a load. Each figure has a card in MEASURES.md. After this flow, ACTION-FLOW.md starts at Part 2.
 
-**Where it runs:** in the page, with `code/engine.js`. Dotcare lines are saved in the app's tables first. The page never calls Dotcare itself, because the access key would be visible in the browser.
+**Where it runs:** in the page, with `code/columns.js` and `code/engine.js`. Dotcare lines are saved in the app's tables first. The page never calls Dotcare itself, because the access key would be visible in the browser.
 
 **Words**
 
 - A value in { } comes from Settings or from the limit rule.
-- **Load** = all lines of this month and of last month. Dotcare sends no line ID, so a load **replaces** these two months. It never adds to them.
+- **Load** = all lines of this month and of last month. A load **replaces** these two months. It never adds to them.
 - **Line** = one charge of one service.
 - **Full day** = a day that is over, in the time of Saudi Arabia.
 - **History** = the last {3} full months. It is loaded once, by an Admin. A charge that comes later than last month needs a new history load.
@@ -44,8 +44,7 @@ WHEN a user of Insurance, Management or OPD Coordinators opens the app
      (Dataverse gives at most 5,000 rows in one part)
   IF a month has another number of lines than the load that this
      month comes from
-    DO show "The data is not complete. Refresh", and the saved
-       figures of the last good load
+    DO show "The data is not complete. Refresh"
     END Not calculated
   ELSE
     DO go on
@@ -55,6 +54,8 @@ GO TO PART C
 
 PART C: MAKE EACH LINE READY
 REPEAT for each line
+  DO give it our names, and find OPD, ER, INP or ICU and the room
+     nights (columns.js, COLUMNS.md)
   IF the line is cancelled
     DO leave it out, and go to the next line
   ELSE IF it is a room line with a quantity above 1
@@ -137,8 +138,8 @@ REPEAT for each group with a limit rule. Use full days only
   ELSE
     DO mark it as not at risk
   IF it is not day 1
-    DO compare the charge of the last full day with "allowed a day"
-       of the day before: Met or Missed
+    DO calculate "allowed a day" from the lines until the day before,
+       and compare the charge of the last full day with it: Met or Missed
   ELSE
     DO show "–"
 GO TO PART G
@@ -171,6 +172,8 @@ REPEAT for each step, and for each row in it
     DO show "Within target"
 A specialty in OPD and in ER, or a doctor with two specialties:
 add the amounts, and count the patients again.
+MONTHLY TREND of a row: for each of the last {3} full months and this
+month, counted charge ÷ patients of that month. No patient: "–"
 GO TO PART H
 
 PART H: CAMPAIGNS (only OPD and ER)
@@ -194,37 +197,22 @@ REPEAT for each specialty
     DO no change
 GO TO PART I
 
-PART I: SAVE THE RESULT, ONCE
-IF the user is not from Insurance and not an Admin
-  DO show the figures. Save nothing
-  END Shown
-ELSE
+PART I: SAVE NO FIGURE, AND STOP AN OLD PAGE
+The figures of parts E to H are shown. None of them is saved.
+WHEN a user saves a task, a rule or a setting from this page
   DO read the newest load and the version of the settings again
-IF there is a newer load
-  DO show "New figures are ready. Refresh"
-  END Shown
-ELSE IF the settings changed
-  DO show "Settings changed. Refresh"
-  END Shown
-ELSE IF the results of this load are saved, with the settings of now
-  END Shown
-ELSE IF another user started to save less than 10 minutes ago
-  END Shown
-ELSE
-  DO write "Saving" on the row of this load (table Load run). If the
-     row changed since it was read, another user is saving: END Shown
-  DO save Daily result, Monthly result and Daily target.
-     A row that is there already is written over, never added
-  IF one or more days have no saved result
-    DO save them too, with the mark "Calculated later"
+  IF there is a newer load
+    DO show "New figures are ready. Refresh". Save nothing
+    END Not saved
+  ELSE IF the settings changed
+    DO show "Settings changed. Refresh". Save nothing
+    END Not saved
   ELSE
-    DO go on
-  DO write "Complete" last. If the page closes before it, the next user
-     starts again after 10 minutes
-END Saved. The background run makes alerts and tasks: PART J
+    DO save it, and write it in the Activity log
+END Saved
 
 PART J: ALERTS (from phase 6, only the background run)
-It runs also when a page saved the results of this load already.
+It reads the lines and calculates the figures itself.
 REPEAT for each alert line of each rule that is on and true
    (ACTION-FLOW.md, Part 2)
   IF the alert is about the account
@@ -248,17 +236,16 @@ ELSE
 END Done
 ```
 
-## What the page does with other roles
+## What the page does for each role
 
-| Who opens the app first after a load | What happens |
+| Who opens the app | What happens |
 |---|---|
-| Insurance or Admin | The page calculates, shows and saves |
-| Management or OPD Coordinator | The page calculates and shows. It saves nothing |
+| Insurance, Admin, Management, OPD Coordinator | The page reads the lines, calculates and shows. It saves no figure |
 | CRM, Contact Center and the other teams | They see their saved tasks only. The page never reads a line for them |
 
 ## If opening the app is slow
 
-The page reads the lines of 4 months. Measure first with a full month of test data. If it is slow, always read the lines of this month and last month, because each load replaces them. For the two oldest months, **Monthly result** already has the normal averages. But the usual charge of an invited patient still needs their lines, because it depends on the day of the month.
+The page reads the lines of 4 months. Measure first with a full month of test data, and ask only for the columns that the screen needs. If it is still slow, tell Hussain before you save a figure: the decision is that no calculated figure is saved.
 
 ## One limit of this way
 

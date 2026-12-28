@@ -2,9 +2,15 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
+**Version 6.** Read [reference/COLUMNS.md](reference/COLUMNS.md) first. It has the new ERD, the Dotcare column behind each of our columns, and the formula of every figure with these columns. Three things are different now:
+
+- **No calculated figure is saved.** The page reads the raw rows and calculates. The tables Daily result, Monthly result and Daily target are gone.
+- **The tables of today are not touched.** The new version has its own 17 tables.
+- **New:** `code/columns.js`, and the monthly trend in the prototype. In the Developer view, each "How?" card shows its columns.
+
 **Version 5.** Changed since version 4: in a scenario rule, a specialty or doctor can be compared with a direct number too, for example an average of SAR 1,300 or more a patient. One new field, `average_from`, in the table Scenario rule. See part 6 of the guide.
 
-**Version 4.** New: [`code/checks.js`](code/checks.js) with all input checks, and the acceptance list in part 15 of the guide. A changed limit of a running rule now starts a new rule from a date, so past days never change. Also new: [the faults of today's app](reference/FAULTS-TODAY.md), and a test of 29 rule scenarios.
+**Version 4.** New: [`code/checks.js`](code/checks.js) with all input checks, and the acceptance list in part 15 of the guide. A changed limit of a running rule now starts a new rule from a date, so past days keep their limit. Also new: [the faults of today's app](reference/FAULTS-TODAY.md), and a test of 29 rule scenarios.
 
 **Version 3.** Changed since version 2: [code/README.md](code/README.md) says how to give saved tasks and alerts back to the code, and the tables have the fields for it. The guide is clearer about who makes the tasks: only the background run. The Teams message shows the name of a doctor.
 
@@ -34,6 +40,7 @@ This is a change to the app that you already built. Here is what changes, why, a
 
 | Reference file | Open it when you |
 |---|---|
+| [COLUMNS.md](reference/COLUMNS.md) | want to know which column a figure reads, and what is saved |
 | [MEASURES.md](reference/MEASURES.md) | want to know how one figure is calculated |
 | [CALCULATION-FLOW.md](reference/CALCULATION-FLOW.md) | build the loads, the reading and the saving |
 | [DATA.md](reference/DATA.md) | create a table or a role |

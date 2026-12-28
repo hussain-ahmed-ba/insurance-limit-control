@@ -26,7 +26,7 @@
 
   /* ---------- 1. A load ---------- */
 
-  /* Dotcare sends no line ID. So a load always holds whole months, and it REPLACES them. It never adds to them.
+  /* A load always holds whole months, and it REPLACES them. It never adds to them. So a cancelled line that disappears is gone here too.
      saved = the lines the app has. load = { months, lines, expected_lines }.
      Card: Check of a load */
   function applyLoad(saved, load, settings) {
@@ -48,16 +48,11 @@
     return { state: 'Complete', reason: '', lines: saved.filter(l => !load.months.includes(monthOf(l.service_date))).concat(load.lines) };
   }
 
-  /* May this page save the results now?
-     page = { load_id, settings_version } of the open page. now = the newest ones, read again just before saving.
-     run.settings_version = the version of the saved results. An Admin changed a limit, a code or a rule later: save again.
-     run = the saved row for this load, if there is one. */
-  function maySave(page, now, run, minutesToWait = 10) {
+  /* Is this page too old to save a task or a rule? Empty = no. The results are never saved: every page calculates them.
+     page = { load_id, settings_version } of the open page. now = the newest ones, read again just before saving. */
+  function pageIsOld(page, now) {
     if (page.load_id !== now.load_id) return 'New figures are ready. Refresh';
-    if (page.settings_version !== now.settings_version) return 'Settings changed. Refresh';
-    if (run && run.state === 'Complete') return run.settings_version === now.settings_version ? 'Already saved' : 'Save';
-    if (run && run.minutes_ago < minutesToWait) return 'Another user is saving';
-    return 'Save';                                  /* no row yet, or the first user closed the page in the middle */
+    return page.settings_version !== now.settings_version ? 'Settings changed. Refresh' : '';
   }
 
   /* ---------- 2. The lines ---------- */
@@ -101,7 +96,7 @@
   function prepare(lines, { codes = [], settings, anyDate = false, accounts = null }) {
     const index = codeIndex(codes), out = { lines: [], not_billed: [], waiting: [] }, slept = new Map();
     let list = lines;
-    if (lines.some(l => l.line_id)) {               /* only if Dotcare sends a line ID after all: the last one wins */
+    if (lines.some(l => l.line_id)) {               /* the same line ID twice: the last one wins */
       const m = new Map(); lines.forEach((l, i) => m.set(l.line_id || '#' + i, l)); list = [...m.values()];
     }
     for (const line of list) {
@@ -292,6 +287,17 @@
     const m = new Map();
     for (const r of monthly) { let x = m.get(r.path); if (!x) m.set(r.path, x = { patients: 0, counted: 0 }); x.patients += r.patients; x.counted += r.counted; }
     return m;
+  }
+
+  /* The average of one department, specialty or doctor in each month. OPD and ER.
+     key = 'department', 'specialty' or 'doctor'. months = ['2026-10', …]. A patient counts once in each month.
+     Lines of the full months: prepared with anyDate, as for the normal average. Card: Monthly trend */
+  function trend(lines, key, item, months) {
+    const own = lines.filter(l => l.group === 'OPD' && l[key] === item);
+    return months.map(month => {
+      const { patients, counted } = totals(own.filter(l => monthOf(l.service_date) === month), 'OPD');
+      return { month, patients, counted, average: patients ? counted / patients : null };
+    });
   }
 
   /* Splits an amount by normal charge. The charge of this month is never used here.
@@ -489,9 +495,9 @@
   }
 
   return {
-    addDays, daysBetween, monthOf, dayOf, daysInMonth, monthBefore, money, percent, applyLoad, maySave, codeIndex, exclusionReason, groupOf, prepare,
+    addDays, daysBetween, monthOf, dayOf, daysInMonth, monthBefore, money, percent, applyLoad, pageIsOld, codeIndex, exclusionReason, groupOf, prepare,
     nightsByPatient, totals, status, summary, limitRule, rows, drivers, byType, outsideRate, dayByDay, pace, project, forecast, atRisk, metOrMissed, patientsNeeded,
-    monthlyResult, history, split, targets, targetOf, targetStatus, patientsAgainstNormal, sameDayLastMonth, daysVisited, cameMoreThanOnce, medicationShare,
+    monthlyResult, history, trend, split, targets, targetOf, targetStatus, patientsAgainstNormal, sameDayLastMonth, daysVisited, cameMoreThanOnce, medicationShare,
     usualCharge, campaignAdvice, monthsInARow, expectedAverage, resultOf, RANK, newAlerts, facts, PATH
   };
 }));

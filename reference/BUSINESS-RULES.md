@@ -55,7 +55,7 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 - **RULE-36** At month end, suggestions and drafts expire. Sent actions continue. PROPOSED
 - **RULE-37** A patient who visits two specialties counts once for Bupa and once in each specialty. DECIDED. The old balance of own limits is not needed: the targets always add up to the limit (RULE-50)
 - **RULE-38** Data is late when the last planned load is not Complete within {2} hours after its time. Before that, the app shows the last figures with their date. Late data gives no suggestions. DECIDED; the 2 hours are PROPOSED. If the load arrives later, the figures update, and the rules run at once. PROPOSED
-- **RULE-39** When chemotherapy codes are approved, the current month is recalculated from day 1 and logged. Past days show the new figure, and the old one stays in the log. This is the only case that changes past days. PROPOSED. Alerts that were sent stay in the history. Until codes are approved, the screen says "Chemotherapy not yet excluded". DECIDED
+- **RULE-39** When chemotherapy codes are approved, the current month is recalculated from day 1 and logged. Past days show the new figure too, because no calculated figure is saved. Alerts that were sent stay in the history. Until codes are approved, the screen says "Chemotherapy not yet excluded". DECIDED
 - **RULE-40** Doctor names show on screens and in messages, for all teams, also in the collective Teams message. DECIDED. A message never holds a patient name or patient ID. DECIDED
 - **RULE-41** If only the email or only the Teams message fails, only that one is sent again. The follow-up continues. PROPOSED
 - **RULE-42** The rules run after every load that is Complete, and when an Admin changes a rule, a limit or a code. Each task line has a mark "Sending": "Without approval" or "With approval". The mark decides. Tasks about a doctor, for HR or about follow-ups always need approval, and an Admin cannot change that. DECIDED. A new line starts with "With approval". An action with an opposite action is never sent at once. PROPOSED
@@ -93,11 +93,11 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
   - Figures change only when the load is Complete. If it stops in the middle, nothing changes.
   - A load never adds to the old lines. It replaces the whole month, so nothing counts twice. Two equal services on one day both count. Two loads never run at the same time: the second one waits.
   - The number of lines must be the number that Dotcare says it sent. Otherwise the load is Failed.
-  - A cancelled or changed line is right after the next load, because the month is replaced. Past days keep the figures that they showed.
+  - A cancelled or changed line is right after the next load, because the month is replaced. The day it belongs to changes too.
   - A late charge belongs to the month of its service date. If that month is one of the {3}, the weights are calculated again. A charge that comes later than last month needs a new history load by an Admin.
   - A load that is empty, or where the patients or the charge of the month fall more than {20%} against the load before, goes **On hold**. Each month is compared with itself, so an empty day 1 is normal. An Admin accepts a fall with a note, or loads again.
   - A failed load is tried {1} time again. Then an Admin and Akmal are told, "Data is late" shows, and the last good figures stay.
-- **RULE-53** The page calculates each figure from the saved lines when it opens (CALCULATION-FLOW.md). DECIDED. The first user of Insurance or an Admin after a load also saves the results, once. PROPOSED. Status, average and target use everything that is loaded. The pace, the forecast, the normal pace of patients and "Met or Missed" use **full days** only. A day changes by the time of Saudi Arabia. PROPOSED
+- **RULE-53** The page calculates each figure from the saved lines when it opens (CALCULATION-FLOW.md). DECIDED. No calculated figure is saved. DECIDED. Status, average and target use everything that is loaded. The pace, the forecast, the normal pace of patients and "Met or Missed" use **full days** only. A day changes by the time of Saudi Arabia. PROPOSED
 
 ### Target today (added 27 Dec)
 
@@ -115,7 +115,7 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
 - **RULE-50** The split goes in steps: limit total → OPD and ER → specialty → doctor. Each level adds up to the level above. OPD and ER keep one shared limit of 1,150, and each has a target as a benchmark. A specialty that works in OPD and in ER has one row in each. Only for OPD and ER now. INP and ICU later, by nights. DECIDED
 - **RULE-51** Normal average. A doctor uses the own history, also when it is high. DECIDED. Then the screen shows "Usually above the specialty" when the normal average is more than {20%} above the one of the specialty. PROPOSED. A new doctor, or one with fewer than {10} patients in the {3} months, uses the normal average of the specialty. DECIDED; the {10} is PROPOSED. A new specialty uses the one of the department. PROPOSED. Approved exclusion codes count for all {3} months, also when a code starts later. Otherwise chemotherapy of October moves the target of January. PROPOSED
 - **RULE-52** A review starts when the average is above the target today. "Against its own normal" shows as a reason: it says if the specialty or doctor really changed. DECIDED. A row with fewer than {10} patients shows its target, but no status and no review. Alerts: RULE-69. An alert keeps the figure of that day, because the target moves. PROPOSED
-- **RULE-54** A charge belongs to the doctor who **ordered** it, not to the doctor who did it. DECIDED. The specialty of a charge is the specialty of that doctor. Otherwise the doctors do not add up to their specialty. PROPOSED
+- **RULE-54** A charge belongs to the doctor who **ordered** it, not to the doctor who did it. DECIDED. The specialty of a charge is the Main Visit Specialty. DECIDED. No column with the ordering doctor was seen yet, so the code uses the doctor of the visit. OPEN
 
 ### Nights, packages and diagnosis (added 27 Dec)
 
@@ -272,7 +272,7 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 - Code with no category: listed for correction, still counted.
 - Added by mistake: set an end date, or reject it before approval.
 - Chemotherapy code approved: the current month is recalculated from day 1 (RULE-39). The code must be valid from day 1.
-- Other codes: past days keep the result of that day. Closed months keep their result too. Only their normal average, for the weights, is calculated again with every approved code (RULE-51). Refunds after month end are OPEN.
+- Other codes: a code counts from its first day (Valid from), so earlier days do not change. The normal average is calculated again with every approved code (RULE-51). Refunds after month end are OPEN.
 
 **J5. Build or change a rule.** The Admin chooses Add rule, Edit or Copy. The Admin ticks the WHEN lines, fills the THEN lines, reads CHECK, and chooses "Save, keep it off" or "Save and switch on". For a rule that is On: "Save" or "Save and switch off".
 - No name, no ticked line, no THEN line, or an empty action, team, name or number: cannot be saved, and the form says what is missing.
@@ -294,7 +294,7 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 
 **J5a. Change a limit rule.** A number of a running rule needs a date, today or later. The old rule ends the day before, and a new rule starts, so past days keep their limit. DECIDED. A rule never starts in a closed month. DECIDED. Day 1 of this month is possible when no rule covers the days. PROPOSED
 
-**J6. Change the amount that counts.** An Admin changes it in System settings. The app calculates the month, the targets and the history again from the lines. Past days that were saved keep their figure and the name of the amount that counted then.
+**J6. Change the amount that counts.** An Admin changes it in System settings. The app calculates the month, the targets and the history again from the lines. Past days change too, because no calculated figure is saved.
 
 **J7. A load.** The app replaces this month and last month with the new lines. The page counts everything again when it opens, and the rules run once for each load.
 
@@ -309,7 +309,7 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 | Same load comes twice, or two loads at once | The month is replaced, so nothing changes. The second load waits | PROPOSED |
 | Dotcare sends fewer lines than it says | Failed. Old figures stay | PROPOSED |
 | Charge is done, not billed yet | Shown apart as "Not billed yet", does not count | DECIDED that it does not count (Hussain); the line is PROPOSED |
-| Line cancelled or changed later | Month corrected and logged. Past days stay as they were shown | PROPOSED |
+| Line cancelled or changed later | The month and the day are right after the next load. Alerts and tasks keep the figure of their day | DECIDED |
 | Late charge for last month | Added to the month of the service. Weights calculated again | PROPOSED |
 | Late charge for an older month | Comes only when an Admin loads the history again | PROPOSED |
 | Unknown department or specialty | "Unmapped source values" in System settings. The line waits there and is not counted | DECIDED |

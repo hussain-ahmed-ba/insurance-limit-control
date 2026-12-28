@@ -2,7 +2,7 @@
    1. The numbers that must match (from the business). 2. The small test set, load by load, with counts made by hand.
    3. Limits: before, on and after. 4. The rules. Invented data only. */
 'use strict';
-const fs = require('fs'), path = require('path'), E = require('./engine.js'), R = require('./rules.js'), F = require('./first-rows.js'), C = require('./checks.js');
+const fs = require('fs'), path = require('path'), E = require('./engine.js'), R = require('./rules.js'), F = require('./first-rows.js'), C = require('./checks.js'), K = require('./columns.js');
 let ok = 0; const bad = [], list = [];
 const near = (a, b) => typeof b === 'number' && typeof a === 'number' ? Math.abs(a - b) < .005 : JSON.stringify(a) === JSON.stringify(b);
 const is = (name, got, want) => { list.push([name, want, got]); near(got, want) ? ok++ : bad.push(`${name}: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`); };
@@ -124,8 +124,7 @@ is('Months in a row', [E.monthsInARow(['2026-11', '2026-12', '2027-01'], '2027-0
 is('Same day last month: 31 March → 28 February', E.sameDayLastMonth([{ group: 'OPD', service_date: '2027-02-28', patient_id: 'A' }, { group: 'OPD', service_date: '2027-03-01', patient_id: 'B' }], '2027-03-31'), 1);
 is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No improvement']);
 {
-  const page = { load_id: 7, settings_version: 3 }; is('Two users, an old page, a closed page', [E.maySave(page, page, null), E.maySave(page, { ...page, load_id: 8 }, null), E.maySave(page, { ...page, settings_version: 4 }, null), E.maySave(page, page, { state: 'Complete', settings_version: 3 }), E.maySave(page, page, { state: 'Complete', settings_version: 2 }), E.maySave(page, page, { state: 'Saving', minutes_ago: 1 }), E.maySave(page, page, { state: 'Saving', minutes_ago: 11 })],
-    ['Save', 'New figures are ready. Refresh', 'Settings changed. Refresh', 'Already saved', 'Save', 'Another user is saving', 'Save']);
+  const page = { load_id: 7, settings_version: 3 }; is('An old page: a new load, or changed settings', [page, { ...page, load_id: 8 }, { ...page, settings_version: 4 }].map(now => E.pageIsOld(page, now)), ['', 'New figures are ready. Refresh', 'Settings changed. Refresh']);
   const al = (now, sent, send_when = 'Warning') => E.newAlerts({ send_when }, { now }, { now: sent, expected: 0 }).length; is('Alerts: first, the same again, worse, better, not asked for', [al('Warning', 0), al('Warning', 1), al('Over limit', 1), al('Warning', 2), al('Warning', 0, 'Over limit')], [1, 0, 1, 0, 0]);
 }
 
@@ -258,6 +257,47 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   const amt = (average_from, above_target_pct = '') => R.problemOf({ ...sr, above_target_pct, average_from }, T);
   is('Scenario rule: average in SAR, whole, 1 to 100,000', [0, 1, 1300, 1300.5, 100000, 100001].map(v => amt(v) === ''), [false, true, true, false, true, false]);
   is('Scenario rule: the percent or the average, never both and never none', [amt(1300, 10), /how far above/.test(amt(''))], ['Choose one: above its target, or an average in SAR.', true]);
+}
+
+/* ---------- 6. The columns of Dotcare (columns.js). Invented lines ---------- */
+{
+  const ROOM = 'DEMO Room', T = fs.readFileSync(path.join(__dirname, 'tables.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/).slice(1).map(x => x.split(','));
+  const m = (kind, source_value, maps_to) => ({ kind, source_value, maps_to }), map = [m('Visit class', '1', 'OPD'), m('Visit class', '4', 'ER'), m('Visit class', '2', 'Inpatient'), m('Room class', 'ICU', 'ICU'), m('Room class', 'DEMO WARD', 'INP'), m('Hospital', '7', 'AHJ'),
+    ...[...new Set(all.map(l => l.specialty))].filter(Boolean).map(x => m('Specialty', x, x))];
+  const base = Object.fromEntries(K.COLUMNS.map(x => [x.from, null])), load = { load_id: 'LD-1', loaded_on: '2027-01-26' };
+  const api = o => ({ ...base, VisitID: 1, PatientCode: 'DEMO-P1', VisitDate: '2027-01-01T08:00:00', ServiceDate: '2027-01-05T09:30:00', ContractorID: 9, ContractorEnName: 'BUPA', EntityID: 7, VisitClassificationID: 1, Mainevisit: 'Orthopedics', VisitDoctorName: 'DR01', ProductCode: 'DEMO-L01', ServiceEnName: 'Lab', ProductClassification: 'LAB Services', Quantity: 1, UnitPrice: 100, Price: 90, CompanyShare: 90, PatientShare: 0, PackageRole: 'Standalone', PriceInvalidReason: 'Valid Transaction', ...o });
+  const line = o => K.toLine(K.fromApi(api(o), load), map, ROOM), inp = o => line({ VisitClassificationID: 2, RoomClassEnName: 'DEMO WARD', ...o });
+  is('Columns: the table Charge line has the same columns, in the same order', T.filter(x => x[0] === 'Charge line').map(x => x[4]), ['line_key', 'load_id', 'loaded_on', ...K.COLUMNS.map(x => x.name)]);
+  is('Columns: OPD, ER, INP, ICU, and an unknown room waits', [line({}), line({ VisitClassificationID: 4 }), inp({}), inp({ RoomClassEnName: 'ICU' }), inp({ RoomClassEnName: 'DEMO unknown' })].map(l => l.department), ['OPD', 'ER', 'INP', 'ICU', '']);
+  is('Columns: the month comes from the service date, not from the visit date', line({ VisitDate: '2026-12-30T10:00:00', ServiceDate: '2027-01-02T00:13:02.063' }).service_date, '2027-01-02');
+  const nights = (...l) => E.totals(E.prepare(l, { settings: S }).lines, 'INP').count;
+  is('Columns: a lab line and 10 ampoules give no night', nights(inp({ ID: 1 }), inp({ ID: 2, ProductClassification: 'Medication', Quantity: 10 })), 0);
+  is('Columns: a room line with quantity 3 gives 3 nights', nights(inp({ ID: 1, ProductClassification: ROOM, Quantity: 3 })), 3);
+  is('Columns: without the category of a room night there are no nights', E.prepare([K.toLine(K.fromApi(api({ VisitClassificationID: 2, RoomClassEnName: 'ICU', ProductClassification: ROOM }), load), map, '')], { settings: S }).lines[0].night, 0);
+  is('Columns: only a valid transaction counts, for now', [line({}).billed, line({ PriceInvalidReason: 'DEMO other' }).billed], [true, false]);
+  is('Columns: package, by ID or by role', [line({}), line({ ServicePackageID: 7 }), line({ PackageRole: 'Component' })].map(l => l.package_code), ['', '7', 'Component']);
+  let e = ''; try { const x = api({}); delete x.CompanyShare; K.fromApi(x, load); } catch (q) { e = q.message; } is('Columns: a missing column stops the load', e, 'Dotcare did not send: CompanyShare');
+  is('Columns: no personal column is saved', K.COLUMNS.filter(x => /EnName$/.test(x.from) && /Patient|Client|Reserved/.test(x.from) || /Insurance|Identification|Policy/.test(x.from)).length, 0);
+  /* The small test set, written with the column names of Dotcare, gives the same figures. One-day cases need a column that is not known yet, so INP is left out */
+  const back = l => api({ ID: l.i, VisitID: l.visit_id, PatientCode: l.patient_id, ServiceDate: l.service_date + 'T10:00:00', ContractorEnName: l.contractor, VisitClassificationID: { OPD: 1, ER: 4 }[l.department], Mainevisit: l.specialty, VisitDoctorName: l.doctor, ProductCode: l.service_code, ServiceEnName: l.service_name, ProductClassification: l.category, Quantity: l.quantity, UnitPrice: l.unit_price, Price: l.net_amount, CompanyShare: l.company_share, PriceInvalidReason: l.billed ? 'Valid Transaction' : 'DEMO not billed' });
+  const set = two.lines.map((l, i) => ({ ...l, i })).filter(l => ['OPD', 'ER'].includes(l.department) && l.line_status !== 'Cancelled').map(l => K.toLine(K.fromApi(back(l), load), map, ROOM)), x = calculate(set, '2027-01-26');
+  is('Columns: the same patients, charge and items not in the limit as the test set', [x.OPD.count, x.OPD.counted, x.OPD.excluded], [b.OPD.count, b.OPD.counted, b.OPD.excluded]);
+  const tg = c => c.targets.rows.map(r => [r.path, r.target_today, r.normal_average].join()); is('Columns: the same targets and normal averages', tg(x), tg(b));
+
+  /* Every column on a card is a column of a table */
+  const has = new Set(T.map(x => x[0] + '.' + x[4]));
+  is('Columns: each column of Charge line has a use', K.COLUMNS.filter(x => !x.use).length, 0);
+  is('Columns: the columns that the calculation reads are in the table', ['patient_id', 'visit_id', 'service_at', 'company_share', 'specialty', 'doctor', 'category', 'unit_price', 'quantity'].every(x => has.has('Charge line.' + x)), true);
+}
+
+/* ---------- 7. The monthly trend ---------- */
+{
+  const l = (patient_id, service_date, company_share, o) => ({ patient_id, visit_id: patient_id + service_date, service_date, department: 'OPD', specialty: 'Orthopedics', doctor: 'A', service_code: 'X', category: 'C', quantity: 1, unit_price: 1, company_share, billed: true, line_status: 'Active', ...o });
+  const lines = E.prepare([l('P1', '2026-10-05', 1000), l('P1', '2026-12-05', 1000), l('P1', '2026-12-09', 400), l('P2', '2026-12-09', 600), l('P1', '2026-12-06', 9000, { specialty: 'Cardiology' })], { settings: S }).lines, ms = ['2026-10', '2026-11', '2026-12'], t = E.trend(lines, 'specialty', 'Orthopedics', ms);
+  is('Trend: average of each month, and no figure for a month without patients', t.map(x => x.average), [1000, null, 1000]);
+  is('Trend: a patient of two months counts in each', t.map(x => x.patients), [1, 0, 2]);
+  const h = E.history(ms.flatMap(m => E.monthlyResult(lines, m))).get('OPD' + E.PATH + 'Orthopedics'), sum = k => t.reduce((s, x) => s + x[k], 0);
+  is('Trend: the months together are the normal average', sum('counted') / sum('patients'), h.counted / h.patients);
 }
 
 /* ---------- the report ---------- */
