@@ -1,0 +1,358 @@
+measure,after load 1,after load 2
+OPD: eligible,20280.0000,20680.0000
+OPD: not in limit,8440.0000,8440.0000
+OPD: counted,11840.0000,12240.0000
+OPD: patients,17.0000,18.0000
+OPD: average,696.4706,680.0000
+OPD: limit total,19550.0000,20700.0000
+OPD: used %,60.5627,59.1304
+OPD: room left,7710.0000,8460.0000
+INP: nights,10.0000,10.0000
+INP: counted,16640.0000,16640.0000
+INP: not in limit,1680.0000,1680.0000
+INP: average,1664.0000,1664.0000
+ICU: nights,2.0000,2.0000
+ICU: counted,9600.0000,9600.0000
+ICU: not in limit,0.0000,0.0000
+ICU: average,4800.0000,4800.0000
+Not billed yet,160.0000,160.0000
+Waiting,560.0000,560.0000
+Packages: cases,1.0000,1.0000
+Packages: amount,9600.0000,9600.0000
+One-day cases: cases,1.0000,1.0000
+One-day cases: amount,2800.0000,2800.0000
+Specialty Orthopedics: patients,5.0000,5.0000
+Specialty Orthopedics: counted,4480.0000,4480.0000
+Specialty Orthopedics: share %,37.8378,36.6013
+Specialty Orthopedics: against limit,-1270.0000,-1270.0000
+Specialty Orthopedics: services a patient,2.2000,2.2000
+Specialty Orthopedics: visits a patient,1.0000,1.0000
+Specialty Emergency: patients,4.0000,5.0000
+Specialty Emergency: counted,2640.0000,3120.0000
+Specialty Emergency: share %,22.2973,25.4902
+Specialty Emergency: against limit,-1960.0000,-2630.0000
+Specialty Emergency: services a patient,2.0000,2.0000
+Specialty Emergency: visits a patient,1.0000,1.0000
+Specialty Cardiology: patients,3.0000,3.0000
+Specialty Cardiology: counted,2760.0000,2560.0000
+Specialty Cardiology: share %,23.3108,20.9150
+Specialty Cardiology: against limit,-690.0000,-890.0000
+Specialty Cardiology: services a patient,2.3333,2.0000
+Specialty Cardiology: visits a patient,1.3333,1.3333
+Specialty Family Medicine: patients,7.0000,7.0000
+Specialty Family Medicine: counted,1960.0000,2080.0000
+Specialty Family Medicine: share %,16.5541,16.9935
+Specialty Family Medicine: against limit,-6090.0000,-5970.0000
+Specialty Family Medicine: services a patient,1.8571,2.0000
+Specialty Family Medicine: visits a patient,1.0000,1.0000
+Specialty Oncology: patients,1.0000,1.0000
+Specialty Oncology: counted,0.0000,0.0000
+Specialty Oncology: share %,0.0000,0.0000
+Specialty Oncology: against limit,-1150.0000,-1150.0000
+Specialty Oncology: services a patient,3.0000,3.0000
+Specialty Oncology: visits a patient,1.0000,1.0000
+Doctor DR06: patients,4.0000,5.0000
+Doctor DR06: counted,2640.0000,3120.0000
+Doctor DR06: share %,22.2973,25.4902
+Doctor DR06: against limit,-1960.0000,-2630.0000
+Doctor DR06: services a patient,2.0000,2.0000
+Doctor DR06: visits a patient,1.0000,1.0000
+Doctor DR01: patients,3.0000,3.0000
+Doctor DR01: counted,2640.0000,2640.0000
+Doctor DR01: share %,22.2973,21.5686
+Doctor DR01: against limit,-810.0000,-810.0000
+Doctor DR01: services a patient,2.0000,2.0000
+Doctor DR01: visits a patient,1.0000,1.0000
+Doctor DR03: patients,3.0000,3.0000
+Doctor DR03: counted,2760.0000,2560.0000
+Doctor DR03: share %,23.3108,20.9150
+Doctor DR03: against limit,-690.0000,-890.0000
+Doctor DR03: services a patient,2.3333,2.0000
+Doctor DR03: visits a patient,1.3333,1.3333
+Doctor DR02: patients,2.0000,2.0000
+Doctor DR02: counted,1840.0000,1840.0000
+Doctor DR02: share %,15.5405,15.0327
+Doctor DR02: against limit,-460.0000,-460.0000
+Doctor DR02: services a patient,2.5000,2.5000
+Doctor DR02: visits a patient,1.0000,1.0000
+Doctor DR04: patients,5.0000,5.0000
+Doctor DR04: counted,1160.0000,1280.0000
+Doctor DR04: share %,9.7973,10.4575
+Doctor DR04: against limit,-4590.0000,-4470.0000
+Doctor DR04: services a patient,1.8000,2.0000
+Doctor DR04: visits a patient,1.0000,1.0000
+Doctor DR05: patients,2.0000,2.0000
+Doctor DR05: counted,800.0000,800.0000
+Doctor DR05: share %,6.7568,6.5359
+Doctor DR05: against limit,-1500.0000,-1500.0000
+Doctor DR05: services a patient,2.0000,2.0000
+Doctor DR05: visits a patient,1.0000,1.0000
+Doctor DR07: patients,1.0000,1.0000
+Doctor DR07: counted,0.0000,0.0000
+Doctor DR07: share %,0.0000,0.0000
+Doctor DR07: against limit,-1150.0000,-1150.0000
+Doctor DR07: services a patient,3.0000,3.0000
+Doctor DR07: visits a patient,1.0000,1.0000
+Type Radiology,4640.0000,4640.0000
+Type Consultation,4000.0000,4240.0000
+Type Procedure,1240.0000,1240.0000
+Type Lab,1120.0000,1040.0000
+Type Medication,760.0000,1000.0000
+Type Consumables,80.0000,80.0000
+Type not in limit Chemotherapy,8440.0000,8440.0000
+DR05 diagnosis Cough,400.0000,400.0000
+DR05 diagnosis No diagnosis,400.0000,400.0000
+DR05 service Consultation,320.0000,320.0000
+DR05 service Medication A,240.0000,240.0000
+DR05 service HbA1c,240.0000,240.0000
+Day 2027-01-01: charge,0.0000,0.0000
+Day 2027-01-01: patients,0.0000,0.0000
+Day 2027-01-01: average until then,,
+Day 2027-01-01: busy,0.0000,0.0000
+Day 2027-01-02: charge,0.0000,0.0000
+Day 2027-01-02: patients,0.0000,0.0000
+Day 2027-01-02: average until then,,
+Day 2027-01-02: busy,0.0000,0.0000
+Day 2027-01-03: charge,0.0000,0.0000
+Day 2027-01-03: patients,0.0000,0.0000
+Day 2027-01-03: average until then,,
+Day 2027-01-03: busy,0.0000,0.0000
+Day 2027-01-04: charge,1520.0000,1520.0000
+Day 2027-01-04: patients,1.0000,1.0000
+Day 2027-01-04: average until then,1520.0000,1520.0000
+Day 2027-01-04: busy,0.0000,0.0000
+Day 2027-01-05: charge,560.0000,560.0000
+Day 2027-01-05: patients,1.0000,1.0000
+Day 2027-01-05: average until then,1040.0000,1040.0000
+Day 2027-01-05: busy,0.0000,0.0000
+Day 2027-01-06: charge,800.0000,600.0000
+Day 2027-01-06: patients,1.0000,1.0000
+Day 2027-01-06: average until then,960.0000,893.3333
+Day 2027-01-06: busy,0.0000,0.0000
+Day 2027-01-07: charge,400.0000,400.0000
+Day 2027-01-07: patients,1.0000,1.0000
+Day 2027-01-07: average until then,820.0000,770.0000
+Day 2027-01-07: busy,0.0000,0.0000
+Day 2027-01-08: charge,-240.0000,-240.0000
+Day 2027-01-08: patients,0.0000,0.0000
+Day 2027-01-08: average until then,760.0000,710.0000
+Day 2027-01-08: busy,0.0000,0.0000
+Day 2027-01-09: charge,400.0000,400.0000
+Day 2027-01-09: patients,1.0000,1.0000
+Day 2027-01-09: average until then,860.0000,810.0000
+Day 2027-01-09: busy,1.0000,1.0000
+Day 2027-01-10: charge,0.0000,0.0000
+Day 2027-01-10: patients,0.0000,0.0000
+Day 2027-01-10: average until then,860.0000,810.0000
+Day 2027-01-10: busy,0.0000,0.0000
+Day 2027-01-11: charge,1440.0000,1440.0000
+Day 2027-01-11: patients,1.0000,1.0000
+Day 2027-01-11: average until then,1220.0000,1170.0000
+Day 2027-01-11: busy,1.0000,1.0000
+Day 2027-01-12: charge,160.0000,280.0000
+Day 2027-01-12: patients,1.0000,1.0000
+Day 2027-01-12: average until then,1008.0000,992.0000
+Day 2027-01-12: busy,1.0000,1.0000
+Day 2027-01-13: charge,320.0000,320.0000
+Day 2027-01-13: patients,1.0000,1.0000
+Day 2027-01-13: average until then,893.3333,880.0000
+Day 2027-01-13: busy,1.0000,1.0000
+Day 2027-01-14: charge,0.0000,0.0000
+Day 2027-01-14: patients,1.0000,1.0000
+Day 2027-01-14: average until then,765.7143,754.2857
+Day 2027-01-14: busy,1.0000,1.0000
+Day 2027-01-15: charge,1200.0000,1200.0000
+Day 2027-01-15: patients,1.0000,1.0000
+Day 2027-01-15: average until then,820.0000,810.0000
+Day 2027-01-15: busy,1.0000,1.0000
+Day 2027-01-16: charge,400.0000,400.0000
+Day 2027-01-16: patients,1.0000,1.0000
+Day 2027-01-16: average until then,773.3333,764.4444
+Day 2027-01-16: busy,0.0000,0.0000
+Day 2027-01-17: charge,400.0000,400.0000
+Day 2027-01-17: patients,1.0000,1.0000
+Day 2027-01-17: average until then,736.0000,728.0000
+Day 2027-01-17: busy,0.0000,0.0000
+Day 2027-01-18: charge,1600.0000,1600.0000
+Day 2027-01-18: patients,1.0000,1.0000
+Day 2027-01-18: average until then,814.5455,807.2727
+Day 2027-01-18: busy,0.0000,0.0000
+Day 2027-01-19: charge,1040.0000,1040.0000
+Day 2027-01-19: patients,2.0000,2.0000
+Day 2027-01-19: average until then,769.2308,763.0769
+Day 2027-01-19: busy,1.0000,1.0000
+Day 2027-01-20: charge,360.0000,360.0000
+Day 2027-01-20: patients,1.0000,1.0000
+Day 2027-01-20: average until then,740.0000,734.2857
+Day 2027-01-20: busy,0.0000,0.0000
+Day 2027-01-21: charge,240.0000,240.0000
+Day 2027-01-21: patients,1.0000,1.0000
+Day 2027-01-21: average until then,706.6667,701.3333
+Day 2027-01-21: busy,0.0000,0.0000
+Day 2027-01-22: charge,720.0000,720.0000
+Day 2027-01-22: patients,2.0000,2.0000
+Day 2027-01-22: average until then,707.5000,702.5000
+Day 2027-01-22: busy,1.0000,1.0000
+Day 2027-01-23: charge,240.0000,240.0000
+Day 2027-01-23: patients,1.0000,1.0000
+Day 2027-01-23: average until then,680.0000,675.2941
+Day 2027-01-23: busy,0.0000,0.0000
+Day 2027-01-24: charge,0.0000,0.0000
+Day 2027-01-24: patients,0.0000,0.0000
+Day 2027-01-24: average until then,680.0000,675.2941
+Day 2027-01-24: busy,0.0000,0.0000
+Day 2027-01-25: charge,280.0000,280.0000
+Day 2027-01-25: patients,1.0000,1.0000
+Day 2027-01-25: average until then,696.4706,691.7647
+Day 2027-01-25: busy,0.0000,0.0000
+Day 2027-01-26: charge,0.0000,480.0000
+Day 2027-01-26: patients,0.0000,1.0000
+Day 2027-01-26: average until then,696.4706,680.0000
+Day 2027-01-26: busy,0.0000,0.0000
+History Total: patients,940.0000,941.0000
+History Total: normal average,855.3191,854.5632
+History OPD: patients,640.0000,641.0000
+History OPD: normal average,918.7500,917.5413
+History OPD > Orthopedics: patients,300.0000,300.0000
+History OPD > Orthopedics: normal average,1280.0000,1280.0000
+History OPD > Orthopedics > DR01: patients,150.0000,150.0000
+History OPD > Orthopedics > DR01: normal average,1600.0000,1600.0000
+History OPD > Orthopedics > DR02: patients,150.0000,150.0000
+History OPD > Orthopedics > DR02: normal average,960.0000,960.0000
+History OPD > Cardiology: patients,90.0000,90.0000
+History OPD > Cardiology: normal average,1120.0000,1120.0000
+History OPD > Cardiology > DR03: patients,90.0000,90.0000
+History OPD > Cardiology > DR03: normal average,1120.0000,1120.0000
+History OPD > Family Medicine: patients,240.0000,241.0000
+History OPD > Family Medicine: normal average,400.0000,398.9378
+History OPD > Family Medicine > DR04: patients,240.0000,241.0000
+History OPD > Family Medicine > DR04: normal average,400.0000,398.9378
+History OPD > Oncology: patients,30.0000,30.0000
+History OPD > Oncology: normal average,240.0000,240.0000
+History OPD > Oncology > DR07: patients,30.0000,30.0000
+History OPD > Oncology > DR07: normal average,240.0000,240.0000
+History ER: patients,300.0000,300.0000
+History ER: normal average,720.0000,720.0000
+History ER > Emergency: patients,300.0000,300.0000
+History ER > Emergency: normal average,720.0000,720.0000
+History ER > Emergency > DR06: patients,300.0000,300.0000
+History ER > Emergency > DR06: normal average,720.0000,720.0000
+Target OPD: normal average,918.7500,917.5413
+Target OPD: normal charge,14700.0000,14680.6615
+Target OPD: weight %,87.1886,83.5997
+Target OPD: target today,1065.3359,1081.5712
+Target OPD: plus or minus,-7605.3737,-7945.1393
+Target OPD: against own normal %,-35.7823,-36.2427
+Target OPD > Orthopedics: normal average,1280.0000,1280.0000
+Target OPD > Orthopedics: normal charge,6400.0000,6400.0000
+Target OPD > Orthopedics: weight %,46.6515,46.6809
+Target OPD > Orthopedics: target today,1590.3838,1615.6388
+Target OPD > Orthopedics: plus or minus,-3471.9192,-3598.1939
+Target OPD > Orthopedics: against own normal %,-30.0000,-30.0000
+Target OPD > Orthopedics > DR01: normal average,1600.0000,1600.0000
+Target OPD > Orthopedics > DR01: normal charge,4800.0000,4800.0000
+Target OPD > Orthopedics > DR01: weight %,71.4286,71.4286
+Target OPD > Orthopedics > DR01: target today,1893.3141,1923.3795
+Target OPD > Orthopedics > DR01: plus or minus,-3039.9423,-3130.1385
+Target OPD > Orthopedics > DR01: against own normal %,-45.0000,-45.0000
+Target OPD > Orthopedics > DR02: normal average,960.0000,960.0000
+Target OPD > Orthopedics > DR02: normal charge,1920.0000,1920.0000
+Target OPD > Orthopedics > DR02: weight %,28.5714,28.5714
+Target OPD > Orthopedics > DR02: target today,1135.9885,1154.0277
+Target OPD > Orthopedics > DR02: plus or minus,-431.9769,-468.0554
+Target OPD > Orthopedics > DR02: against own normal %,-4.1667,-4.1667
+Target OPD > Cardiology: normal average,1120.0000,1120.0000
+Target OPD > Cardiology: normal charge,3360.0000,3360.0000
+Target OPD > Cardiology: weight %,24.4920,24.5075
+Target OPD > Cardiology: target today,1391.5859,1413.6839
+Target OPD > Cardiology: plus or minus,-1414.7576,-1681.0518
+Target OPD > Cardiology: against own normal %,-17.8571,-23.8095
+Target OPD > Cardiology > DR03: normal average,1120.0000,1120.0000
+Target OPD > Cardiology > DR03: normal charge,3360.0000,3360.0000
+Target OPD > Cardiology > DR03: weight %,100.0000,100.0000
+Target OPD > Cardiology > DR03: target today,1391.5859,1413.6839
+Target OPD > Cardiology > DR03: plus or minus,-1414.7576,-1681.0518
+Target OPD > Cardiology > DR03: against own normal %,-17.8571,-23.8095
+Target OPD > Family Medicine: normal average,400.0000,398.9378
+Target OPD > Family Medicine: normal charge,2800.0000,2792.5643
+Target OPD > Family Medicine: weight %,20.4100,20.3687
+Target OPD > Family Medicine: target today,496.9949,503.5463
+Target OPD > Family Medicine: plus or minus,-1518.9646,-1444.8244
+Target OPD > Family Medicine: against own normal %,-30.0000,-25.5165
+Target OPD > Family Medicine > DR04: normal average,400.0000,398.9378
+Target OPD > Family Medicine > DR04: normal charge,2000.0000,1994.6888
+Target OPD > Family Medicine > DR04: weight %,71.4286,71.4286
+Target OPD > Family Medicine > DR04: target today,496.9949,503.5463
+Target OPD > Family Medicine > DR04: plus or minus,-1324.9747,-1237.7317
+Target OPD > Family Medicine > DR04: against own normal %,-42.0000,-35.8296
+Target OPD > Family Medicine > DR05: normal average,400.0000,398.9378
+Target OPD > Family Medicine > DR05: normal charge,800.0000,797.8755
+Target OPD > Family Medicine > DR05: weight %,28.5714,28.5714
+Target OPD > Family Medicine > DR05: target today,496.9949,503.5463
+Target OPD > Family Medicine > DR05: plus or minus,-193.9899,-207.0927
+Target OPD > Family Medicine > DR05: against own normal %,,
+Target OPD > Oncology: normal average,240.0000,240.0000
+Target OPD > Oncology: normal charge,240.0000,240.0000
+Target OPD > Oncology: weight %,1.7494,1.7505
+Target OPD > Oncology: target today,298.1970,302.9323
+Target OPD > Oncology: plus or minus,-298.1970,-302.9323
+Target OPD > Oncology: against own normal %,-100.0000,-100.0000
+Target OPD > Oncology > DR07: normal average,240.0000,240.0000
+Target OPD > Oncology > DR07: normal charge,240.0000,240.0000
+Target OPD > Oncology > DR07: weight %,100.0000,100.0000
+Target OPD > Oncology > DR07: target today,298.1970,302.9323
+Target OPD > Oncology > DR07: plus or minus,-298.1970,-302.9323
+Target OPD > Oncology > DR07: against own normal %,-100.0000,-100.0000
+Target OPD > Emergency: normal average,918.7500,917.5413
+Target OPD > Emergency: normal charge,918.7500,917.5413
+Target OPD > Emergency: weight %,6.6970,6.6924
+Target OPD > Emergency: target today,1141.5353,1158.1370
+Target OPD > Emergency: plus or minus,-901.5353,-918.1370
+Target OPD > Emergency: against own normal %,,
+Target OPD > Emergency > DR06: normal average,918.7500,917.5413
+Target OPD > Emergency > DR06: normal charge,918.7500,917.5413
+Target OPD > Emergency > DR06: weight %,100.0000,100.0000
+Target OPD > Emergency > DR06: target today,1141.5353,1158.1370
+Target OPD > Emergency > DR06: plus or minus,-901.5353,-918.1370
+Target OPD > Emergency > DR06: against own normal %,,
+Target ER: normal average,720.0000,720.0000
+Target ER: normal charge,2160.0000,2880.0000
+Target ER: weight %,12.8114,16.4003
+Target ER: target today,834.8754,848.7152
+Target ER: plus or minus,-104.6263,-514.8607
+Target ER: against own normal %,11.1111,0.0000
+Target ER > Emergency: normal average,720.0000,720.0000
+Target ER > Emergency: normal charge,2160.0000,2880.0000
+Target ER > Emergency: weight %,100.0000,100.0000
+Target ER > Emergency: target today,834.8754,848.7152
+Target ER > Emergency: plus or minus,-104.6263,-514.8607
+Target ER > Emergency: against own normal %,11.1111,0.0000
+Target ER > Emergency > DR06: normal average,720.0000,720.0000
+Target ER > Emergency > DR06: normal charge,2160.0000,2880.0000
+Target ER > Emergency > DR06: weight %,100.0000,100.0000
+Target ER > Emergency > DR06: target today,834.8754,848.7152
+Target ER > Emergency > DR06: plus or minus,-104.6263,-514.8607
+Target ER > Emergency > DR06: against own normal %,11.1111,0.0000
+Last 7: new a day,0.5714,0.7143
+Last 7: charge a day,262.8571,331.4286
+Last 7: expected patients,20.0000,22.0000
+Last 7: expected charge,13154.2900,13897.1400
+Last 7: expected used %,57.1926,54.9294
+Last 7: allowed a day,2232.0000,2612.0000
+Last 7: highest average,3720.0000,3265.0000
+Since day 1: new a day,0.6538,0.6923
+Since day 1: charge a day,455.3846,470.7692
+Since day 1: expected patients,20.0000,21.0000
+Since day 1: expected charge,14116.9200,14593.8500
+Since day 1: expected used %,61.3779,60.4300
+Since day 1: allowed a day,2232.0000,2382.0000
+Since day 1: highest average,3720.0000,3970.0000
+Usual charge Orthopedics,960.0000,960.0000
+Usual charge Emergency,540.0000,540.0000
+Usual charge Cardiology,1120.0000,1120.0000
+Usual charge Family Medicine,300.0000,290.2500
+Usual charge Oncology,240.0000,240.0000
+Came more than once,4.0000,4.0000
+Medication share %,6.4189,8.1699
+Medication share last month %,0.0000,0.0000
+Patients same day last month,294.0000,294.0000

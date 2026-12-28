@@ -1,0 +1,1060 @@
+in_load,visit_id,patient_id,contractor,business_unit,department,visit_type,main_diagnosis,service_date,doctor,specialty,service_code,service_name,category,quantity,unit_price,net_amount,company_share,billed,line_status,room_class,package_code,note
+history,V10-DR01-0011,H10-DR01-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0021,H10-DR01-002,BUPA,AHJ,OPD,Examination,,2026-10-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0031,H10-DR01-003,BUPA,AHJ,OPD,Examination,,2026-10-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0041,H10-DR01-004,BUPA,AHJ,OPD,Examination,,2026-10-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0051,H10-DR01-005,BUPA,AHJ,OPD,Examination,,2026-10-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0061,H10-DR01-006,BUPA,AHJ,OPD,Examination,,2026-10-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0071,H10-DR01-007,BUPA,AHJ,OPD,Examination,,2026-10-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0081,H10-DR01-008,BUPA,AHJ,OPD,Examination,,2026-10-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0091,H10-DR01-009,BUPA,AHJ,OPD,Examination,,2026-10-05,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0101,H10-DR01-010,BUPA,AHJ,OPD,Examination,,2026-10-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0111,H10-DR01-011,BUPA,AHJ,OPD,Examination,,2026-10-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0121,H10-DR01-012,BUPA,AHJ,OPD,Examination,,2026-10-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0131,H10-DR01-013,BUPA,AHJ,OPD,Examination,,2026-10-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0141,H10-DR01-014,BUPA,AHJ,OPD,Examination,,2026-10-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0151,H10-DR01-015,BUPA,AHJ,OPD,Examination,,2026-10-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0161,H10-DR01-016,BUPA,AHJ,OPD,Examination,,2026-10-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0171,H10-DR01-017,BUPA,AHJ,OPD,Examination,,2026-10-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0181,H10-DR01-018,BUPA,AHJ,OPD,Examination,,2026-10-10,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0191,H10-DR01-019,BUPA,AHJ,OPD,Examination,,2026-10-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0201,H10-DR01-020,BUPA,AHJ,OPD,Examination,,2026-10-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0211,H10-DR01-021,BUPA,AHJ,OPD,Examination,,2026-10-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0221,H10-DR01-022,BUPA,AHJ,OPD,Examination,,2026-10-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0231,H10-DR01-023,BUPA,AHJ,OPD,Examination,,2026-10-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0241,H10-DR01-024,BUPA,AHJ,OPD,Examination,,2026-10-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0251,H10-DR01-025,BUPA,AHJ,OPD,Examination,,2026-10-14,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V10-DR01-0261,H10-DR01-026,BUPA,AHJ,OPD,Examination,,2026-10-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0271,H10-DR01-027,BUPA,AHJ,OPD,Examination,,2026-10-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0281,H10-DR01-028,BUPA,AHJ,OPD,Examination,,2026-10-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0291,H10-DR01-029,BUPA,AHJ,OPD,Examination,,2026-10-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0301,H10-DR01-030,BUPA,AHJ,OPD,Examination,,2026-10-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0311,H10-DR01-031,BUPA,AHJ,OPD,Examination,,2026-10-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0321,H10-DR01-032,BUPA,AHJ,OPD,Examination,,2026-10-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0331,H10-DR01-033,BUPA,AHJ,OPD,Examination,,2026-10-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0341,H10-DR01-034,BUPA,AHJ,OPD,Examination,,2026-10-19,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0351,H10-DR01-035,BUPA,AHJ,OPD,Examination,,2026-10-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0361,H10-DR01-036,BUPA,AHJ,OPD,Examination,,2026-10-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0371,H10-DR01-037,BUPA,AHJ,OPD,Examination,,2026-10-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0381,H10-DR01-038,BUPA,AHJ,OPD,Examination,,2026-10-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0391,H10-DR01-039,BUPA,AHJ,OPD,Examination,,2026-10-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0401,H10-DR01-040,BUPA,AHJ,OPD,Examination,,2026-10-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0411,H10-DR01-041,BUPA,AHJ,OPD,Examination,,2026-10-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0421,H10-DR01-042,BUPA,AHJ,OPD,Examination,,2026-10-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0431,H10-DR01-043,BUPA,AHJ,OPD,Examination,,2026-10-24,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0441,H10-DR01-044,BUPA,AHJ,OPD,Examination,,2026-10-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0451,H10-DR01-045,BUPA,AHJ,OPD,Examination,,2026-10-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0461,H10-DR01-046,BUPA,AHJ,OPD,Examination,,2026-10-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0471,H10-DR01-047,BUPA,AHJ,OPD,Examination,,2026-10-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0481,H10-DR01-048,BUPA,AHJ,OPD,Examination,,2026-10-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0491,H10-DR01-049,BUPA,AHJ,OPD,Examination,,2026-10-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR01-0501,H10-DR01-050,BUPA,AHJ,OPD,Examination,,2026-10-28,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0012,H10-DR02-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0022,H10-DR02-002,BUPA,AHJ,OPD,Examination,,2026-10-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0032,H10-DR02-003,BUPA,AHJ,OPD,Examination,,2026-10-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0042,H10-DR02-004,BUPA,AHJ,OPD,Examination,,2026-10-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0052,H10-DR02-005,BUPA,AHJ,OPD,Examination,,2026-10-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0062,H10-DR02-006,BUPA,AHJ,OPD,Examination,,2026-10-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0072,H10-DR02-007,BUPA,AHJ,OPD,Examination,,2026-10-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0082,H10-DR02-008,BUPA,AHJ,OPD,Examination,,2026-10-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0092,H10-DR02-009,BUPA,AHJ,OPD,Examination,,2026-10-05,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0102,H10-DR02-010,BUPA,AHJ,OPD,Examination,,2026-10-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0112,H10-DR02-011,BUPA,AHJ,OPD,Examination,,2026-10-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0122,H10-DR02-012,BUPA,AHJ,OPD,Examination,,2026-10-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0132,H10-DR02-013,BUPA,AHJ,OPD,Examination,,2026-10-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0142,H10-DR02-014,BUPA,AHJ,OPD,Examination,,2026-10-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0152,H10-DR02-015,BUPA,AHJ,OPD,Examination,,2026-10-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0162,H10-DR02-016,BUPA,AHJ,OPD,Examination,,2026-10-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0172,H10-DR02-017,BUPA,AHJ,OPD,Examination,,2026-10-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0182,H10-DR02-018,BUPA,AHJ,OPD,Examination,,2026-10-10,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0192,H10-DR02-019,BUPA,AHJ,OPD,Examination,,2026-10-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0202,H10-DR02-020,BUPA,AHJ,OPD,Examination,,2026-10-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0212,H10-DR02-021,BUPA,AHJ,OPD,Examination,,2026-10-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0222,H10-DR02-022,BUPA,AHJ,OPD,Examination,,2026-10-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0232,H10-DR02-023,BUPA,AHJ,OPD,Examination,,2026-10-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0242,H10-DR02-024,BUPA,AHJ,OPD,Examination,,2026-10-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0252,H10-DR02-025,BUPA,AHJ,OPD,Examination,,2026-10-14,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V10-DR02-0262,H10-DR02-026,BUPA,AHJ,OPD,Examination,,2026-10-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0272,H10-DR02-027,BUPA,AHJ,OPD,Examination,,2026-10-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0282,H10-DR02-028,BUPA,AHJ,OPD,Examination,,2026-10-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0292,H10-DR02-029,BUPA,AHJ,OPD,Examination,,2026-10-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0302,H10-DR02-030,BUPA,AHJ,OPD,Examination,,2026-10-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0312,H10-DR02-031,BUPA,AHJ,OPD,Examination,,2026-10-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0322,H10-DR02-032,BUPA,AHJ,OPD,Examination,,2026-10-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0332,H10-DR02-033,BUPA,AHJ,OPD,Examination,,2026-10-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0342,H10-DR02-034,BUPA,AHJ,OPD,Examination,,2026-10-19,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0352,H10-DR02-035,BUPA,AHJ,OPD,Examination,,2026-10-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0362,H10-DR02-036,BUPA,AHJ,OPD,Examination,,2026-10-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0372,H10-DR02-037,BUPA,AHJ,OPD,Examination,,2026-10-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0382,H10-DR02-038,BUPA,AHJ,OPD,Examination,,2026-10-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0392,H10-DR02-039,BUPA,AHJ,OPD,Examination,,2026-10-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0402,H10-DR02-040,BUPA,AHJ,OPD,Examination,,2026-10-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0412,H10-DR02-041,BUPA,AHJ,OPD,Examination,,2026-10-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0422,H10-DR02-042,BUPA,AHJ,OPD,Examination,,2026-10-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0432,H10-DR02-043,BUPA,AHJ,OPD,Examination,,2026-10-24,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0442,H10-DR02-044,BUPA,AHJ,OPD,Examination,,2026-10-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0452,H10-DR02-045,BUPA,AHJ,OPD,Examination,,2026-10-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0462,H10-DR02-046,BUPA,AHJ,OPD,Examination,,2026-10-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0472,H10-DR02-047,BUPA,AHJ,OPD,Examination,,2026-10-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0482,H10-DR02-048,BUPA,AHJ,OPD,Examination,,2026-10-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0492,H10-DR02-049,BUPA,AHJ,OPD,Examination,,2026-10-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR02-0502,H10-DR02-050,BUPA,AHJ,OPD,Examination,,2026-10-28,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V10-DR04-0013,H10-DR04-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0023,H10-DR04-002,BUPA,AHJ,OPD,Examination,,2026-10-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0033,H10-DR04-003,BUPA,AHJ,OPD,Examination,,2026-10-02,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0043,H10-DR04-004,BUPA,AHJ,OPD,Examination,,2026-10-03,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0053,H10-DR04-005,BUPA,AHJ,OPD,Examination,,2026-10-04,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0063,H10-DR04-006,BUPA,AHJ,OPD,Examination,,2026-10-05,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR04-0073,H10-DR04-007,BUPA,AHJ,OPD,Examination,,2026-10-06,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0083,H10-DR03-008,BUPA,AHJ,OPD,Examination,,2026-10-07,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0093,H10-DR03-009,BUPA,AHJ,OPD,Examination,,2026-10-08,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0103,H10-DR03-010,BUPA,AHJ,OPD,Examination,,2026-10-09,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0113,H10-DR03-011,BUPA,AHJ,OPD,Examination,,2026-10-10,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0123,H10-DR03-012,BUPA,AHJ,OPD,Examination,,2026-10-11,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0133,H10-DR03-013,BUPA,AHJ,OPD,Examination,,2026-10-12,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0143,H10-DR03-014,BUPA,AHJ,OPD,Examination,,2026-10-13,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0153,H10-DR03-015,BUPA,AHJ,OPD,Examination,,2026-10-14,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V10-DR03-0163,H10-DR03-016,BUPA,AHJ,OPD,Examination,,2026-10-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0173,H10-DR03-017,BUPA,AHJ,OPD,Examination,,2026-10-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0183,H10-DR03-018,BUPA,AHJ,OPD,Examination,,2026-10-16,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0193,H10-DR03-019,BUPA,AHJ,OPD,Examination,,2026-10-17,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0203,H10-DR03-020,BUPA,AHJ,OPD,Examination,,2026-10-18,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0213,H10-DR03-021,BUPA,AHJ,OPD,Examination,,2026-10-19,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0223,H10-DR03-022,BUPA,AHJ,OPD,Examination,,2026-10-20,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0233,H10-DR03-023,BUPA,AHJ,OPD,Examination,,2026-10-21,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0243,H10-DR03-024,BUPA,AHJ,OPD,Examination,,2026-10-22,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0253,H10-DR03-025,BUPA,AHJ,OPD,Examination,,2026-10-23,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0263,H10-DR03-026,BUPA,AHJ,OPD,Examination,,2026-10-24,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0273,H10-DR03-027,BUPA,AHJ,OPD,Examination,,2026-10-25,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0283,H10-DR03-028,BUPA,AHJ,OPD,Examination,,2026-10-26,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0293,H10-DR03-029,BUPA,AHJ,OPD,Examination,,2026-10-27,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR03-0303,H10-DR03-030,BUPA,AHJ,OPD,Examination,,2026-10-28,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V10-DR04-0014,H10-DR04-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0024,H10-DR04-002,BUPA,AHJ,OPD,Examination,,2026-10-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0034,H10-DR04-003,BUPA,AHJ,OPD,Examination,,2026-10-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0044,H10-DR04-004,BUPA,AHJ,OPD,Examination,,2026-10-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0054,H10-DR04-005,BUPA,AHJ,OPD,Examination,,2026-10-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0064,H10-DR04-006,BUPA,AHJ,OPD,Examination,,2026-10-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0074,H10-DR04-007,BUPA,AHJ,OPD,Examination,,2026-10-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0084,H10-DR04-008,BUPA,AHJ,OPD,Examination,,2026-10-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0094,H10-DR04-009,BUPA,AHJ,OPD,Examination,,2026-10-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0104,H10-DR04-010,BUPA,AHJ,OPD,Examination,,2026-10-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0114,H10-DR04-011,BUPA,AHJ,OPD,Examination,,2026-10-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0124,H10-DR04-012,BUPA,AHJ,OPD,Examination,,2026-10-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0134,H10-DR04-013,BUPA,AHJ,OPD,Examination,,2026-10-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0144,H10-DR04-014,BUPA,AHJ,OPD,Examination,,2026-10-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0154,H10-DR04-015,BUPA,AHJ,OPD,Examination,,2026-10-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0164,H10-DR04-016,BUPA,AHJ,OPD,Examination,,2026-10-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0174,H10-DR04-017,BUPA,AHJ,OPD,Examination,,2026-10-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0184,H10-DR04-018,BUPA,AHJ,OPD,Examination,,2026-10-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0194,H10-DR04-019,BUPA,AHJ,OPD,Examination,,2026-10-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0204,H10-DR04-020,BUPA,AHJ,OPD,Examination,,2026-10-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0214,H10-DR04-021,BUPA,AHJ,OPD,Examination,,2026-10-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0224,H10-DR04-022,BUPA,AHJ,OPD,Examination,,2026-10-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0234,H10-DR04-023,BUPA,AHJ,OPD,Examination,,2026-10-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0244,H10-DR04-024,BUPA,AHJ,OPD,Examination,,2026-10-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0254,H10-DR04-025,BUPA,AHJ,OPD,Examination,,2026-10-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0264,H10-DR04-026,BUPA,AHJ,OPD,Examination,,2026-10-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0274,H10-DR04-027,BUPA,AHJ,OPD,Examination,,2026-10-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0284,H10-DR04-028,BUPA,AHJ,OPD,Examination,,2026-10-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0294,H10-DR04-029,BUPA,AHJ,OPD,Examination,,2026-10-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0304,H10-DR04-030,BUPA,AHJ,OPD,Examination,,2026-10-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0314,H10-DR04-031,BUPA,AHJ,OPD,Examination,,2026-10-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0324,H10-DR04-032,BUPA,AHJ,OPD,Examination,,2026-10-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0334,H10-DR04-033,BUPA,AHJ,OPD,Examination,,2026-10-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0344,H10-DR04-034,BUPA,AHJ,OPD,Examination,,2026-10-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0354,H10-DR04-035,BUPA,AHJ,OPD,Examination,,2026-10-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0364,H10-DR04-036,BUPA,AHJ,OPD,Examination,,2026-10-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0374,H10-DR04-037,BUPA,AHJ,OPD,Examination,,2026-10-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0384,H10-DR04-038,BUPA,AHJ,OPD,Examination,,2026-10-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0394,H10-DR04-039,BUPA,AHJ,OPD,Examination,,2026-10-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0404,H10-DR04-040,BUPA,AHJ,OPD,Examination,,2026-10-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V10-DR04-0414,H10-DR04-041,BUPA,AHJ,OPD,Examination,,2026-10-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0424,H10-DR04-042,BUPA,AHJ,OPD,Examination,,2026-10-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0434,H10-DR04-043,BUPA,AHJ,OPD,Examination,,2026-10-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0444,H10-DR04-044,BUPA,AHJ,OPD,Examination,,2026-10-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0454,H10-DR04-045,BUPA,AHJ,OPD,Examination,,2026-10-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0464,H10-DR04-046,BUPA,AHJ,OPD,Examination,,2026-10-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0474,H10-DR04-047,BUPA,AHJ,OPD,Examination,,2026-10-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0484,H10-DR04-048,BUPA,AHJ,OPD,Examination,,2026-10-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0494,H10-DR04-049,BUPA,AHJ,OPD,Examination,,2026-10-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0504,H10-DR04-050,BUPA,AHJ,OPD,Examination,,2026-10-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0514,H10-DR04-051,BUPA,AHJ,OPD,Examination,,2026-10-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0524,H10-DR04-052,BUPA,AHJ,OPD,Examination,,2026-10-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0534,H10-DR04-053,BUPA,AHJ,OPD,Examination,,2026-10-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0544,H10-DR04-054,BUPA,AHJ,OPD,Examination,,2026-10-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0554,H10-DR04-055,BUPA,AHJ,OPD,Examination,,2026-10-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0564,H10-DR04-056,BUPA,AHJ,OPD,Examination,,2026-10-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0574,H10-DR04-057,BUPA,AHJ,OPD,Examination,,2026-10-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0584,H10-DR04-058,BUPA,AHJ,OPD,Examination,,2026-10-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0594,H10-DR04-059,BUPA,AHJ,OPD,Examination,,2026-10-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0604,H10-DR04-060,BUPA,AHJ,OPD,Examination,,2026-10-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0614,H10-DR04-061,BUPA,AHJ,OPD,Examination,,2026-10-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0624,H10-DR04-062,BUPA,AHJ,OPD,Examination,,2026-10-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0634,H10-DR04-063,BUPA,AHJ,OPD,Examination,,2026-10-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0644,H10-DR04-064,BUPA,AHJ,OPD,Examination,,2026-10-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0654,H10-DR04-065,BUPA,AHJ,OPD,Examination,,2026-10-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0664,H10-DR04-066,BUPA,AHJ,OPD,Examination,,2026-10-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0674,H10-DR04-067,BUPA,AHJ,OPD,Examination,,2026-10-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0684,H10-DR04-068,BUPA,AHJ,OPD,Examination,,2026-10-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0694,H10-DR04-069,BUPA,AHJ,OPD,Examination,,2026-10-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0704,H10-DR04-070,BUPA,AHJ,OPD,Examination,,2026-10-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0714,H10-DR04-071,BUPA,AHJ,OPD,Examination,,2026-10-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0724,H10-DR04-072,BUPA,AHJ,OPD,Examination,,2026-10-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0734,H10-DR04-073,BUPA,AHJ,OPD,Examination,,2026-10-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0744,H10-DR04-074,BUPA,AHJ,OPD,Examination,,2026-10-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0754,H10-DR04-075,BUPA,AHJ,OPD,Examination,,2026-10-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0764,H10-DR04-076,BUPA,AHJ,OPD,Examination,,2026-10-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0774,H10-DR04-077,BUPA,AHJ,OPD,Examination,,2026-10-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0784,H10-DR04-078,BUPA,AHJ,OPD,Examination,,2026-10-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0794,H10-DR04-079,BUPA,AHJ,OPD,Examination,,2026-10-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR04-0804,H10-DR04-080,BUPA,AHJ,OPD,Examination,,2026-10-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0017,H10-DR07-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0017,H10-DR07-001,BUPA,AHJ,OPD,Examination,,2026-10-01,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0027,H10-DR07-002,BUPA,AHJ,OPD,Examination,,2026-10-03,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0027,H10-DR07-002,BUPA,AHJ,OPD,Examination,,2026-10-03,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0037,H10-DR07-003,BUPA,AHJ,OPD,Examination,,2026-10-06,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0037,H10-DR07-003,BUPA,AHJ,OPD,Examination,,2026-10-06,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0047,H10-DR07-004,BUPA,AHJ,OPD,Examination,,2026-10-09,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0047,H10-DR07-004,BUPA,AHJ,OPD,Examination,,2026-10-09,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0057,H10-DR07-005,BUPA,AHJ,OPD,Examination,,2026-10-12,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V10-DR07-0057,H10-DR07-005,BUPA,AHJ,OPD,Examination,,2026-10-12,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0067,H10-DR07-006,BUPA,AHJ,OPD,Examination,,2026-10-15,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V10-DR07-0067,H10-DR07-006,BUPA,AHJ,OPD,Examination,,2026-10-15,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0077,H10-DR07-007,BUPA,AHJ,OPD,Examination,,2026-10-17,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V10-DR07-0077,H10-DR07-007,BUPA,AHJ,OPD,Examination,,2026-10-17,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0087,H10-DR07-008,BUPA,AHJ,OPD,Examination,,2026-10-20,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V10-DR07-0087,H10-DR07-008,BUPA,AHJ,OPD,Examination,,2026-10-20,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0097,H10-DR07-009,BUPA,AHJ,OPD,Examination,,2026-10-23,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V10-DR07-0097,H10-DR07-009,BUPA,AHJ,OPD,Examination,,2026-10-23,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR07-0107,H10-DR07-010,BUPA,AHJ,OPD,Examination,,2026-10-26,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V10-DR07-0107,H10-DR07-010,BUPA,AHJ,OPD,Examination,,2026-10-26,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V10-DR06-0016,H10-DR06-001,BUPA,AHJ,ER,Examination,,2026-10-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0026,H10-DR06-002,BUPA,AHJ,ER,Examination,,2026-10-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0036,H10-DR06-003,BUPA,AHJ,ER,Examination,,2026-10-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0046,H10-DR06-004,BUPA,AHJ,ER,Examination,,2026-10-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0056,H10-DR06-005,BUPA,AHJ,ER,Examination,,2026-10-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0066,H10-DR06-006,BUPA,AHJ,ER,Examination,,2026-10-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0076,H10-DR06-007,BUPA,AHJ,ER,Examination,,2026-10-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0086,H10-DR06-008,BUPA,AHJ,ER,Examination,,2026-10-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0096,H10-DR06-009,BUPA,AHJ,ER,Examination,,2026-10-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0106,H10-DR06-010,BUPA,AHJ,ER,Examination,,2026-10-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0116,H10-DR06-011,BUPA,AHJ,ER,Examination,,2026-10-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0126,H10-DR06-012,BUPA,AHJ,ER,Examination,,2026-10-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0136,H10-DR06-013,BUPA,AHJ,ER,Examination,,2026-10-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0146,H10-DR06-014,BUPA,AHJ,ER,Examination,,2026-10-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0156,H10-DR06-015,BUPA,AHJ,ER,Examination,,2026-10-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0166,H10-DR06-016,BUPA,AHJ,ER,Examination,,2026-10-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0176,H10-DR06-017,BUPA,AHJ,ER,Examination,,2026-10-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0186,H10-DR06-018,BUPA,AHJ,ER,Examination,,2026-10-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0196,H10-DR06-019,BUPA,AHJ,ER,Examination,,2026-10-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0206,H10-DR06-020,BUPA,AHJ,ER,Examination,,2026-10-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0216,H10-DR06-021,BUPA,AHJ,ER,Examination,,2026-10-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0226,H10-DR06-022,BUPA,AHJ,ER,Examination,,2026-10-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0236,H10-DR06-023,BUPA,AHJ,ER,Examination,,2026-10-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0246,H10-DR06-024,BUPA,AHJ,ER,Examination,,2026-10-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0256,H10-DR06-025,BUPA,AHJ,ER,Examination,,2026-10-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0266,H10-DR06-026,BUPA,AHJ,ER,Examination,,2026-10-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0276,H10-DR06-027,BUPA,AHJ,ER,Examination,,2026-10-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0286,H10-DR06-028,BUPA,AHJ,ER,Examination,,2026-10-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0296,H10-DR06-029,BUPA,AHJ,ER,Examination,,2026-10-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0306,H10-DR06-030,BUPA,AHJ,ER,Examination,,2026-10-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0316,H10-DR06-031,BUPA,AHJ,ER,Examination,,2026-10-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0326,H10-DR06-032,BUPA,AHJ,ER,Examination,,2026-10-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0336,H10-DR06-033,BUPA,AHJ,ER,Examination,,2026-10-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0346,H10-DR06-034,BUPA,AHJ,ER,Examination,,2026-10-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0356,H10-DR06-035,BUPA,AHJ,ER,Examination,,2026-10-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0366,H10-DR06-036,BUPA,AHJ,ER,Examination,,2026-10-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0376,H10-DR06-037,BUPA,AHJ,ER,Examination,,2026-10-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0386,H10-DR06-038,BUPA,AHJ,ER,Examination,,2026-10-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0396,H10-DR06-039,BUPA,AHJ,ER,Examination,,2026-10-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0406,H10-DR06-040,BUPA,AHJ,ER,Examination,,2026-10-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0416,H10-DR06-041,BUPA,AHJ,ER,Examination,,2026-10-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0426,H10-DR06-042,BUPA,AHJ,ER,Examination,,2026-10-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0436,H10-DR06-043,BUPA,AHJ,ER,Examination,,2026-10-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0446,H10-DR06-044,BUPA,AHJ,ER,Examination,,2026-10-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0456,H10-DR06-045,BUPA,AHJ,ER,Examination,,2026-10-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0466,H10-DR06-046,BUPA,AHJ,ER,Examination,,2026-10-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0476,H10-DR06-047,BUPA,AHJ,ER,Examination,,2026-10-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0486,H10-DR06-048,BUPA,AHJ,ER,Examination,,2026-10-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0496,H10-DR06-049,BUPA,AHJ,ER,Examination,,2026-10-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0506,H10-DR06-050,BUPA,AHJ,ER,Examination,,2026-10-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V10-DR06-0516,H10-DR06-051,BUPA,AHJ,ER,Examination,,2026-10-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0526,H10-DR06-052,BUPA,AHJ,ER,Examination,,2026-10-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0536,H10-DR06-053,BUPA,AHJ,ER,Examination,,2026-10-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0546,H10-DR06-054,BUPA,AHJ,ER,Examination,,2026-10-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0556,H10-DR06-055,BUPA,AHJ,ER,Examination,,2026-10-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0566,H10-DR06-056,BUPA,AHJ,ER,Examination,,2026-10-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0576,H10-DR06-057,BUPA,AHJ,ER,Examination,,2026-10-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0586,H10-DR06-058,BUPA,AHJ,ER,Examination,,2026-10-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0596,H10-DR06-059,BUPA,AHJ,ER,Examination,,2026-10-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0606,H10-DR06-060,BUPA,AHJ,ER,Examination,,2026-10-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0616,H10-DR06-061,BUPA,AHJ,ER,Examination,,2026-10-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0626,H10-DR06-062,BUPA,AHJ,ER,Examination,,2026-10-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0636,H10-DR06-063,BUPA,AHJ,ER,Examination,,2026-10-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0646,H10-DR06-064,BUPA,AHJ,ER,Examination,,2026-10-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0656,H10-DR06-065,BUPA,AHJ,ER,Examination,,2026-10-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0666,H10-DR06-066,BUPA,AHJ,ER,Examination,,2026-10-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0676,H10-DR06-067,BUPA,AHJ,ER,Examination,,2026-10-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0686,H10-DR06-068,BUPA,AHJ,ER,Examination,,2026-10-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0696,H10-DR06-069,BUPA,AHJ,ER,Examination,,2026-10-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0706,H10-DR06-070,BUPA,AHJ,ER,Examination,,2026-10-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0716,H10-DR06-071,BUPA,AHJ,ER,Examination,,2026-10-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0726,H10-DR06-072,BUPA,AHJ,ER,Examination,,2026-10-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0736,H10-DR06-073,BUPA,AHJ,ER,Examination,,2026-10-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0746,H10-DR06-074,BUPA,AHJ,ER,Examination,,2026-10-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0756,H10-DR06-075,BUPA,AHJ,ER,Examination,,2026-10-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0766,H10-DR06-076,BUPA,AHJ,ER,Examination,,2026-10-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0776,H10-DR06-077,BUPA,AHJ,ER,Examination,,2026-10-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0786,H10-DR06-078,BUPA,AHJ,ER,Examination,,2026-10-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0796,H10-DR06-079,BUPA,AHJ,ER,Examination,,2026-10-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0806,H10-DR06-080,BUPA,AHJ,ER,Examination,,2026-10-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0816,H10-DR06-081,BUPA,AHJ,ER,Examination,,2026-10-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0826,H10-DR06-082,BUPA,AHJ,ER,Examination,,2026-10-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0836,H10-DR06-083,BUPA,AHJ,ER,Examination,,2026-10-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0846,H10-DR06-084,BUPA,AHJ,ER,Examination,,2026-10-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0856,H10-DR06-085,BUPA,AHJ,ER,Examination,,2026-10-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0866,H10-DR06-086,BUPA,AHJ,ER,Examination,,2026-10-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0876,H10-DR06-087,BUPA,AHJ,ER,Examination,,2026-10-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0886,H10-DR06-088,BUPA,AHJ,ER,Examination,,2026-10-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0896,H10-DR06-089,BUPA,AHJ,ER,Examination,,2026-10-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0906,H10-DR06-090,BUPA,AHJ,ER,Examination,,2026-10-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0916,H10-DR06-091,BUPA,AHJ,ER,Examination,,2026-10-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0926,H10-DR06-092,BUPA,AHJ,ER,Examination,,2026-10-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0936,H10-DR06-093,BUPA,AHJ,ER,Examination,,2026-10-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0946,H10-DR06-094,BUPA,AHJ,ER,Examination,,2026-10-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0956,H10-DR06-095,BUPA,AHJ,ER,Examination,,2026-10-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0966,H10-DR06-096,BUPA,AHJ,ER,Examination,,2026-10-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0976,H10-DR06-097,BUPA,AHJ,ER,Examination,,2026-10-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0986,H10-DR06-098,BUPA,AHJ,ER,Examination,,2026-10-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-0996,H10-DR06-099,BUPA,AHJ,ER,Examination,,2026-10-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V10-DR06-1006,H10-DR06-100,BUPA,AHJ,ER,Examination,,2026-10-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR01-0011,H11-DR01-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0021,H11-DR01-002,BUPA,AHJ,OPD,Examination,,2026-11-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0031,H11-DR01-003,BUPA,AHJ,OPD,Examination,,2026-11-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0041,H11-DR01-004,BUPA,AHJ,OPD,Examination,,2026-11-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0051,H11-DR01-005,BUPA,AHJ,OPD,Examination,,2026-11-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0061,H11-DR01-006,BUPA,AHJ,OPD,Examination,,2026-11-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0071,H11-DR01-007,BUPA,AHJ,OPD,Examination,,2026-11-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0081,H11-DR01-008,BUPA,AHJ,OPD,Examination,,2026-11-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0091,H11-DR01-009,BUPA,AHJ,OPD,Examination,,2026-11-05,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0101,H11-DR01-010,BUPA,AHJ,OPD,Examination,,2026-11-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0111,H11-DR01-011,BUPA,AHJ,OPD,Examination,,2026-11-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0121,H11-DR01-012,BUPA,AHJ,OPD,Examination,,2026-11-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0131,H11-DR01-013,BUPA,AHJ,OPD,Examination,,2026-11-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0141,H11-DR01-014,BUPA,AHJ,OPD,Examination,,2026-11-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0151,H11-DR01-015,BUPA,AHJ,OPD,Examination,,2026-11-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0161,H11-DR01-016,BUPA,AHJ,OPD,Examination,,2026-11-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0171,H11-DR01-017,BUPA,AHJ,OPD,Examination,,2026-11-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0181,H11-DR01-018,BUPA,AHJ,OPD,Examination,,2026-11-10,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0191,H11-DR01-019,BUPA,AHJ,OPD,Examination,,2026-11-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0201,H11-DR01-020,BUPA,AHJ,OPD,Examination,,2026-11-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0211,H11-DR01-021,BUPA,AHJ,OPD,Examination,,2026-11-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0221,H11-DR01-022,BUPA,AHJ,OPD,Examination,,2026-11-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0231,H11-DR01-023,BUPA,AHJ,OPD,Examination,,2026-11-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0241,H11-DR01-024,BUPA,AHJ,OPD,Examination,,2026-11-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0251,H11-DR01-025,BUPA,AHJ,OPD,Examination,,2026-11-14,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+history,V11-DR01-0261,H11-DR01-026,BUPA,AHJ,OPD,Examination,,2026-11-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0271,H11-DR01-027,BUPA,AHJ,OPD,Examination,,2026-11-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0281,H11-DR01-028,BUPA,AHJ,OPD,Examination,,2026-11-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0291,H11-DR01-029,BUPA,AHJ,OPD,Examination,,2026-11-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0301,H11-DR01-030,BUPA,AHJ,OPD,Examination,,2026-11-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0311,H11-DR01-031,BUPA,AHJ,OPD,Examination,,2026-11-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0321,H11-DR01-032,BUPA,AHJ,OPD,Examination,,2026-11-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0331,H11-DR01-033,BUPA,AHJ,OPD,Examination,,2026-11-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0341,H11-DR01-034,BUPA,AHJ,OPD,Examination,,2026-11-19,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0351,H11-DR01-035,BUPA,AHJ,OPD,Examination,,2026-11-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0361,H11-DR01-036,BUPA,AHJ,OPD,Examination,,2026-11-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0371,H11-DR01-037,BUPA,AHJ,OPD,Examination,,2026-11-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0381,H11-DR01-038,BUPA,AHJ,OPD,Examination,,2026-11-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0391,H11-DR01-039,BUPA,AHJ,OPD,Examination,,2026-11-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0401,H11-DR01-040,BUPA,AHJ,OPD,Examination,,2026-11-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0411,H11-DR01-041,BUPA,AHJ,OPD,Examination,,2026-11-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0421,H11-DR01-042,BUPA,AHJ,OPD,Examination,,2026-11-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0431,H11-DR01-043,BUPA,AHJ,OPD,Examination,,2026-11-24,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0441,H11-DR01-044,BUPA,AHJ,OPD,Examination,,2026-11-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0451,H11-DR01-045,BUPA,AHJ,OPD,Examination,,2026-11-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0461,H11-DR01-046,BUPA,AHJ,OPD,Examination,,2026-11-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0471,H11-DR01-047,BUPA,AHJ,OPD,Examination,,2026-11-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0481,H11-DR01-048,BUPA,AHJ,OPD,Examination,,2026-11-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0491,H11-DR01-049,BUPA,AHJ,OPD,Examination,,2026-11-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR01-0501,H11-DR01-050,BUPA,AHJ,OPD,Examination,,2026-11-28,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0012,H11-DR02-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0022,H11-DR02-002,BUPA,AHJ,OPD,Examination,,2026-11-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0032,H11-DR02-003,BUPA,AHJ,OPD,Examination,,2026-11-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0042,H11-DR02-004,BUPA,AHJ,OPD,Examination,,2026-11-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0052,H11-DR02-005,BUPA,AHJ,OPD,Examination,,2026-11-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0062,H11-DR02-006,BUPA,AHJ,OPD,Examination,,2026-11-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0072,H11-DR02-007,BUPA,AHJ,OPD,Examination,,2026-11-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0082,H11-DR02-008,BUPA,AHJ,OPD,Examination,,2026-11-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0092,H11-DR02-009,BUPA,AHJ,OPD,Examination,,2026-11-05,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0102,H11-DR02-010,BUPA,AHJ,OPD,Examination,,2026-11-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0112,H11-DR02-011,BUPA,AHJ,OPD,Examination,,2026-11-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0122,H11-DR02-012,BUPA,AHJ,OPD,Examination,,2026-11-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0132,H11-DR02-013,BUPA,AHJ,OPD,Examination,,2026-11-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0142,H11-DR02-014,BUPA,AHJ,OPD,Examination,,2026-11-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0152,H11-DR02-015,BUPA,AHJ,OPD,Examination,,2026-11-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0162,H11-DR02-016,BUPA,AHJ,OPD,Examination,,2026-11-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0172,H11-DR02-017,BUPA,AHJ,OPD,Examination,,2026-11-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0182,H11-DR02-018,BUPA,AHJ,OPD,Examination,,2026-11-10,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0192,H11-DR02-019,BUPA,AHJ,OPD,Examination,,2026-11-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0202,H11-DR02-020,BUPA,AHJ,OPD,Examination,,2026-11-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0212,H11-DR02-021,BUPA,AHJ,OPD,Examination,,2026-11-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0222,H11-DR02-022,BUPA,AHJ,OPD,Examination,,2026-11-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0232,H11-DR02-023,BUPA,AHJ,OPD,Examination,,2026-11-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0242,H11-DR02-024,BUPA,AHJ,OPD,Examination,,2026-11-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0252,H11-DR02-025,BUPA,AHJ,OPD,Examination,,2026-11-14,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+history,V11-DR02-0262,H11-DR02-026,BUPA,AHJ,OPD,Examination,,2026-11-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0272,H11-DR02-027,BUPA,AHJ,OPD,Examination,,2026-11-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0282,H11-DR02-028,BUPA,AHJ,OPD,Examination,,2026-11-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0292,H11-DR02-029,BUPA,AHJ,OPD,Examination,,2026-11-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0302,H11-DR02-030,BUPA,AHJ,OPD,Examination,,2026-11-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0312,H11-DR02-031,BUPA,AHJ,OPD,Examination,,2026-11-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0322,H11-DR02-032,BUPA,AHJ,OPD,Examination,,2026-11-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0332,H11-DR02-033,BUPA,AHJ,OPD,Examination,,2026-11-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0342,H11-DR02-034,BUPA,AHJ,OPD,Examination,,2026-11-19,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0352,H11-DR02-035,BUPA,AHJ,OPD,Examination,,2026-11-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0362,H11-DR02-036,BUPA,AHJ,OPD,Examination,,2026-11-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0372,H11-DR02-037,BUPA,AHJ,OPD,Examination,,2026-11-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0382,H11-DR02-038,BUPA,AHJ,OPD,Examination,,2026-11-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0392,H11-DR02-039,BUPA,AHJ,OPD,Examination,,2026-11-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0402,H11-DR02-040,BUPA,AHJ,OPD,Examination,,2026-11-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0412,H11-DR02-041,BUPA,AHJ,OPD,Examination,,2026-11-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0422,H11-DR02-042,BUPA,AHJ,OPD,Examination,,2026-11-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0432,H11-DR02-043,BUPA,AHJ,OPD,Examination,,2026-11-24,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0442,H11-DR02-044,BUPA,AHJ,OPD,Examination,,2026-11-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0452,H11-DR02-045,BUPA,AHJ,OPD,Examination,,2026-11-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0462,H11-DR02-046,BUPA,AHJ,OPD,Examination,,2026-11-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0472,H11-DR02-047,BUPA,AHJ,OPD,Examination,,2026-11-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0482,H11-DR02-048,BUPA,AHJ,OPD,Examination,,2026-11-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0492,H11-DR02-049,BUPA,AHJ,OPD,Examination,,2026-11-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR02-0502,H11-DR02-050,BUPA,AHJ,OPD,Examination,,2026-11-28,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+history,V11-DR04-0013,H11-DR04-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0023,H11-DR04-002,BUPA,AHJ,OPD,Examination,,2026-11-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0033,H11-DR04-003,BUPA,AHJ,OPD,Examination,,2026-11-02,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0043,H11-DR04-004,BUPA,AHJ,OPD,Examination,,2026-11-03,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0053,H11-DR04-005,BUPA,AHJ,OPD,Examination,,2026-11-04,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0063,H11-DR04-006,BUPA,AHJ,OPD,Examination,,2026-11-05,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR04-0073,H11-DR04-007,BUPA,AHJ,OPD,Examination,,2026-11-06,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0083,H11-DR03-008,BUPA,AHJ,OPD,Examination,,2026-11-07,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0093,H11-DR03-009,BUPA,AHJ,OPD,Examination,,2026-11-08,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0103,H11-DR03-010,BUPA,AHJ,OPD,Examination,,2026-11-09,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0113,H11-DR03-011,BUPA,AHJ,OPD,Examination,,2026-11-10,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0123,H11-DR03-012,BUPA,AHJ,OPD,Examination,,2026-11-11,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0133,H11-DR03-013,BUPA,AHJ,OPD,Examination,,2026-11-12,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0143,H11-DR03-014,BUPA,AHJ,OPD,Examination,,2026-11-13,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0153,H11-DR03-015,BUPA,AHJ,OPD,Examination,,2026-11-14,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+history,V11-DR03-0163,H11-DR03-016,BUPA,AHJ,OPD,Examination,,2026-11-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0173,H11-DR03-017,BUPA,AHJ,OPD,Examination,,2026-11-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0183,H11-DR03-018,BUPA,AHJ,OPD,Examination,,2026-11-16,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0193,H11-DR03-019,BUPA,AHJ,OPD,Examination,,2026-11-17,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0203,H11-DR03-020,BUPA,AHJ,OPD,Examination,,2026-11-18,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0213,H11-DR03-021,BUPA,AHJ,OPD,Examination,,2026-11-19,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0223,H11-DR03-022,BUPA,AHJ,OPD,Examination,,2026-11-20,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0233,H11-DR03-023,BUPA,AHJ,OPD,Examination,,2026-11-21,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0243,H11-DR03-024,BUPA,AHJ,OPD,Examination,,2026-11-22,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0253,H11-DR03-025,BUPA,AHJ,OPD,Examination,,2026-11-23,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0263,H11-DR03-026,BUPA,AHJ,OPD,Examination,,2026-11-24,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0273,H11-DR03-027,BUPA,AHJ,OPD,Examination,,2026-11-25,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0283,H11-DR03-028,BUPA,AHJ,OPD,Examination,,2026-11-26,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0293,H11-DR03-029,BUPA,AHJ,OPD,Examination,,2026-11-27,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR03-0303,H11-DR03-030,BUPA,AHJ,OPD,Examination,,2026-11-28,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+history,V11-DR04-0014,H11-DR04-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0024,H11-DR04-002,BUPA,AHJ,OPD,Examination,,2026-11-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0034,H11-DR04-003,BUPA,AHJ,OPD,Examination,,2026-11-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0044,H11-DR04-004,BUPA,AHJ,OPD,Examination,,2026-11-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0054,H11-DR04-005,BUPA,AHJ,OPD,Examination,,2026-11-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0064,H11-DR04-006,BUPA,AHJ,OPD,Examination,,2026-11-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0074,H11-DR04-007,BUPA,AHJ,OPD,Examination,,2026-11-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0084,H11-DR04-008,BUPA,AHJ,OPD,Examination,,2026-11-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0094,H11-DR04-009,BUPA,AHJ,OPD,Examination,,2026-11-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0104,H11-DR04-010,BUPA,AHJ,OPD,Examination,,2026-11-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0114,H11-DR04-011,BUPA,AHJ,OPD,Examination,,2026-11-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0124,H11-DR04-012,BUPA,AHJ,OPD,Examination,,2026-11-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0134,H11-DR04-013,BUPA,AHJ,OPD,Examination,,2026-11-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0144,H11-DR04-014,BUPA,AHJ,OPD,Examination,,2026-11-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0154,H11-DR04-015,BUPA,AHJ,OPD,Examination,,2026-11-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0164,H11-DR04-016,BUPA,AHJ,OPD,Examination,,2026-11-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0174,H11-DR04-017,BUPA,AHJ,OPD,Examination,,2026-11-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0184,H11-DR04-018,BUPA,AHJ,OPD,Examination,,2026-11-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0194,H11-DR04-019,BUPA,AHJ,OPD,Examination,,2026-11-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0204,H11-DR04-020,BUPA,AHJ,OPD,Examination,,2026-11-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0214,H11-DR04-021,BUPA,AHJ,OPD,Examination,,2026-11-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0224,H11-DR04-022,BUPA,AHJ,OPD,Examination,,2026-11-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0234,H11-DR04-023,BUPA,AHJ,OPD,Examination,,2026-11-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0244,H11-DR04-024,BUPA,AHJ,OPD,Examination,,2026-11-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0254,H11-DR04-025,BUPA,AHJ,OPD,Examination,,2026-11-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0264,H11-DR04-026,BUPA,AHJ,OPD,Examination,,2026-11-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0274,H11-DR04-027,BUPA,AHJ,OPD,Examination,,2026-11-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0284,H11-DR04-028,BUPA,AHJ,OPD,Examination,,2026-11-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0294,H11-DR04-029,BUPA,AHJ,OPD,Examination,,2026-11-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0304,H11-DR04-030,BUPA,AHJ,OPD,Examination,,2026-11-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0314,H11-DR04-031,BUPA,AHJ,OPD,Examination,,2026-11-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0324,H11-DR04-032,BUPA,AHJ,OPD,Examination,,2026-11-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0334,H11-DR04-033,BUPA,AHJ,OPD,Examination,,2026-11-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0344,H11-DR04-034,BUPA,AHJ,OPD,Examination,,2026-11-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0354,H11-DR04-035,BUPA,AHJ,OPD,Examination,,2026-11-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0364,H11-DR04-036,BUPA,AHJ,OPD,Examination,,2026-11-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0374,H11-DR04-037,BUPA,AHJ,OPD,Examination,,2026-11-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0384,H11-DR04-038,BUPA,AHJ,OPD,Examination,,2026-11-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0394,H11-DR04-039,BUPA,AHJ,OPD,Examination,,2026-11-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0404,H11-DR04-040,BUPA,AHJ,OPD,Examination,,2026-11-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+history,V11-DR04-0414,H11-DR04-041,BUPA,AHJ,OPD,Examination,,2026-11-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0424,H11-DR04-042,BUPA,AHJ,OPD,Examination,,2026-11-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0434,H11-DR04-043,BUPA,AHJ,OPD,Examination,,2026-11-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0444,H11-DR04-044,BUPA,AHJ,OPD,Examination,,2026-11-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0454,H11-DR04-045,BUPA,AHJ,OPD,Examination,,2026-11-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0464,H11-DR04-046,BUPA,AHJ,OPD,Examination,,2026-11-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0474,H11-DR04-047,BUPA,AHJ,OPD,Examination,,2026-11-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0484,H11-DR04-048,BUPA,AHJ,OPD,Examination,,2026-11-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0494,H11-DR04-049,BUPA,AHJ,OPD,Examination,,2026-11-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0504,H11-DR04-050,BUPA,AHJ,OPD,Examination,,2026-11-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0514,H11-DR04-051,BUPA,AHJ,OPD,Examination,,2026-11-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0524,H11-DR04-052,BUPA,AHJ,OPD,Examination,,2026-11-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0534,H11-DR04-053,BUPA,AHJ,OPD,Examination,,2026-11-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0544,H11-DR04-054,BUPA,AHJ,OPD,Examination,,2026-11-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0554,H11-DR04-055,BUPA,AHJ,OPD,Examination,,2026-11-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0564,H11-DR04-056,BUPA,AHJ,OPD,Examination,,2026-11-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0574,H11-DR04-057,BUPA,AHJ,OPD,Examination,,2026-11-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0584,H11-DR04-058,BUPA,AHJ,OPD,Examination,,2026-11-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0594,H11-DR04-059,BUPA,AHJ,OPD,Examination,,2026-11-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0604,H11-DR04-060,BUPA,AHJ,OPD,Examination,,2026-11-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0614,H11-DR04-061,BUPA,AHJ,OPD,Examination,,2026-11-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0624,H11-DR04-062,BUPA,AHJ,OPD,Examination,,2026-11-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0634,H11-DR04-063,BUPA,AHJ,OPD,Examination,,2026-11-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0644,H11-DR04-064,BUPA,AHJ,OPD,Examination,,2026-11-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0654,H11-DR04-065,BUPA,AHJ,OPD,Examination,,2026-11-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0664,H11-DR04-066,BUPA,AHJ,OPD,Examination,,2026-11-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0674,H11-DR04-067,BUPA,AHJ,OPD,Examination,,2026-11-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0684,H11-DR04-068,BUPA,AHJ,OPD,Examination,,2026-11-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0694,H11-DR04-069,BUPA,AHJ,OPD,Examination,,2026-11-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0704,H11-DR04-070,BUPA,AHJ,OPD,Examination,,2026-11-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0714,H11-DR04-071,BUPA,AHJ,OPD,Examination,,2026-11-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0724,H11-DR04-072,BUPA,AHJ,OPD,Examination,,2026-11-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0734,H11-DR04-073,BUPA,AHJ,OPD,Examination,,2026-11-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0744,H11-DR04-074,BUPA,AHJ,OPD,Examination,,2026-11-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0754,H11-DR04-075,BUPA,AHJ,OPD,Examination,,2026-11-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0764,H11-DR04-076,BUPA,AHJ,OPD,Examination,,2026-11-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0774,H11-DR04-077,BUPA,AHJ,OPD,Examination,,2026-11-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0784,H11-DR04-078,BUPA,AHJ,OPD,Examination,,2026-11-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0794,H11-DR04-079,BUPA,AHJ,OPD,Examination,,2026-11-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR04-0804,H11-DR04-080,BUPA,AHJ,OPD,Examination,,2026-11-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0017,H11-DR07-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0017,H11-DR07-001,BUPA,AHJ,OPD,Examination,,2026-11-01,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0027,H11-DR07-002,BUPA,AHJ,OPD,Examination,,2026-11-03,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0027,H11-DR07-002,BUPA,AHJ,OPD,Examination,,2026-11-03,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0037,H11-DR07-003,BUPA,AHJ,OPD,Examination,,2026-11-06,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0037,H11-DR07-003,BUPA,AHJ,OPD,Examination,,2026-11-06,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0047,H11-DR07-004,BUPA,AHJ,OPD,Examination,,2026-11-09,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0047,H11-DR07-004,BUPA,AHJ,OPD,Examination,,2026-11-09,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0057,H11-DR07-005,BUPA,AHJ,OPD,Examination,,2026-11-12,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+history,V11-DR07-0057,H11-DR07-005,BUPA,AHJ,OPD,Examination,,2026-11-12,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0067,H11-DR07-006,BUPA,AHJ,OPD,Examination,,2026-11-15,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V11-DR07-0067,H11-DR07-006,BUPA,AHJ,OPD,Examination,,2026-11-15,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0077,H11-DR07-007,BUPA,AHJ,OPD,Examination,,2026-11-17,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V11-DR07-0077,H11-DR07-007,BUPA,AHJ,OPD,Examination,,2026-11-17,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0087,H11-DR07-008,BUPA,AHJ,OPD,Examination,,2026-11-20,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V11-DR07-0087,H11-DR07-008,BUPA,AHJ,OPD,Examination,,2026-11-20,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0097,H11-DR07-009,BUPA,AHJ,OPD,Examination,,2026-11-23,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V11-DR07-0097,H11-DR07-009,BUPA,AHJ,OPD,Examination,,2026-11-23,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR07-0107,H11-DR07-010,BUPA,AHJ,OPD,Examination,,2026-11-26,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+history,V11-DR07-0107,H11-DR07-010,BUPA,AHJ,OPD,Examination,,2026-11-26,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+history,V11-DR06-0016,H11-DR06-001,BUPA,AHJ,ER,Examination,,2026-11-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0026,H11-DR06-002,BUPA,AHJ,ER,Examination,,2026-11-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0036,H11-DR06-003,BUPA,AHJ,ER,Examination,,2026-11-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0046,H11-DR06-004,BUPA,AHJ,ER,Examination,,2026-11-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0056,H11-DR06-005,BUPA,AHJ,ER,Examination,,2026-11-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0066,H11-DR06-006,BUPA,AHJ,ER,Examination,,2026-11-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0076,H11-DR06-007,BUPA,AHJ,ER,Examination,,2026-11-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0086,H11-DR06-008,BUPA,AHJ,ER,Examination,,2026-11-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0096,H11-DR06-009,BUPA,AHJ,ER,Examination,,2026-11-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0106,H11-DR06-010,BUPA,AHJ,ER,Examination,,2026-11-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0116,H11-DR06-011,BUPA,AHJ,ER,Examination,,2026-11-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0126,H11-DR06-012,BUPA,AHJ,ER,Examination,,2026-11-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0136,H11-DR06-013,BUPA,AHJ,ER,Examination,,2026-11-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0146,H11-DR06-014,BUPA,AHJ,ER,Examination,,2026-11-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0156,H11-DR06-015,BUPA,AHJ,ER,Examination,,2026-11-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0166,H11-DR06-016,BUPA,AHJ,ER,Examination,,2026-11-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0176,H11-DR06-017,BUPA,AHJ,ER,Examination,,2026-11-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0186,H11-DR06-018,BUPA,AHJ,ER,Examination,,2026-11-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0196,H11-DR06-019,BUPA,AHJ,ER,Examination,,2026-11-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0206,H11-DR06-020,BUPA,AHJ,ER,Examination,,2026-11-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0216,H11-DR06-021,BUPA,AHJ,ER,Examination,,2026-11-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0226,H11-DR06-022,BUPA,AHJ,ER,Examination,,2026-11-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0236,H11-DR06-023,BUPA,AHJ,ER,Examination,,2026-11-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0246,H11-DR06-024,BUPA,AHJ,ER,Examination,,2026-11-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0256,H11-DR06-025,BUPA,AHJ,ER,Examination,,2026-11-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0266,H11-DR06-026,BUPA,AHJ,ER,Examination,,2026-11-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0276,H11-DR06-027,BUPA,AHJ,ER,Examination,,2026-11-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0286,H11-DR06-028,BUPA,AHJ,ER,Examination,,2026-11-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0296,H11-DR06-029,BUPA,AHJ,ER,Examination,,2026-11-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0306,H11-DR06-030,BUPA,AHJ,ER,Examination,,2026-11-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0316,H11-DR06-031,BUPA,AHJ,ER,Examination,,2026-11-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0326,H11-DR06-032,BUPA,AHJ,ER,Examination,,2026-11-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0336,H11-DR06-033,BUPA,AHJ,ER,Examination,,2026-11-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0346,H11-DR06-034,BUPA,AHJ,ER,Examination,,2026-11-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0356,H11-DR06-035,BUPA,AHJ,ER,Examination,,2026-11-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0366,H11-DR06-036,BUPA,AHJ,ER,Examination,,2026-11-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0376,H11-DR06-037,BUPA,AHJ,ER,Examination,,2026-11-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0386,H11-DR06-038,BUPA,AHJ,ER,Examination,,2026-11-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0396,H11-DR06-039,BUPA,AHJ,ER,Examination,,2026-11-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0406,H11-DR06-040,BUPA,AHJ,ER,Examination,,2026-11-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0416,H11-DR06-041,BUPA,AHJ,ER,Examination,,2026-11-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0426,H11-DR06-042,BUPA,AHJ,ER,Examination,,2026-11-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0436,H11-DR06-043,BUPA,AHJ,ER,Examination,,2026-11-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0446,H11-DR06-044,BUPA,AHJ,ER,Examination,,2026-11-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0456,H11-DR06-045,BUPA,AHJ,ER,Examination,,2026-11-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0466,H11-DR06-046,BUPA,AHJ,ER,Examination,,2026-11-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0476,H11-DR06-047,BUPA,AHJ,ER,Examination,,2026-11-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0486,H11-DR06-048,BUPA,AHJ,ER,Examination,,2026-11-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0496,H11-DR06-049,BUPA,AHJ,ER,Examination,,2026-11-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0506,H11-DR06-050,BUPA,AHJ,ER,Examination,,2026-11-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+history,V11-DR06-0516,H11-DR06-051,BUPA,AHJ,ER,Examination,,2026-11-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0526,H11-DR06-052,BUPA,AHJ,ER,Examination,,2026-11-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0536,H11-DR06-053,BUPA,AHJ,ER,Examination,,2026-11-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0546,H11-DR06-054,BUPA,AHJ,ER,Examination,,2026-11-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0556,H11-DR06-055,BUPA,AHJ,ER,Examination,,2026-11-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0566,H11-DR06-056,BUPA,AHJ,ER,Examination,,2026-11-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0576,H11-DR06-057,BUPA,AHJ,ER,Examination,,2026-11-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0586,H11-DR06-058,BUPA,AHJ,ER,Examination,,2026-11-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0596,H11-DR06-059,BUPA,AHJ,ER,Examination,,2026-11-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0606,H11-DR06-060,BUPA,AHJ,ER,Examination,,2026-11-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0616,H11-DR06-061,BUPA,AHJ,ER,Examination,,2026-11-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0626,H11-DR06-062,BUPA,AHJ,ER,Examination,,2026-11-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0636,H11-DR06-063,BUPA,AHJ,ER,Examination,,2026-11-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0646,H11-DR06-064,BUPA,AHJ,ER,Examination,,2026-11-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0656,H11-DR06-065,BUPA,AHJ,ER,Examination,,2026-11-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0666,H11-DR06-066,BUPA,AHJ,ER,Examination,,2026-11-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0676,H11-DR06-067,BUPA,AHJ,ER,Examination,,2026-11-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0686,H11-DR06-068,BUPA,AHJ,ER,Examination,,2026-11-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0696,H11-DR06-069,BUPA,AHJ,ER,Examination,,2026-11-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0706,H11-DR06-070,BUPA,AHJ,ER,Examination,,2026-11-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0716,H11-DR06-071,BUPA,AHJ,ER,Examination,,2026-11-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0726,H11-DR06-072,BUPA,AHJ,ER,Examination,,2026-11-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0736,H11-DR06-073,BUPA,AHJ,ER,Examination,,2026-11-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0746,H11-DR06-074,BUPA,AHJ,ER,Examination,,2026-11-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0756,H11-DR06-075,BUPA,AHJ,ER,Examination,,2026-11-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0766,H11-DR06-076,BUPA,AHJ,ER,Examination,,2026-11-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0776,H11-DR06-077,BUPA,AHJ,ER,Examination,,2026-11-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0786,H11-DR06-078,BUPA,AHJ,ER,Examination,,2026-11-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0796,H11-DR06-079,BUPA,AHJ,ER,Examination,,2026-11-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0806,H11-DR06-080,BUPA,AHJ,ER,Examination,,2026-11-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0816,H11-DR06-081,BUPA,AHJ,ER,Examination,,2026-11-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0826,H11-DR06-082,BUPA,AHJ,ER,Examination,,2026-11-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0836,H11-DR06-083,BUPA,AHJ,ER,Examination,,2026-11-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0846,H11-DR06-084,BUPA,AHJ,ER,Examination,,2026-11-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0856,H11-DR06-085,BUPA,AHJ,ER,Examination,,2026-11-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0866,H11-DR06-086,BUPA,AHJ,ER,Examination,,2026-11-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0876,H11-DR06-087,BUPA,AHJ,ER,Examination,,2026-11-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0886,H11-DR06-088,BUPA,AHJ,ER,Examination,,2026-11-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0896,H11-DR06-089,BUPA,AHJ,ER,Examination,,2026-11-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0906,H11-DR06-090,BUPA,AHJ,ER,Examination,,2026-11-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0916,H11-DR06-091,BUPA,AHJ,ER,Examination,,2026-11-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0926,H11-DR06-092,BUPA,AHJ,ER,Examination,,2026-11-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0936,H11-DR06-093,BUPA,AHJ,ER,Examination,,2026-11-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0946,H11-DR06-094,BUPA,AHJ,ER,Examination,,2026-11-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0956,H11-DR06-095,BUPA,AHJ,ER,Examination,,2026-11-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0966,H11-DR06-096,BUPA,AHJ,ER,Examination,,2026-11-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0976,H11-DR06-097,BUPA,AHJ,ER,Examination,,2026-11-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0986,H11-DR06-098,BUPA,AHJ,ER,Examination,,2026-11-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-0996,H11-DR06-099,BUPA,AHJ,ER,Examination,,2026-11-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+history,V11-DR06-1006,H11-DR06-100,BUPA,AHJ,ER,Examination,,2026-11-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR01-0011,H12-DR01-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0021,H12-DR01-002,BUPA,AHJ,OPD,Examination,,2026-12-01,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0031,H12-DR01-003,BUPA,AHJ,OPD,Examination,,2026-12-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0041,H12-DR01-004,BUPA,AHJ,OPD,Examination,,2026-12-02,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0051,H12-DR01-005,BUPA,AHJ,OPD,Examination,,2026-12-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0061,H12-DR01-006,BUPA,AHJ,OPD,Examination,,2026-12-03,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0071,H12-DR01-007,BUPA,AHJ,OPD,Examination,,2026-12-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0081,H12-DR01-008,BUPA,AHJ,OPD,Examination,,2026-12-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0091,H12-DR01-009,BUPA,AHJ,OPD,Examination,,2026-12-05,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0101,H12-DR01-010,BUPA,AHJ,OPD,Examination,,2026-12-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0111,H12-DR01-011,BUPA,AHJ,OPD,Examination,,2026-12-06,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0121,H12-DR01-012,BUPA,AHJ,OPD,Examination,,2026-12-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0131,H12-DR01-013,BUPA,AHJ,OPD,Examination,,2026-12-07,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0141,H12-DR01-014,BUPA,AHJ,OPD,Examination,,2026-12-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0151,H12-DR01-015,BUPA,AHJ,OPD,Examination,,2026-12-08,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0161,H12-DR01-016,BUPA,AHJ,OPD,Examination,,2026-12-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0171,H12-DR01-017,BUPA,AHJ,OPD,Examination,,2026-12-09,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0181,H12-DR01-018,BUPA,AHJ,OPD,Examination,,2026-12-10,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0191,H12-DR01-019,BUPA,AHJ,OPD,Examination,,2026-12-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0201,H12-DR01-020,BUPA,AHJ,OPD,Examination,,2026-12-11,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0211,H12-DR01-021,BUPA,AHJ,OPD,Examination,,2026-12-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0221,H12-DR01-022,BUPA,AHJ,OPD,Examination,,2026-12-12,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0231,H12-DR01-023,BUPA,AHJ,OPD,Examination,,2026-12-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0241,H12-DR01-024,BUPA,AHJ,OPD,Examination,,2026-12-13,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0251,H12-DR01-025,BUPA,AHJ,OPD,Examination,,2026-12-14,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,2500.00,2500.00,2000.00,Yes,Active,,,History
+1 2,V12-DR01-0261,H12-DR01-026,BUPA,AHJ,OPD,Examination,,2026-12-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0271,H12-DR01-027,BUPA,AHJ,OPD,Examination,,2026-12-15,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0281,H12-DR01-028,BUPA,AHJ,OPD,Examination,,2026-12-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0291,H12-DR01-029,BUPA,AHJ,OPD,Examination,,2026-12-16,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0301,H12-DR01-030,BUPA,AHJ,OPD,Examination,,2026-12-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0311,H12-DR01-031,BUPA,AHJ,OPD,Examination,,2026-12-17,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0321,H12-DR01-032,BUPA,AHJ,OPD,Examination,,2026-12-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0331,H12-DR01-033,BUPA,AHJ,OPD,Examination,,2026-12-18,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0341,H12-DR01-034,BUPA,AHJ,OPD,Examination,,2026-12-19,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0351,H12-DR01-035,BUPA,AHJ,OPD,Examination,,2026-12-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0361,H12-DR01-036,BUPA,AHJ,OPD,Examination,,2026-12-20,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0371,H12-DR01-037,BUPA,AHJ,OPD,Examination,,2026-12-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0381,H12-DR01-038,BUPA,AHJ,OPD,Examination,,2026-12-21,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0391,H12-DR01-039,BUPA,AHJ,OPD,Examination,,2026-12-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0401,H12-DR01-040,BUPA,AHJ,OPD,Examination,,2026-12-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0411,H12-DR01-041,BUPA,AHJ,OPD,Examination,,2026-12-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0421,H12-DR01-042,BUPA,AHJ,OPD,Examination,,2026-12-23,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0431,H12-DR01-043,BUPA,AHJ,OPD,Examination,,2026-12-24,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0441,H12-DR01-044,BUPA,AHJ,OPD,Examination,,2026-12-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0451,H12-DR01-045,BUPA,AHJ,OPD,Examination,,2026-12-25,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0461,H12-DR01-046,BUPA,AHJ,OPD,Examination,,2026-12-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0471,H12-DR01-047,BUPA,AHJ,OPD,Examination,,2026-12-26,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0481,H12-DR01-048,BUPA,AHJ,OPD,Examination,,2026-12-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0491,H12-DR01-049,BUPA,AHJ,OPD,Examination,,2026-12-27,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR01-0501,H12-DR01-050,BUPA,AHJ,OPD,Examination,,2026-12-28,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0012,H12-DR02-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0022,H12-DR02-002,BUPA,AHJ,OPD,Examination,,2026-12-01,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0032,H12-DR02-003,BUPA,AHJ,OPD,Examination,,2026-12-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0042,H12-DR02-004,BUPA,AHJ,OPD,Examination,,2026-12-02,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0052,H12-DR02-005,BUPA,AHJ,OPD,Examination,,2026-12-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0062,H12-DR02-006,BUPA,AHJ,OPD,Examination,,2026-12-03,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0072,H12-DR02-007,BUPA,AHJ,OPD,Examination,,2026-12-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0082,H12-DR02-008,BUPA,AHJ,OPD,Examination,,2026-12-04,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0092,H12-DR02-009,BUPA,AHJ,OPD,Examination,,2026-12-05,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0102,H12-DR02-010,BUPA,AHJ,OPD,Examination,,2026-12-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0112,H12-DR02-011,BUPA,AHJ,OPD,Examination,,2026-12-06,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0122,H12-DR02-012,BUPA,AHJ,OPD,Examination,,2026-12-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0132,H12-DR02-013,BUPA,AHJ,OPD,Examination,,2026-12-07,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0142,H12-DR02-014,BUPA,AHJ,OPD,Examination,,2026-12-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0152,H12-DR02-015,BUPA,AHJ,OPD,Examination,,2026-12-08,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0162,H12-DR02-016,BUPA,AHJ,OPD,Examination,,2026-12-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0172,H12-DR02-017,BUPA,AHJ,OPD,Examination,,2026-12-09,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0182,H12-DR02-018,BUPA,AHJ,OPD,Examination,,2026-12-10,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0192,H12-DR02-019,BUPA,AHJ,OPD,Examination,,2026-12-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0202,H12-DR02-020,BUPA,AHJ,OPD,Examination,,2026-12-11,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0212,H12-DR02-021,BUPA,AHJ,OPD,Examination,,2026-12-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0222,H12-DR02-022,BUPA,AHJ,OPD,Examination,,2026-12-12,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0232,H12-DR02-023,BUPA,AHJ,OPD,Examination,,2026-12-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0242,H12-DR02-024,BUPA,AHJ,OPD,Examination,,2026-12-13,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0252,H12-DR02-025,BUPA,AHJ,OPD,Examination,,2026-12-14,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,1500.00,1500.00,1200.00,Yes,Active,,,History
+1 2,V12-DR02-0262,H12-DR02-026,BUPA,AHJ,OPD,Examination,,2026-12-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0272,H12-DR02-027,BUPA,AHJ,OPD,Examination,,2026-12-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0282,H12-DR02-028,BUPA,AHJ,OPD,Examination,,2026-12-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0292,H12-DR02-029,BUPA,AHJ,OPD,Examination,,2026-12-16,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0302,H12-DR02-030,BUPA,AHJ,OPD,Examination,,2026-12-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0312,H12-DR02-031,BUPA,AHJ,OPD,Examination,,2026-12-17,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0322,H12-DR02-032,BUPA,AHJ,OPD,Examination,,2026-12-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0332,H12-DR02-033,BUPA,AHJ,OPD,Examination,,2026-12-18,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0342,H12-DR02-034,BUPA,AHJ,OPD,Examination,,2026-12-19,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0352,H12-DR02-035,BUPA,AHJ,OPD,Examination,,2026-12-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0362,H12-DR02-036,BUPA,AHJ,OPD,Examination,,2026-12-20,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0372,H12-DR02-037,BUPA,AHJ,OPD,Examination,,2026-12-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0382,H12-DR02-038,BUPA,AHJ,OPD,Examination,,2026-12-21,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0392,H12-DR02-039,BUPA,AHJ,OPD,Examination,,2026-12-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0402,H12-DR02-040,BUPA,AHJ,OPD,Examination,,2026-12-22,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0412,H12-DR02-041,BUPA,AHJ,OPD,Examination,,2026-12-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0422,H12-DR02-042,BUPA,AHJ,OPD,Examination,,2026-12-23,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0432,H12-DR02-043,BUPA,AHJ,OPD,Examination,,2026-12-24,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0442,H12-DR02-044,BUPA,AHJ,OPD,Examination,,2026-12-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0452,H12-DR02-045,BUPA,AHJ,OPD,Examination,,2026-12-25,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0462,H12-DR02-046,BUPA,AHJ,OPD,Examination,,2026-12-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0472,H12-DR02-047,BUPA,AHJ,OPD,Examination,,2026-12-26,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0482,H12-DR02-048,BUPA,AHJ,OPD,Examination,,2026-12-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0492,H12-DR02-049,BUPA,AHJ,OPD,Examination,,2026-12-27,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR02-0502,H12-DR02-050,BUPA,AHJ,OPD,Examination,,2026-12-28,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,900.00,900.00,720.00,Yes,Active,,,History
+1 2,V12-DR04-0013,H12-DR04-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR04-0023,H12-DR04-002,BUPA,AHJ,OPD,Examination,,2026-12-01,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR04-0033,H12-DR04-003,BUPA,AHJ,OPD,Examination,,2026-12-02,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR04-0043,H12-DR04-004,BUPA,AHJ,OPD,Examination,,2026-12-03,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR04-0053,H12-DR04-005,BUPA,AHJ,OPD,Examination,,2026-12-04,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR04-0063,H12-DR04-006,BUPA,AHJ,OPD,Examination,,2026-12-05,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0073,H12-DR03-007,BUPA,AHJ,OPD,Examination,,2026-12-06,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0083,H12-DR03-008,BUPA,AHJ,OPD,Examination,,2026-12-07,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0093,H12-DR03-009,BUPA,AHJ,OPD,Examination,,2026-12-08,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0103,H12-DR03-010,BUPA,AHJ,OPD,Examination,,2026-12-09,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0113,H12-DR03-011,BUPA,AHJ,OPD,Examination,,2026-12-10,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0123,H12-DR03-012,BUPA,AHJ,OPD,Examination,,2026-12-11,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0133,H12-DR03-013,BUPA,AHJ,OPD,Examination,,2026-12-12,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0143,H12-DR03-014,BUPA,AHJ,OPD,Examination,,2026-12-13,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0153,H12-DR03-015,BUPA,AHJ,OPD,Examination,,2026-12-14,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1750.00,1750.00,1400.00,Yes,Active,,,History
+1 2,V12-DR03-0163,H12-DR03-016,BUPA,AHJ,OPD,Examination,,2026-12-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0173,H12-DR03-017,BUPA,AHJ,OPD,Examination,,2026-12-15,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0183,H12-DR03-018,BUPA,AHJ,OPD,Examination,,2026-12-16,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0193,H12-DR03-019,BUPA,AHJ,OPD,Examination,,2026-12-17,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0203,H12-DR03-020,BUPA,AHJ,OPD,Examination,,2026-12-18,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0213,H12-DR03-021,BUPA,AHJ,OPD,Examination,,2026-12-19,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0223,H12-DR03-022,BUPA,AHJ,OPD,Examination,,2026-12-20,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0233,H12-DR03-023,BUPA,AHJ,OPD,Examination,,2026-12-21,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0243,H12-DR03-024,BUPA,AHJ,OPD,Examination,,2026-12-22,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0253,H12-DR03-025,BUPA,AHJ,OPD,Examination,,2026-12-23,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0263,H12-DR03-026,BUPA,AHJ,OPD,Examination,,2026-12-24,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0273,H12-DR03-027,BUPA,AHJ,OPD,Examination,,2026-12-25,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0283,H12-DR03-028,BUPA,AHJ,OPD,Examination,,2026-12-26,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0293,H12-DR03-029,BUPA,AHJ,OPD,Examination,,2026-12-27,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR03-0303,H12-DR03-030,BUPA,AHJ,OPD,Examination,,2026-12-28,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,1050.00,1050.00,840.00,Yes,Active,,,History
+1 2,V12-DR04-0014,H12-DR04-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0024,H12-DR04-002,BUPA,AHJ,OPD,Examination,,2026-12-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0034,H12-DR04-003,BUPA,AHJ,OPD,Examination,,2026-12-01,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0044,H12-DR04-004,BUPA,AHJ,OPD,Examination,,2026-12-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0054,H12-DR04-005,BUPA,AHJ,OPD,Examination,,2026-12-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0064,H12-DR04-006,BUPA,AHJ,OPD,Examination,,2026-12-02,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0074,H12-DR04-007,BUPA,AHJ,OPD,Examination,,2026-12-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0084,H12-DR04-008,BUPA,AHJ,OPD,Examination,,2026-12-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0094,H12-DR04-009,BUPA,AHJ,OPD,Examination,,2026-12-03,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0104,H12-DR04-010,BUPA,AHJ,OPD,Examination,,2026-12-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0114,H12-DR04-011,BUPA,AHJ,OPD,Examination,,2026-12-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0124,H12-DR04-012,BUPA,AHJ,OPD,Examination,,2026-12-04,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0134,H12-DR04-013,BUPA,AHJ,OPD,Examination,,2026-12-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0144,H12-DR04-014,BUPA,AHJ,OPD,Examination,,2026-12-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0154,H12-DR04-015,BUPA,AHJ,OPD,Examination,,2026-12-05,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0164,H12-DR04-016,BUPA,AHJ,OPD,Examination,,2026-12-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0174,H12-DR04-017,BUPA,AHJ,OPD,Examination,,2026-12-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0184,H12-DR04-018,BUPA,AHJ,OPD,Examination,,2026-12-06,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0194,H12-DR04-019,BUPA,AHJ,OPD,Examination,,2026-12-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0204,H12-DR04-020,BUPA,AHJ,OPD,Examination,,2026-12-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0214,H12-DR04-021,BUPA,AHJ,OPD,Examination,,2026-12-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0224,H12-DR04-022,BUPA,AHJ,OPD,Examination,,2026-12-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0234,H12-DR04-023,BUPA,AHJ,OPD,Examination,,2026-12-08,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0244,H12-DR04-024,BUPA,AHJ,OPD,Examination,,2026-12-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0254,H12-DR04-025,BUPA,AHJ,OPD,Examination,,2026-12-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0264,H12-DR04-026,BUPA,AHJ,OPD,Examination,,2026-12-09,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0274,H12-DR04-027,BUPA,AHJ,OPD,Examination,,2026-12-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0284,H12-DR04-028,BUPA,AHJ,OPD,Examination,,2026-12-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0294,H12-DR04-029,BUPA,AHJ,OPD,Examination,,2026-12-10,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0304,H12-DR04-030,BUPA,AHJ,OPD,Examination,,2026-12-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0314,H12-DR04-031,BUPA,AHJ,OPD,Examination,,2026-12-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0324,H12-DR04-032,BUPA,AHJ,OPD,Examination,,2026-12-11,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0334,H12-DR04-033,BUPA,AHJ,OPD,Examination,,2026-12-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0344,H12-DR04-034,BUPA,AHJ,OPD,Examination,,2026-12-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0354,H12-DR04-035,BUPA,AHJ,OPD,Examination,,2026-12-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0364,H12-DR04-036,BUPA,AHJ,OPD,Examination,,2026-12-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0374,H12-DR04-037,BUPA,AHJ,OPD,Examination,,2026-12-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0384,H12-DR04-038,BUPA,AHJ,OPD,Examination,,2026-12-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0394,H12-DR04-039,BUPA,AHJ,OPD,Examination,,2026-12-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0404,H12-DR04-040,BUPA,AHJ,OPD,Examination,,2026-12-14,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,625.00,625.00,500.00,Yes,Active,,,History
+1 2,V12-DR04-0414,H12-DR04-041,BUPA,AHJ,OPD,Examination,,2026-12-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0424,H12-DR04-042,BUPA,AHJ,OPD,Examination,,2026-12-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0434,H12-DR04-043,BUPA,AHJ,OPD,Examination,,2026-12-15,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0444,H12-DR04-044,BUPA,AHJ,OPD,Examination,,2026-12-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0454,H12-DR04-045,BUPA,AHJ,OPD,Examination,,2026-12-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0464,H12-DR04-046,BUPA,AHJ,OPD,Examination,,2026-12-16,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0474,H12-DR04-047,BUPA,AHJ,OPD,Examination,,2026-12-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0484,H12-DR04-048,BUPA,AHJ,OPD,Examination,,2026-12-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0494,H12-DR04-049,BUPA,AHJ,OPD,Examination,,2026-12-17,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0504,H12-DR04-050,BUPA,AHJ,OPD,Examination,,2026-12-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0514,H12-DR04-051,BUPA,AHJ,OPD,Examination,,2026-12-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0524,H12-DR04-052,BUPA,AHJ,OPD,Examination,,2026-12-18,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0534,H12-DR04-053,BUPA,AHJ,OPD,Examination,,2026-12-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0544,H12-DR04-054,BUPA,AHJ,OPD,Examination,,2026-12-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0554,H12-DR04-055,BUPA,AHJ,OPD,Examination,,2026-12-19,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0564,H12-DR04-056,BUPA,AHJ,OPD,Examination,,2026-12-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0574,H12-DR04-057,BUPA,AHJ,OPD,Examination,,2026-12-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0584,H12-DR04-058,BUPA,AHJ,OPD,Examination,,2026-12-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0594,H12-DR04-059,BUPA,AHJ,OPD,Examination,,2026-12-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0604,H12-DR04-060,BUPA,AHJ,OPD,Examination,,2026-12-21,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0614,H12-DR04-061,BUPA,AHJ,OPD,Examination,,2026-12-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0624,H12-DR04-062,BUPA,AHJ,OPD,Examination,,2026-12-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0634,H12-DR04-063,BUPA,AHJ,OPD,Examination,,2026-12-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0644,H12-DR04-064,BUPA,AHJ,OPD,Examination,,2026-12-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0654,H12-DR04-065,BUPA,AHJ,OPD,Examination,,2026-12-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0664,H12-DR04-066,BUPA,AHJ,OPD,Examination,,2026-12-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0674,H12-DR04-067,BUPA,AHJ,OPD,Examination,,2026-12-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0684,H12-DR04-068,BUPA,AHJ,OPD,Examination,,2026-12-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0694,H12-DR04-069,BUPA,AHJ,OPD,Examination,,2026-12-24,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0704,H12-DR04-070,BUPA,AHJ,OPD,Examination,,2026-12-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0714,H12-DR04-071,BUPA,AHJ,OPD,Examination,,2026-12-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0724,H12-DR04-072,BUPA,AHJ,OPD,Examination,,2026-12-25,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0734,H12-DR04-073,BUPA,AHJ,OPD,Examination,,2026-12-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0744,H12-DR04-074,BUPA,AHJ,OPD,Examination,,2026-12-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0754,H12-DR04-075,BUPA,AHJ,OPD,Examination,,2026-12-26,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0764,H12-DR04-076,BUPA,AHJ,OPD,Examination,,2026-12-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0774,H12-DR04-077,BUPA,AHJ,OPD,Examination,,2026-12-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0784,H12-DR04-078,BUPA,AHJ,OPD,Examination,,2026-12-27,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0794,H12-DR04-079,BUPA,AHJ,OPD,Examination,,2026-12-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR04-0804,H12-DR04-080,BUPA,AHJ,OPD,Examination,,2026-12-28,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0017,H12-DR07-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0017,H12-DR07-001,BUPA,AHJ,OPD,Examination,,2026-12-01,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0027,H12-DR07-002,BUPA,AHJ,OPD,Examination,,2026-12-03,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0027,H12-DR07-002,BUPA,AHJ,OPD,Examination,,2026-12-03,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0037,H12-DR07-003,BUPA,AHJ,OPD,Examination,,2026-12-06,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0037,H12-DR07-003,BUPA,AHJ,OPD,Examination,,2026-12-06,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0047,H12-DR07-004,BUPA,AHJ,OPD,Examination,,2026-12-09,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0047,H12-DR07-004,BUPA,AHJ,OPD,Examination,,2026-12-09,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0057,H12-DR07-005,BUPA,AHJ,OPD,Examination,,2026-12-12,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,375.00,375.00,300.00,Yes,Active,,,History
+1 2,V12-DR07-0057,H12-DR07-005,BUPA,AHJ,OPD,Examination,,2026-12-12,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0067,H12-DR07-006,BUPA,AHJ,OPD,Examination,,2026-12-15,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+1 2,V12-DR07-0067,H12-DR07-006,BUPA,AHJ,OPD,Examination,,2026-12-15,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0077,H12-DR07-007,BUPA,AHJ,OPD,Examination,,2026-12-17,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+1 2,V12-DR07-0077,H12-DR07-007,BUPA,AHJ,OPD,Examination,,2026-12-17,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0087,H12-DR07-008,BUPA,AHJ,OPD,Examination,,2026-12-20,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+1 2,V12-DR07-0087,H12-DR07-008,BUPA,AHJ,OPD,Examination,,2026-12-20,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0097,H12-DR07-009,BUPA,AHJ,OPD,Examination,,2026-12-23,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+1 2,V12-DR07-0097,H12-DR07-009,BUPA,AHJ,OPD,Examination,,2026-12-23,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR07-0107,H12-DR07-010,BUPA,AHJ,OPD,Examination,,2026-12-26,DR07,Oncology,DEMO-C01,Consultation,Consultation,1,225.00,225.00,180.00,Yes,Active,,,History
+1 2,V12-DR07-0107,H12-DR07-010,BUPA,AHJ,OPD,Examination,,2026-12-26,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9300.00,9300.00,7440.00,Yes,Active,,,Chemotherapy before the code starts: not in the history
+1 2,V12-DR06-0016,H12-DR06-001,BUPA,AHJ,ER,Examination,,2026-12-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0026,H12-DR06-002,BUPA,AHJ,ER,Examination,,2026-12-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0036,H12-DR06-003,BUPA,AHJ,ER,Examination,,2026-12-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0046,H12-DR06-004,BUPA,AHJ,ER,Examination,,2026-12-01,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0056,H12-DR06-005,BUPA,AHJ,ER,Examination,,2026-12-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0066,H12-DR06-006,BUPA,AHJ,ER,Examination,,2026-12-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0076,H12-DR06-007,BUPA,AHJ,ER,Examination,,2026-12-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0086,H12-DR06-008,BUPA,AHJ,ER,Examination,,2026-12-02,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0096,H12-DR06-009,BUPA,AHJ,ER,Examination,,2026-12-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0106,H12-DR06-010,BUPA,AHJ,ER,Examination,,2026-12-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0116,H12-DR06-011,BUPA,AHJ,ER,Examination,,2026-12-03,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0126,H12-DR06-012,BUPA,AHJ,ER,Examination,,2026-12-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0136,H12-DR06-013,BUPA,AHJ,ER,Examination,,2026-12-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0146,H12-DR06-014,BUPA,AHJ,ER,Examination,,2026-12-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0156,H12-DR06-015,BUPA,AHJ,ER,Examination,,2026-12-04,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0166,H12-DR06-016,BUPA,AHJ,ER,Examination,,2026-12-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0176,H12-DR06-017,BUPA,AHJ,ER,Examination,,2026-12-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0186,H12-DR06-018,BUPA,AHJ,ER,Examination,,2026-12-05,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0196,H12-DR06-019,BUPA,AHJ,ER,Examination,,2026-12-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0206,H12-DR06-020,BUPA,AHJ,ER,Examination,,2026-12-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0216,H12-DR06-021,BUPA,AHJ,ER,Examination,,2026-12-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0226,H12-DR06-022,BUPA,AHJ,ER,Examination,,2026-12-06,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0236,H12-DR06-023,BUPA,AHJ,ER,Examination,,2026-12-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0246,H12-DR06-024,BUPA,AHJ,ER,Examination,,2026-12-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0256,H12-DR06-025,BUPA,AHJ,ER,Examination,,2026-12-07,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0266,H12-DR06-026,BUPA,AHJ,ER,Examination,,2026-12-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0276,H12-DR06-027,BUPA,AHJ,ER,Examination,,2026-12-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0286,H12-DR06-028,BUPA,AHJ,ER,Examination,,2026-12-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0296,H12-DR06-029,BUPA,AHJ,ER,Examination,,2026-12-08,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0306,H12-DR06-030,BUPA,AHJ,ER,Examination,,2026-12-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0316,H12-DR06-031,BUPA,AHJ,ER,Examination,,2026-12-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0326,H12-DR06-032,BUPA,AHJ,ER,Examination,,2026-12-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0336,H12-DR06-033,BUPA,AHJ,ER,Examination,,2026-12-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0346,H12-DR06-034,BUPA,AHJ,ER,Examination,,2026-12-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0356,H12-DR06-035,BUPA,AHJ,ER,Examination,,2026-12-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0366,H12-DR06-036,BUPA,AHJ,ER,Examination,,2026-12-10,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0376,H12-DR06-037,BUPA,AHJ,ER,Examination,,2026-12-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0386,H12-DR06-038,BUPA,AHJ,ER,Examination,,2026-12-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0396,H12-DR06-039,BUPA,AHJ,ER,Examination,,2026-12-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0406,H12-DR06-040,BUPA,AHJ,ER,Examination,,2026-12-11,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0416,H12-DR06-041,BUPA,AHJ,ER,Examination,,2026-12-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0426,H12-DR06-042,BUPA,AHJ,ER,Examination,,2026-12-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0436,H12-DR06-043,BUPA,AHJ,ER,Examination,,2026-12-12,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0446,H12-DR06-044,BUPA,AHJ,ER,Examination,,2026-12-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0456,H12-DR06-045,BUPA,AHJ,ER,Examination,,2026-12-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0466,H12-DR06-046,BUPA,AHJ,ER,Examination,,2026-12-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0476,H12-DR06-047,BUPA,AHJ,ER,Examination,,2026-12-13,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0486,H12-DR06-048,BUPA,AHJ,ER,Examination,,2026-12-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0496,H12-DR06-049,BUPA,AHJ,ER,Examination,,2026-12-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0506,H12-DR06-050,BUPA,AHJ,ER,Examination,,2026-12-14,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,1125.00,1125.00,900.00,Yes,Active,,,History
+1 2,V12-DR06-0516,H12-DR06-051,BUPA,AHJ,ER,Examination,,2026-12-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0526,H12-DR06-052,BUPA,AHJ,ER,Examination,,2026-12-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0536,H12-DR06-053,BUPA,AHJ,ER,Examination,,2026-12-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0546,H12-DR06-054,BUPA,AHJ,ER,Examination,,2026-12-15,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0556,H12-DR06-055,BUPA,AHJ,ER,Examination,,2026-12-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0566,H12-DR06-056,BUPA,AHJ,ER,Examination,,2026-12-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0576,H12-DR06-057,BUPA,AHJ,ER,Examination,,2026-12-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0586,H12-DR06-058,BUPA,AHJ,ER,Examination,,2026-12-16,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0596,H12-DR06-059,BUPA,AHJ,ER,Examination,,2026-12-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0606,H12-DR06-060,BUPA,AHJ,ER,Examination,,2026-12-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0616,H12-DR06-061,BUPA,AHJ,ER,Examination,,2026-12-17,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0626,H12-DR06-062,BUPA,AHJ,ER,Examination,,2026-12-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0636,H12-DR06-063,BUPA,AHJ,ER,Examination,,2026-12-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0646,H12-DR06-064,BUPA,AHJ,ER,Examination,,2026-12-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0656,H12-DR06-065,BUPA,AHJ,ER,Examination,,2026-12-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0666,H12-DR06-066,BUPA,AHJ,ER,Examination,,2026-12-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0676,H12-DR06-067,BUPA,AHJ,ER,Examination,,2026-12-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0686,H12-DR06-068,BUPA,AHJ,ER,Examination,,2026-12-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0696,H12-DR06-069,BUPA,AHJ,ER,Examination,,2026-12-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0706,H12-DR06-070,BUPA,AHJ,ER,Examination,,2026-12-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0716,H12-DR06-071,BUPA,AHJ,ER,Examination,,2026-12-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0726,H12-DR06-072,BUPA,AHJ,ER,Examination,,2026-12-20,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0736,H12-DR06-073,BUPA,AHJ,ER,Examination,,2026-12-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0746,H12-DR06-074,BUPA,AHJ,ER,Examination,,2026-12-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0756,H12-DR06-075,BUPA,AHJ,ER,Examination,,2026-12-21,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0766,H12-DR06-076,BUPA,AHJ,ER,Examination,,2026-12-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0776,H12-DR06-077,BUPA,AHJ,ER,Examination,,2026-12-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0786,H12-DR06-078,BUPA,AHJ,ER,Examination,,2026-12-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0796,H12-DR06-079,BUPA,AHJ,ER,Examination,,2026-12-22,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0806,H12-DR06-080,BUPA,AHJ,ER,Examination,,2026-12-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0816,H12-DR06-081,BUPA,AHJ,ER,Examination,,2026-12-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0826,H12-DR06-082,BUPA,AHJ,ER,Examination,,2026-12-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0836,H12-DR06-083,BUPA,AHJ,ER,Examination,,2026-12-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0846,H12-DR06-084,BUPA,AHJ,ER,Examination,,2026-12-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0856,H12-DR06-085,BUPA,AHJ,ER,Examination,,2026-12-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0866,H12-DR06-086,BUPA,AHJ,ER,Examination,,2026-12-24,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0876,H12-DR06-087,BUPA,AHJ,ER,Examination,,2026-12-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0886,H12-DR06-088,BUPA,AHJ,ER,Examination,,2026-12-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0896,H12-DR06-089,BUPA,AHJ,ER,Examination,,2026-12-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0906,H12-DR06-090,BUPA,AHJ,ER,Examination,,2026-12-25,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0916,H12-DR06-091,BUPA,AHJ,ER,Examination,,2026-12-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0926,H12-DR06-092,BUPA,AHJ,ER,Examination,,2026-12-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0936,H12-DR06-093,BUPA,AHJ,ER,Examination,,2026-12-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0946,H12-DR06-094,BUPA,AHJ,ER,Examination,,2026-12-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0956,H12-DR06-095,BUPA,AHJ,ER,Examination,,2026-12-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0966,H12-DR06-096,BUPA,AHJ,ER,Examination,,2026-12-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0976,H12-DR06-097,BUPA,AHJ,ER,Examination,,2026-12-27,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0986,H12-DR06-098,BUPA,AHJ,ER,Examination,,2026-12-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-0996,H12-DR06-099,BUPA,AHJ,ER,Examination,,2026-12-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V12-DR06-1006,H12-DR06-100,BUPA,AHJ,ER,Examination,,2026-12-28,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,675.00,675.00,540.00,Yes,Active,,,History
+1 2,V01,P01,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-04,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,Patient in OPD and ER
+1 2,V01,P01,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-04,DR01,Orthopedics,DEMO-R02,MRI,Radiology,1,1600.00,1600.00,1280.00,Yes,Active,,,MRI counts in OPD
+1 2,V02,P01,BUPA,AHJ,ER,Examination,Fall,2027-01-09,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,Patient in OPD and ER
+1 2,V02,P01,BUPA,AHJ,ER,Examination,Fall,2027-01-09,DR06,Emergency,DEMO-L01,Blood count,Lab,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V03,P02,BUPA,AHJ,OPD,Examination,Back pain,2027-01-05,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,Patient in two specialties
+1 2,V03,P02,BUPA,AHJ,OPD,Examination,Back pain,2027-01-05,DR01,Orthopedics,DEMO-R01,X-ray,Radiology,1,400.00,400.00,320.00,Yes,Active,,,
+1 2,V04,P02,BUPA,AHJ,OPD,Examination,Chest pain,2027-01-11,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,Patient in two specialties
+1 2,V04,P02,BUPA,AHJ,OPD,Examination,Chest pain,2027-01-11,DR03,Cardiology,DEMO-R03,CT scan,Radiology,1,1500.00,1500.00,1200.00,Yes,Active,,,CT counts in OPD
+1 2,V05,P03,BUPA,AHJ,OPD,Examination,High blood pressure,2027-01-06,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1,V05,P03,BUPA,AHJ,OPD,Examination,High blood pressure,2027-01-06,DR03,Cardiology,DEMO-L02,HbA1c,Lab,1,250.00,250.00,200.00,Yes,Active,,,Cancelled later in load 2
+1 2,V05,P03,BUPA,AHJ,OPD,Examination,High blood pressure,2027-01-06,DR03,Cardiology,DEMO-M01,Medication A,Medication,1,450.00,450.00,360.00,Yes,Active,,,
+1 2,V06,P04,BUPA,AHJ,OPD,Examination,Cough,2027-01-07,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V06,P04,BUPA,AHJ,OPD,Examination,Cough,2027-01-07,DR04,Family Medicine,DEMO-M02,Medication B,Medication,1,300.00,300.00,240.00,Yes,Active,,,Returned with a credit line
+1 2,V06,P04,BUPA,AHJ,OPD,Examination,Cough,2027-01-08,DR04,Family Medicine,DEMO-M02,Medication B,Medication,-1,300.00,-300.00,-240.00,Yes,Credit,,,Credit line
+1 2,V07,P05,BUPA,AHJ,OPD,Examination,Diabetes,2027-01-12,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V09,P06,BUPA,AHJ,OPD,Examination,Cough,2027-01-13,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V09,P06,BUPA,AHJ,OPD,Examination,Cough,2027-01-13,DR04,Family Medicine,DEMO-L01,Blood count,Lab,1,100.00,100.00,80.00,Yes,Active,,,
+1 2,V10,P07,BUPA,AHJ,OPD,Examination,Oncology follow-up,2027-01-14,DR07,Oncology,DEMO-H01,Chemotherapy drug,Medication,1,9000.00,9000.00,7200.00,Yes,Active,,,Chemotherapy: not in limit
+1 2,V10,P07,BUPA,AHJ,OPD,Examination,Oncology follow-up,2027-01-14,DR07,Oncology,DEMO-H02,Chemotherapy preparation,Procedure,1,650.00,650.00,520.00,Yes,Active,,,Chemotherapy: not in limit
+1 2,V10,P07,BUPA,AHJ,OPD,Examination,Oncology follow-up,2027-01-14,DR07,Oncology,DEMO-H03,Chemotherapy administration,Procedure,1,900.00,900.00,720.00,Yes,Active,,,Chemotherapy: not in limit
+1 2,V11,P08,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-15,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V11,P08,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-15,DR02,Orthopedics,DEMO-P01,Minor procedure,Procedure,1,1200.00,1200.00,960.00,Yes,Active,,,
+1 2,V12,P09,BUPA,AHJ,OPD,Examination,Cough,2027-01-16,DR05,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,New doctor
+1 2,V12,P09,BUPA,AHJ,OPD,Examination,Cough,2027-01-16,DR05,Family Medicine,DEMO-M01,Medication A,Medication,1,300.00,300.00,240.00,Yes,Active,,,New doctor
+1 2,V13,P10,BUPA,AHJ,OPD,Examination,,2027-01-17,DR05,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,No diagnosis
+1 2,V13,P10,BUPA,AHJ,OPD,Examination,,2027-01-17,DR05,Family Medicine,DEMO-L02,HbA1c,Lab,1,300.00,300.00,240.00,Yes,Active,,,No diagnosis
+1 2,V14,P11,BUPA,AHJ,ER,Examination,Chest pain,2027-01-18,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,Two diagnoses: only the main one counts
+1 2,V14,P11,BUPA,AHJ,ER,Examination,Chest pain,2027-01-18,DR06,Emergency,DEMO-R03,CT scan,Radiology,1,1500.00,1500.00,1200.00,Yes,Active,,,
+1 2,V14,P11,BUPA,AHJ,ER,Examination,Chest pain,2027-01-18,DR06,Emergency,DEMO-M02,Medication B,Medication,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V15,P12,BUPA,AHJ,ER,Examination,Fever,2027-01-19,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V15,P12,BUPA,AHJ,ER,Examination,Fever,2027-01-19,DR06,Emergency,DEMO-L01,Blood count,Lab,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V16,P13,BUPA,AHJ,OPD,Examination,Back pain,2027-01-19,DR02,Orthopedics,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V16,P13,BUPA,AHJ,OPD,Examination,Back pain,2027-01-19,DR02,Orthopedics,DEMO-R01,X-ray,Radiology,1,400.00,400.00,320.00,Yes,Active,,,
+1 2,V16,P13,BUPA,AHJ,OPD,Examination,Back pain,2027-01-19,DR02,Orthopedics,DEMO-S01,Dressing set,Consumables,2,50.00,100.00,80.00,Yes,Active,,,Quantity 2
+1 2,V17,P14,BUPA,AHJ,Day Surgery,Examination,Cough,2027-01-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,500.00,500.00,400.00,Yes,Active,,,Unknown department: waits and does not count
+1 2,V22,P19,BUPA,AHJ,OPD,Examination,Diabetes,2027-01-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,
+1 2,V22,P19,BUPA,AHJ,OPD,Examination,Diabetes,2027-01-20,DR04,Family Medicine,DEMO-L02,HbA1c,Lab,1,250.00,250.00,200.00,Yes,Active,,,
+1 2,V23,P20,BUPA,AHJ,OPD,Examination,Chest pain,2027-01-21,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V24,P20,BUPA,AHJ,OPD,Follow-up,Chest pain,2027-01-25,DR03,Cardiology,DEMO-P02,ECG,Procedure,1,350.00,350.00,280.00,Yes,Active,,,Follow-up: same patient counts once
+1 2,V25,P21,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-22,DR01,Orthopedics,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V25,P21,BUPA,AHJ,OPD,Examination,Knee pain,2027-01-22,DR01,Orthopedics,DEMO-R01,X-ray,Radiology,1,400.00,400.00,320.00,Yes,Active,,,
+1 2,V18,P15,BUPA,AHJ,ICU,Inpatient stay,Heart failure,2027-01-10,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,4000.00,4000.00,3200.00,Yes,Active,ICU,,Stay in ICU and ward
+1 2,V18,P15,BUPA,AHJ,ICU,Inpatient stay,Heart failure,2027-01-11,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,4000.00,4000.00,3200.00,Yes,Active,ICU,,Stay in ICU and ward
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-12,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,Stay in ICU and ward
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-13,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,Stay in ICU and ward
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-14,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,Stay in ICU and ward
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-12,DR08,Critical Care,DEMO-M50,Inpatient medication X,Medication,1,500.00,500.00,400.00,Yes,Active,,,Exactly 500.00: counted
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-13,DR08,Critical Care,DEMO-M51,Inpatient medication Y,Medication,1,500.01,500.01,400.00,Yes,Active,,,500.01: not in limit
+1 2,V18,P15,BUPA,AHJ,INP,Inpatient stay,Heart failure,2027-01-13,DR08,Critical Care,DEMO-R02,MRI,Radiology,1,1600.00,1600.00,1280.00,Yes,Active,,,MRI: not in limit for INP
+1 2,V19,P16,BUPA,AHJ,INP,Inpatient stay,Pneumonia,2027-01-15,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,
+1 2,V19,P16,BUPA,AHJ,INP,Inpatient stay,Pneumonia,2027-01-16,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,
+1 2,V19,P16,BUPA,AHJ,INP,Inpatient stay,Pneumonia,2027-01-15,DR08,Critical Care,DEMO-L01,Blood count,Lab,1,300.00,300.00,240.00,Yes,Active,,,
+1 2,V20,P17,BUPA,AHJ,INP,One-day case,Cataract,2027-01-18,DR08,Critical Care,DEMO-P03,Eye procedure,Procedure,1,3500.00,3500.00,2800.00,Yes,Active,,,One-day case: shown apart
+1 2,V21,P18,BUPA,AHJ,INP,Inpatient stay,Knee pain,2027-01-19,DR02,Orthopedics,DEMO-P04,Knee package,Procedure,1,12000.00,12000.00,9600.00,Yes,Active,,PK1,Inpatient package: shown apart
+2,V05,P03,BUPA,AHJ,OPD,Examination,High blood pressure,2027-01-06,DR03,Cardiology,DEMO-L02,HbA1c,Lab,1,250.00,250.00,200.00,Yes,Cancelled,,,Line 10 is cancelled now
+2,V07,P05,BUPA,AHJ,OPD,Examination,Diabetes,2027-01-12,DR04,Family Medicine,DEMO-L02,HbA1c,Lab,1,150.00,150.00,120.00,Yes,Active,,,Late charge of 12 Jan
+2,V08,P05,BUPA,AHJ,OPD,Examination,Diabetes,2026-12-28,DR04,Family Medicine,DEMO-L02,HbA1c,Lab,1,180.00,180.00,144.00,Yes,Active,,,Late charge of December: goes to December
+2,V26,P22,BUPA,AHJ,ER,Examination,Fever,2027-01-26,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,New patient in load 2
+2,V26,P22,BUPA,AHJ,ER,Examination,Fever,2027-01-26,DR06,Emergency,DEMO-M01,Medication A,Medication,1,300.00,300.00,240.00,Yes,Active,,,New patient in load 2
+1 2,V09,P06,BUPA,AHJ,OPD,Examination,Cough,2027-01-13,DR04,Family Medicine,DEMO-L01,Blood count,Lab,1,100.00,100.00,80.00,Yes,Active,,,A second equal service on the same day: both count
+1 2,V27,P23,BUPA,AHJ,OPD,Examination,Cough,2027-01-20,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,No,Active,,,"Done, not billed yet: shown apart, does not count"
+1 2,V28,P24,BUPA,AHJ,OPD,Examination,Chest pain,2027-01-20,DR03,Cardiology,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Cancelled,,,Only cancelled charges: the patient does not count
+1 2,V29,P12,BUPA ARAMCO,AHJ,OPD,Examination,Fever,2027-01-22,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,"Bupa Aramco: the same account, the patient counts once"
+1 2,V30,P27,BUPA,AHJ,OPD,Examination,Injury,2027-01-23,DR06,Emergency,DEMO-C01,Consultation,Consultation,1,300.00,300.00,240.00,Yes,Active,,,A doctor in OPD and in ER
+1 2,V31,P28,OTHER,AHJ,OPD,Examination,Cough,2027-01-23,DR04,Family Medicine,DEMO-C01,Consultation,Consultation,1,200.00,200.00,160.00,Yes,Active,,,Unknown contractor: waits and does not count
+1 2,V32,P25,BUPA,AHJ,ICU,Inpatient stay,Sepsis,2027-01-20,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,4000.00,4000.00,3200.00,Yes,Active,ICU,,ICU and ward on the same date
+1 2,V32,P25,BUPA,AHJ,INP,Inpatient stay,Sepsis,2027-01-20,DR08,Critical Care,DEMO-N01,Room,Accommodation,1,2000.00,2000.00,1600.00,Yes,Active,Ward,,The last room line of the day decides: one ward night
+1 2,V32,P25,BUPA,AHJ,INP,Inpatient stay,Sepsis,2027-01-21,DR08,Critical Care,DEMO-N01,Room,Accommodation,2,2000.00,4000.00,3200.00,Yes,Active,Ward,,One room line with 2 nights: 21 and 22 January
+1 2,V33,P26,BUPA,AHJ,INP,Inpatient stay,Pneumonia,2026-12-30,DR08,Critical Care,DEMO-N01,Room,Accommodation,4,2000.00,8000.00,6400.00,Yes,Active,Ward,,"A stay over the month end: 2 nights in December, 2 in January"
