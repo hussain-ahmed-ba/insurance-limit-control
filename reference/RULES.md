@@ -255,7 +255,7 @@ GO TO PART E. The team gets the new due date
 
 **The result check looks at what the task should change:** a doctor task at that doctor, a specialty review at that specialty, all others at the account.
 
-**Messages.** To a team: no amounts, no patient IDs. To the Insurance chat: patients, charge, average, limit or target, but no patient ID. A doctor has no name there, only "a doctor, see the app". So only people who may see amounts can be in this chat [O].
+**Messages.** To a team: no amounts, no patient IDs. To the Insurance chat: patients, charge, average, limit or target, and doctor names, but no patient ID [D].
 
 ## 6. States
 
@@ -383,7 +383,7 @@ erDiagram
 | Account status | Warning, Over limit, Above tolerance | No | Over limit |
 | Status of | Now, Expected | With Account status | Now |
 | Look at | Specialty, Doctor | No | Specialty |
-| Names | Dotcare codes. Empty = any | No | CARD, ORTH |
+| Names | The names that the lines use. Empty = any | No | Cardiology; Orthopedics |
 | Above target by % | Number, 0 or more | With Look at | 30 |
 | Patients below % | Number, 1 to 100 | No | – |
 | On | Yes or no | Yes | Yes |
@@ -397,7 +397,7 @@ erDiagram
 | Kind | Task, Alert | Yes | Task |
 | Action type | Link | Task | Increase campaign volume |
 | For | The ones found, Chosen specialties, Whole account | Yes | Chosen specialties |
-| Specialties | Dotcare codes | With Chosen specialties | DERM |
+| Specialties | The names that the lines use | With Chosen specialties | Dermatology |
 | Team | Link | Task | Networking |
 | Due in days | Number, 1 to 999 | Task | 2 |
 | Sending | With approval, Without approval | Task | Without approval |
@@ -449,7 +449,7 @@ A few patients visit two specialties, so the rows have 410 patients. Doctors of 
 | S11 | Used 87%. An Admin changes Warning from 90% to 85% | "Warning or worse" becomes true. No rule was edited | Test |
 | S12 | Patients 89.9%, 90%, not known. Rule: fewer than 90% | True, not true, not true | Test |
 | S13 | Rule about doctors, 30%, marked "Without approval" | A review for Dr A waits for approval anyway. Not Dr B | Test |
-| S14 | Alert about a doctor | The message has no name | Test |
+| S14 | Alert about a doctor | The message has the name of the doctor | Test |
 | S15 | Two rules ask for the same task | One task | Test |
 | S16 | Same, but one line says "With approval" | One task. It waits, in both orders of the rules | Test |
 | S17 | One rule wants more campaigns for Dermatology, another one fewer | Both wait. Approve one, and the other becomes Rejected | Test, but only that both wait |
@@ -478,9 +478,8 @@ A few patients visit two specialties, so the rows have 410 patients. Doctors of 
 
 | # | Question | A | B | Recommended | Who |
 |---|---|---|---|---|---|
-| 1 | Who is in the Insurance chat today? The message shows amounts | Only people who may see amounts | Others too. Then the message shows no amounts | **A.** The message is more useful with amounts | Owner |
 | 2 | What runs the rules in the background? | Power Automate and one Azure Function | A Dataverse plug-in | **A.** The same code files run in both places | Developer |
-| 3 | Where are the chosen names saved? | As Dotcare codes in one field | As links in an extra table | **A.** The model already links by code | Developer |
+| 3 | Where are the chosen names saved? | As names in one text field | As links in an extra table | **A.** The code compares names | Developer |
 | 4 | An approved task: when does the Insurance chat hear about it? | With the next collective message | Not at all, Insurance approved it itself | **B.** The person who approves knows it | Owner |
 
 **Closed on 28 Dec by the owner:** no logic for tasks that did not help. One task with a list for campaigns. The four old rules (medication share, one large service, doctor three months in a row, nobody acts) are not built now.

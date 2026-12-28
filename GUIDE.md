@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 2. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 3. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -55,7 +55,7 @@ Why replace, and not add? The field list has no ID for a charge line. If new lin
 - Tables: Load run, Visit, Charge line. Function: `applyLoad` in `engine.js`.
 - States of a load: Waiting, Running, Complete, On hold, Failed. People see new figures only when it is **Complete**. "Complete" is written last.
 - **Failed:** the number of lines is not the number that Dotcare sent. Try again 1 time, then tell the Admin.
-- **On hold:** the patients or the charge of the month fall more than 20%, or the load is empty. An Admin accepts it with a note, or loads again. The old figures stay until then.
+- **On hold:** the patients or the charge of the month fall more than 20%, or the load is empty. An Admin accepts a fall with a note, or loads again. An empty load can only be loaded again. The old figures stay until then.
 - The page reads the lines, never Dotcare. A key in the page would be visible in the browser.
 - Dataverse gives at most 5,000 rows in one answer. Read all parts, and compare the number with the load.
 - A wrong word is dangerous: a Choice comes from Dataverse as a number. Change it to the word ("Cancelled", "OPD") before you call the calculation. Otherwise a cancelled charge counts, and there is no error.
@@ -79,7 +79,7 @@ Detail: `reference/CALCULATION-FLOW.md` parts A to C, `reference/DATA.md` parts 
 - Fewer than 50 patients: "Not enough data". Fewer than 10 in a row: no status for this row.
 - A charge that is done but not billed shows apart, as "Not billed yet".
 
-**What is not in the limit.** An Admin adds codes in Settings > Exclusions, and a second person approves them. The app compares **codes, never words in a name**. A patient who came only for an excluded item still counts as a patient. For INP and ICU, medication with a unit price above 500 is not in the limit: 500.00 counts, 500.01 does not. Function: `exclusionReason`.
+**What is not in the limit.** An Admin adds codes in Settings > Exclusions, and a second person approves them. The app compares **codes, never words in a name**. A patient who came only for an excluded item still counts as a patient. For INP and ICU, medication with a unit price above 500 is not in the limit: 500.00 counts, 500.01 does not. Function: `exclusionReason`. The list of codes and categories comes from Insurance. It is not in this folder.
 
 **INP and ICU.** The limit is for a night, not for a patient. One room line for one date is one night. A stay in both units is split by date. Specialties, doctors and services show charge and share only, because a night belongs to the whole stay. They have no target yet.
 
@@ -171,11 +171,11 @@ ELSE
 - **The same task is never made twice.** Same = action, team, limit group, and the specialty, doctor or account. This is also true for two rules and for 3 loads a day.
 - **Two rules, one with approval and one without:** one task, and it waits.
 - **Two opposite tasks** (more and fewer campaigns for one specialty): both wait until Insurance chooses.
-- **Campaigns are one task with a list** of specialties. All others are one task for each item.
-- **The message to Insurance** has amounts, but no patient ID and no doctor name. The message to a team has no amounts.
+- **Campaigns, and tasks that bring new patients, are one task with a list** of specialties. All others are one task for each item.
+- **The message to Insurance** has amounts and doctor names, but no patient ID. The message to a team has no amounts.
 - `problemOf` checks the form. Call it in the page and again before you save.
 
-**States of a task:** Suggested → Open → Acknowledged → In progress → Done → Improved, or No improvement. Other endings: Rejected, Expired, Not feasible, Cancelled.
+**States of a task:** Suggested → Open → Acknowledged → In progress → Done. After the check, the field `result` says Improved or No improvement, and the state stays Done. Other endings: Rejected, Expired, Not feasible, Cancelled.
 
 **The rules SR-01 to SR-14 in `code/first-rows.js` are examples.** Nobody approved them. Insurance sets the real ones.
 
@@ -187,6 +187,7 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 
 **Technical, proposed. You confirm it.** Power Automate cannot run our JavaScript. So the flow calls **one Azure Function** that holds the same `engine.js` and `rules.js`. The Function reads the lines, saves the alerts and tasks, and gives back the rows of the message. The flow sends them. In this way the calculation exists only once.
 
+- **Only this run makes alerts, tasks and messages.** A page that a user opens saves the figures, never tasks.
 - Only one run at a time. The answer must come in less than 120 seconds.
 - A Teams message holds about 28 KB. Show at most 30 rows, then "and n more in the app".
 - One more check by the clock, 2 hours after each planned load: if no load came, tell the Admin.
@@ -213,7 +214,7 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 
 | | Tables |
 |---|---|
-| **New: data and targets** | Load run, Visit, Charge line, Room night, Specialty, Doctor, Service, Diagnosis, Monthly result, Daily target |
+| **New: data and targets** | Load run, Visit, Charge line, Specialty, Doctor, Service, Diagnosis, Monthly result, Daily target |
 | **New: rules and exclusions** | Exclusion code, Scenario rule, Rule action, Team, Action specialty |
 | **Changed** | Limit rule, Daily result, Action type, Action, Alert, System setting |
 | **Ends** | Alert subscription (in phase 6). The old load from SQL, when the last screen that reads it is replaced |
@@ -245,11 +246,11 @@ The prototype runs the same two files. So what you see there is what the code do
 | 3. Not in the limit | Excluded items are taken out | 16, 2, 5, 17, 35 | Phase 2 |
 | 4. Targets | Targets that add up to the limit | 15, 14 | Phase 3 |
 | 5. Daily picture | Insurance sees the cause of the gap | 7 to 12, 32, 33, 41, 43 | Phase 2 |
-| 6. Rules and alerts | The app makes the tasks and the message | 18, 19, 20, 42, 39 | Phase 4, and the background run |
+| 6. Rules and alerts | The app makes the tasks and sends the messages | 18, 19, 20, 42, 39 | Phase 4, and the background run |
 | 7. Teams and follow-up | Answers, reminders, result check | 21, 22, 23, 36 | Phase 6 |
 | 8. Extra rules | Patient status | 24 | Phase 7 |
 
-**Why this order:** every later part uses the charge lines and the counted charge. If phase 1 or 2 is wrong, every target, task and message after it is wrong too. Phase 5 does not wait for 3 and 4.
+**Why this order:** every later part uses the charge lines and the counted charge. If phase 1 or 2 is wrong, every target, task and message after it is wrong too. Phase 5 does not wait for 3 and 4, except change 11, which needs the targets of phase 4.
 
 Each phase has a list "Done when" in `reference/PLAN.md`. Hussain tests each phase against the prototype before the next one starts.
 
@@ -283,7 +284,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 22 | Reminder and escalation | Does not exist. | A reminder goes 1 day before the due date. 2 days after it, the manager is told. | rules.js: followUp | 7 |
 | 23 | Did the action work? | Average before and after are shown, but nobody decides. | 7 days after Done, the app compares the expected month-end average before and after: Improved or No improvement. When the month has ended, it uses the final average. | engine.js: expectedAverage, resultOf | 7 |
 | 24 | Doctor review status of a patient | Does not exist. | A read-only column with the status from the doctor system. It stays off until Insurance gives the amount. | – | 8 |
-| 25 | INP and ICU limits for now | INP 2,600 and ICU 5,200 a night. | INP 5,000 and ICU 6,200 a night, for now. | – | 2 |
+| 25 | INP and ICU limits for now | An older limit a night. | INP 5,000 and ICU 6,200 a night, for now. | – | 2 |
 | 28 | Three data flows, from Dotcare | A Dataflow brings the figures from SQL, once a day. | The app keeps its own charge lines, and the page calculates everything from them. Flow 1 loads 3 months of history once. Flow 2 loads this month and last month, 3 times a day. Flow 3 moves the 3 months on day 1 of each month. | engine.js: applyLoad, prepare | 1 |
 | 29 | Checks of a load | A wrong load is visible to everybody at once. | When the patients or the charge of the month fall more than 20%, the load waits. An Admin accepts it with a note, or loads again. Until then the old figures stay. | engine.js: applyLoad | 1 |
 | 30 | Late and cancelled charges: a load replaces the months | Nobody sees when an old day changes. | Dotcare sends no line ID. So each load gets all charges of this month and last month again, and replaces them. Late, changed and cancelled charges are right without extra work. A late charge goes to the month of its service date. Past days stay as they were shown. | engine.js: applyLoad, prepare | 1 |
@@ -295,8 +296,8 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 36 | Patient list for two teams | Does not exist. | CRM and the Contact Center open the list from their own task: patient IDs only. | – | 7 |
 | 37 | Bupa and Bupa Aramco are one account | A name that is not known is left out. | Each name of the insurer is mapped to an account. "BUPA" and "BUPA ARAMCO" are both the account bupa, with one limit. A patient with both counts once. | engine.js: prepare (accounts) | 1 |
 | 38 | Not billed yet | Not shown. | A charge that is done but not billed does not count. Its amount shows under the counted charge. | engine.js: prepare | 2 |
-| 39 | Usual charge of an invited patient | Not on the screen. | The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. A specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
-| 40 | The page calculates, and saves once for each load | The figures come ready from SQL. | The first Insurance or Admin user after a load also saves the results, alerts and tasks. All others read them. An old page cannot save. | engine.js: maySave, applyLoad | 1 |
+| 39 | Usual charge of an invited patient | Not on the screen. | The reason of a task that brings more patients says what a new patient usually costs in each specialty of its list. It shows in Actions when the task waits for approval. The Admin chooses the specialties in the rule. In a campaign task, a specialty that is closed for campaigns is left out. | engine.js: usualCharge, campaignAdvice | 6 |
+| 40 | The page calculates, and saves once for each load | The figures come ready from SQL. | The first Insurance or Admin user after a load also saves the results. All others read them. From phase 6 only the background run makes alerts, tasks and the message. An old page cannot save. | engine.js: maySave, applyLoad | 1 |
 | 41 | Day by day, from the charge lines | The days come from SQL. | The page makes each day from the lines, with a mark on a busy day: more than 120% of the patients of a normal day. | engine.js: dayByDay | 5 |
 | 42 | Alerts, and one message for each run | Each person sets subscriptions. The collective message is made by hand. | "Send an alert" is a line in THEN. After each run, one message goes to the Insurance Teams chat, with three parts: alerts, tasks sent to the teams, tasks that wait for approval. Only what is new. Nothing new: no message. The list of alerts stays behind the bell, with Acknowledge. | rules.js: alertsOf, alertsToRaise, messageRows | 6 |
 | 43 | Less on each screen | Everything is open. Limit status is almost 3 screens long. | Limit status answers first: status, cause, forecast. The rest opens with "Show more" and "Show the figures per day". Drill-down has 8 columns, the others open with "More columns". Alerts open from the bell, the Dashboard from its icon. The loads are a part of System settings. | – | 5 |
@@ -328,7 +329,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 
 1. Is there an Azure subscription and a Premium licence for the background run? Who owns the flow?
 2. May a flow post in the Teams chat of Insurance?
-3. Is it fine to save the chosen specialties of a rule as codes in one text field? The other way is an extra table.
+3. Is it fine to save the chosen specialties of a rule as names in one text field? The code compares names, so a code finds nobody. The other way is an extra table.
 4. The drill-down of today shows about double the total. Was one day loaded twice?
 5. Is the change of the page Limit rules (one table in place of two) small for you?
 6. Your estimate for each phase, after phase 0.

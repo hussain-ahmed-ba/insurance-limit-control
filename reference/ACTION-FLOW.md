@@ -62,7 +62,8 @@ WHEN a planned load is due ({3} times a day), an Admin starts
       WAIT for an Admin, until the next planned load
         ON TIMEOUT
           END No action
-      IF the Admin accepts it, with a note
+      IF the Admin accepts the fall, with a note (an empty load
+         can only be loaded again)
         DO go on with the lines
       ELSE
         END No action
@@ -76,17 +77,14 @@ WHEN a planned load is due ({3} times a day), an Admin starts
   ELSE
     DO use the lines that are there
   DO save the load as Complete
-  WAIT for the first user of Insurance or an Admin, or for the
-       background run, until the next planned load
+  WAIT for the background run, until the next planned load
     ON TIMEOUT
       END No action
   DO calculate the results, the weights and the targets
-     (CALCULATION-FLOW.md, Parts B to J), and save them once
-  IF the results of this load were saved already, with the rules,
-     limits, codes and settings of now
-    END No action
-  ELSE
-    DO go on
+     (CALCULATION-FLOW.md, Parts B to I). Save them, if no page
+     saved them already
+  DO go on also when a page saved them: only this run makes
+     alerts, tasks and the message. Running twice changes nothing
   IF no limit rule is active
     DO show "No rule"
     END No action
@@ -190,7 +188,7 @@ IF there is a new alert, a task that was sent, or a new task that
    waits
   SEND one message to the Insurance Teams chat with three parts:
      Alerts, Sent to the teams, Waits for your approval.
-     It shows amounts, but no patient IDs and no doctor names
+     It shows amounts, and doctor names, but no patient IDs
     ON FAIL
       RETRY {1} time
       DO write it in the Activity log

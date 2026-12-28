@@ -18,7 +18,7 @@ For Akmal (developer) and Hussain. The numbers in the column "Changes" are the o
 | 7. Teams and follow-up | Teams answer, reminders go out, results are checked | 21, 22, 23, 36 | Phase 6 works |
 | 8. Extra rules | Patient status | 24 | Phase 7 works |
 
-Phase 5 does not depend on phases 3 and 4. Akmal can build it earlier.
+Phase 5 does not depend on phases 3 and 4, so Akmal can build it earlier. One exception: change 11, "What drives the gap", needs the targets of phase 4.
 
 **Why this order:** every later part uses the charge lines and the counted charge. If phase 1 or 2 is wrong, every target, suggestion and message after it is wrong too. Phase 3 comes before phase 4, because chemotherapy in the history moves the targets of all others.
 
@@ -32,7 +32,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 | Can one load send two whole months? How many lines a month? How long does a load take? | Dotcare owner, Akmal | A load replaces both months, 3 times a day |
 | May the app keep patient ID with diagnosis, and how long? | Privacy owner (name needed) | No real data before this answer |
 | Is the company share without tax? | Hussain checks some lines | The amount that counts |
-| Counting: only cancelled charges, ICU and ward on one day, a limit that changes in the month | Insurance | Decisions 34 to 36. A first answer is in the code |
+| Counting: only cancelled charges, ICU and ward on one day, a limit that changes in the month | Insurance | A first answer is in the code |
 | Why are the parts in the Drill-down about double the total? The likely cause: a day that was loaded twice. Which field decides ICU, on the card and in the details? | Akmal | The same fault may come again with Dotcare |
 | Is the app fast enough when it counts patients again for any dates? | Akmal | The date filter of phase 5 |
 
@@ -62,7 +62,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
 - **Done when:**
   - A service of 1,000 with 10% patient share counts as 900.
   - 100 patients, 120,000 net, 15% patient share: 88.7% used by company share. With the setting on net amount: 104.3%.
-  - 5,000 patients, 6,325,000: average 1,265, above the limit 575,000.
+  - 5,000 patients, 6,000,000: average 1,200, above the limit 250,000.
   - OPD plus ER is the total, and Patients shows the same number as Limit status.
   - For INP and ICU, the charge of all specialty rows is equal to the card. The rows show no nights, average or status (RULE-70).
   - A stay of 2 nights in ICU and 3 in the ward gives 2 and 3.
@@ -112,6 +112,7 @@ The test app of today goes on as it is. The old load and its tables stop when th
   - **CHECK:** beside the form, with the figures of now, before saving.
   - **The run:** after each complete load and after a change by an Admin. Alerts first, then tasks, then one message to the Insurance Teams chat.
   - **Approval:** Insurance ticks one or many tasks and approves them with one confirmation. Approving sends them.
+  - **To the teams:** one email and one Teams message for each team, with its new tasks. The address of each team is needed. The own view of a team comes in phase 7.
 - **Code that is ready:** `code/rules.js`, and the first rows of all setting tables in `code/first-rows.js`. The rules SR-01 to SR-14 are examples, not approved rules.
 - **Needs a background run:** 3 times a day, with the same `engine.js` and `rules.js`. A page works only when somebody opens it. PROPOSED: a Power Automate flow starts when a load is complete and calls one Azure Function with these two files (RULES.md). Akmal confirms.
 - **Tables:** Scenario rule, Rule action, Action type, Team, Action (new states and fields), Action specialty, Alert.
@@ -126,12 +127,12 @@ The test app of today goes on as it is. The old load and its tables stop when th
   - A run sends one message, never one for each task. Nothing new: no message.
   - Late data, a load on hold or no limit rule: no new suggestion and no alert, and the screen says why.
   - "Select all" leaves out tasks about a doctor, HR and follow-ups, and tasks with an opposite action.
-  - The same alert comes once a month for each limit group, and again only when the status is worse. The message to the Insurance Teams chat shows amounts, but no patient ID and no doctor name. A message to another team has no amounts.
+  - The same alert comes once a month for each limit group, and again only when the status is worse. The message to the Insurance Teams chat shows amounts and doctor names, but no patient ID. A message to another team has no amounts.
 
 ## Phase 7. Teams and follow-up
 
-- **Build:** one role and one view for each team. Answers. Reminder, escalation, result check. One email and one Teams message for each team, and "Send again" for a failed message. The patient list for CRM and the Contact Center.
-- **Needs:** email and Teams address of each team. Clinical Governance agrees that all teams see doctor names. A yes to the patient list in the app.
+- **Build:** one role and one view for each team. Answers. Reminder, escalation, result check. "Send again" for a failed message. The patient list for CRM and the Contact Center.
+- **Needs:** a yes to the patient list in the app.
 - **Done when:**
   - A team sees and answers only its own tasks, without amounts. Only CRM and the Contact Center can open a patient list, with IDs only.
   - Reminder 1 day before the due date, manager 2 days after it, result 7 days after Done.

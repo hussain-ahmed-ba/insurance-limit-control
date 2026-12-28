@@ -18,7 +18,7 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 - **RULE-07** OPD packages, pre-operative services, MRI, CT, medication and follow-up count in OPD and ER. DECIDED. Surgical packages count until Insurance confirms
 - **RULE-08** INP and ICU: some services are not covered by the daily rate. Insurance gives the list, by code. They are not in the limit. DECIDED
 - **RULE-09** Medication is excluded in INP and ICU when the **contract unit price is above {500}**. Exactly {500} is not excluded. Working value: a unit is the pack. "Above 500, inpatient only" DECIDED. If the price is for a day or for a pack is OPEN
-- **RULE-10** The daily rate does not apply to day cases, restrictive admissions, traction or package stays. DECIDED
+- **RULE-10** Some kinds of stay have no limit a night, for example day cases and package stays. Insurance gives the list. DECIDED
 - **RULE-11** Exclusion uses the service or product code, never words in a name. PROPOSED
 - **RULE-12** Each code has an insurer, a limit group, a start date, and an end date if needed. A code counts as excluded only when it is Approved. PROPOSED
 
@@ -56,7 +56,7 @@ Insurance Limit Control. Changed 27 Dec: own data from Dotcare, targets by weigh
 - **RULE-37** A patient who visits two specialties counts once for Bupa and once in each specialty. DECIDED. The old balance of own limits is not needed: the targets always add up to the limit (RULE-50)
 - **RULE-38** Data is late when the last planned load is not Complete within {2} hours after its time. Before that, the app shows the last figures with their date. Late data gives no suggestions. DECIDED; the 2 hours are PROPOSED. If the load arrives later, the figures update, and the rules run at once. PROPOSED
 - **RULE-39** When chemotherapy codes are approved, the current month is recalculated from day 1 and logged. Past days show the new figure, and the old one stays in the log. This is the only case that changes past days. PROPOSED. Alerts that were sent stay in the history. Until codes are approved, the screen says "Chemotherapy not yet excluded". DECIDED
-- **RULE-40** Doctor names show in messages and on screens, for all teams. DECIDED. The live app shows them after Clinical Governance agrees. A message never holds a patient name or patient ID. DECIDED
+- **RULE-40** Doctor names show on screens and in messages, for all teams, also in the collective Teams message. DECIDED. A message never holds a patient name or patient ID. DECIDED
 - **RULE-41** If only the email or only the Teams message fails, only that one is sent again. The follow-up continues. PROPOSED
 - **RULE-42** The rules run after every load that is Complete, and when an Admin changes a rule, a limit or a code. Each task line has a mark "Sending": "Without approval" or "With approval". The mark decides. Tasks about a doctor, for HR or about follow-ups always need approval, and an Admin cannot change that. DECIDED. A new line starts with "With approval". An action with an opposite action is never sent at once. PROPOSED
 - **RULE-43** Each owner team has its own view: only its own sent tasks, with the reason and the due date. The team records Acknowledged, In progress, Done, or Not feasible with a note. Only Insurance can cancel or open an action again. DECIDED. This replaces "owner teams have no access". HR sees a task only after Clinical Governance confirms a problem. The team view shows no SAR amounts. PROPOSED. Only CRM and the Contact Center can open a patient list, RULE-58
@@ -84,7 +84,7 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
 - **RULE-67** An Admin can add an action and a team. An added action always needs approval. An added team gets its own role and sees only its own tasks. PROPOSED
 - **RULE-68** Not used any more. When a task did not help, the user switches the rule off. Hussain, 28 Dec
 - **RULE-69** An alert is a row in the message to the Insurance Teams chat: no approval, no due date. DECIDED. The same alert comes once a month for each item, also when two rules ask for it, and again only when the status is worse. PROPOSED
-- **RULE-71** Alerts are made before the tasks of the same run. After each run with something new, **one message** goes to the Insurance Teams chat: Alerts, Sent to the teams, Waits for your approval. DECIDED. It shows patients, charge, average, limit or target, but no patient ID and no doctor name. A run with nothing new sends no message. PROPOSED. Each team also gets one message with its own new tasks, without amounts
+- **RULE-71** Alerts are made before the tasks of the same run. After each run with something new, **one message** goes to the Insurance Teams chat: Alerts, Sent to the teams, Waits for your approval. DECIDED. It shows patients, charge, average, limit or target, and the name of a doctor, but no patient ID. A run with nothing new sends no message. PROPOSED. Each team also gets one message with its own new tasks, without amounts
 
 ### Own data (added 27 Dec)
 
@@ -95,7 +95,7 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
   - The number of lines must be the number that Dotcare says it sent. Otherwise the load is Failed.
   - A cancelled or changed line is right after the next load, because the month is replaced. Past days keep the figures that they showed.
   - A late charge belongs to the month of its service date. If that month is one of the {3}, the weights are calculated again. A charge that comes later than last month needs a new history load by an Admin.
-  - A load that is empty, or where the patients or the charge of the month fall more than {20%} against the load before, goes **On hold**. Each month is compared with itself, so an empty day 1 is normal. An Admin accepts it with a note, or loads again.
+  - A load that is empty, or where the patients or the charge of the month fall more than {20%} against the load before, goes **On hold**. Each month is compared with itself, so an empty day 1 is normal. An Admin accepts a fall with a note, or loads again.
   - A failed load is tried {1} time again. Then an Admin and Akmal are told, "Data is late" shows, and the last good figures stay.
 - **RULE-53** The page calculates each figure from the saved lines when it opens (CALCULATION-FLOW.md). DECIDED. The first user of Insurance or an Admin after a load also saves the results, once. PROPOSED. Status, average and target use everything that is loaded. The pace, the forecast, the normal pace of patients and "Met or Missed" use **full days** only. A day changes by the time of Saudi Arabia. PROPOSED
 
@@ -123,7 +123,7 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
 - **RULE-56** Inpatient packages and one-day cases are not in the daily rate (RULE-10). They show apart, with the amount and the number of cases, without a limit. OPD packages stay in OPD and ER (RULE-07). PROPOSED
 - **RULE-57** Below a doctor, the user chooses "By diagnosis, then services" or "By service". The link is the main diagnosis of the visit. A visit without one goes to "No diagnosis". Both ways give the same total. Rows of a diagnosis or a service have no target and no status. The filters for dates and visit type show amounts only, without status, because 1,150 is for the whole month and all visits. DECIDED for the two ways and the filters; the rest is PROPOSED
 - **RULE-70** INP and ICU: the limit a night, the nights, the forecast, the status and the alerts are only for the account. A row of a specialty, doctor or service shows its counted charge, its share and what is not in the limit. It has no average, no nights and no status, because a night belongs to the whole stay: two specialties of one stay would both count it. For now CCU counts in the ICU group, as in the app of today. PROPOSED
-- **RULE-58** The patient list for invitations and follow-ups is in the app, with patient IDs only. CRM and the Contact Center open it from their own task. Insurance and Admins can open it too, because they already see patient IDs on the screen Patients. No other team. PROPOSED.
+- **RULE-58** The patient list for invitations and follow-ups is in the app, with patient IDs only. CRM and the Contact Center open it from their own task. Insurance and Admins can open it too, because they already see patient IDs on the screen Patients. No other team. PROPOSED. It changes Invite = came last month and not this month, in the specialties of the task. Follow-up = 2 days visited or more this month, in the specialty of the task. PROPOSED
 
 **Campaign advice of 27 Dec. No rule uses it now.** Only specialties with at least {10} patients.
 
@@ -170,7 +170,7 @@ Why: the limit is an average for each patient, and it starts again each month. A
 | Waiting | It is planned, or another load is running | Running | The app |
 | Running | Lines come in. Nobody sees them yet | Complete, On hold, Failed | The app |
 | Complete | Ending. All figures are calculated again and the rules run | | |
-| On hold | The figures fell too much, or the load is empty. The old figures stay | Complete, with a note. Running again | An Admin |
+| On hold | The figures fell too much, or the load is empty. The old figures stay | Complete, with a note. An empty load only: Running again | An Admin |
 | Failed | It stopped. The old figures stay | Running again, {1} time by the app, then by an Admin | The app, then an Admin |
 
 "Overdue" and "Send failed" are marks on an open action, not states. Only Done, Not feasible and Cancelled are final answers. Acknowledged and In progress do not stop the reminders. Each owner team records its answers in its own view (RULE-43). Suggested, Expired, Cancelled and the reopening are PROPOSED. The states Draft and Removed ended on 28 Dec, because approving sends the task at once.
@@ -302,7 +302,7 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 | Daily load, 3 times | New figures, targets, alerts and suggestions | DECIDED |
 | Load is late or fails | Tried {1} time again, then "Data is late". Old figures stay | PROPOSED |
 | Load stops in the middle | Nothing changes | PROPOSED |
-| Load is empty, or the month falls more than {20%} | On hold. An Admin accepts it or loads again | PROPOSED |
+| Load is empty, or the month falls more than {20%} | On hold. An Admin accepts the fall, or loads again. An empty load can only be loaded again | PROPOSED |
 | Same load comes twice, or two loads at once | The month is replaced, so nothing changes. The second load waits | PROPOSED |
 | Dotcare sends fewer lines than it says | Failed. Old figures stay | PROPOSED |
 | Charge is done, not billed yet | Shown apart as "Not billed yet", does not count | DECIDED that it does not count (Hussain); the line is PROPOSED |

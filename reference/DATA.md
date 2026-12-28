@@ -35,6 +35,7 @@ erDiagram
   }
   VISIT {
     text visit_id PK
+    text load_id FK
     text patient_id
     text department
     text main_diagnosis FK
@@ -162,7 +163,7 @@ Proof of each load (RULE-47, RULE-48).
 | 12 | Reason | reason | Text 200 | Yes, for On hold and Failed | | Patients fell 28% | A |
 | 13 | Accepted by, note | accepted_by, accept_note | Text | Only after On hold | | Admin A | U |
 | 14 | Results saved | results_state | Choice: Not yet, Saving, Complete | Yes | Written by the first Insurance or Admin user. "Complete" is written last | Complete | A |
-| 15 | Results saved by, at | results_by, results_at | Text, date and time | No | A second save of the same load is refused | User A | A |
+| 15 | Results saved by, at | results_by, results_at | Text, date and time | No | Written when the save starts. A second save of the same load is refused | User A | A |
 | 16 | Settings version of the saved results | results_version | Whole number | No | Lower than the newest version: save again. So a rule or limit that an Admin changes works at once, not at the next load (RULE-42) | 12 | A |
 
 ### 3.2 Visit
@@ -170,7 +171,8 @@ One visit or one stay.
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
-| 1 | Visit ID | visit_id | Text 30 | Yes | PK | DEMO-V0012 | D |
+| 1 | Visit ID | visit_id | Text 30 | Yes | PK = load ID + visit ID, so that a load that stops changes no old visit | DEMO-V0012 | D |
+| 1a | Load | load_id | Text 20 | Yes | → Load run that brought it | LD-0084 | A |
 | 2 | Patient ID | patient_id | Text 30 | Yes | One ID for one person | DEMO-P0007 | D |
 | 3 | Contractor | contractor | Text 50 | Yes | → Account, through "Map source values". BUPA and BUPA ARAMCO are the account Bupa | BUPA | D |
 | 4 | Business unit | business_unit | Text 20 | Yes | | AHJ | D |
@@ -187,7 +189,7 @@ One charge of one service. The largest table.
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
 | 1 | Line key | line_key | Text 40 | Yes | PK = load ID + number of the line in the load. Dotcare sends no line ID | LD-0084-0031 | A |
-| 2 | Visit | visit_id | Text 30 | Yes | → Visit | DEMO-V0012 | D |
+| 2 | Visit | visit_id | Text 30 | Yes | → Visit of the same load | DEMO-V0012 | D |
 | 3 | Load | load_id | Text 20 | Yes | → Load run that brought it | LD-0084 | A |
 | 4 | Service date | service_date | Date | Yes | Decides the day and the month | 12 Jan 2027 | D |
 | 4a | Department of this charge | department | Choice: OPD, ER, INP, ICU | Yes | Decides the limit. A stay can have ICU and INP lines | OPD | D |
@@ -267,7 +269,7 @@ Base for the normal average (RULE-49, step 1). One row for each month, level and
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
-| 1 | Row ID | month_id | Text 80 | Yes | PK = month + level + item | 2026-12-SP-Orthopedics | A |
+| 1 | Row ID | month_id | Text 200 | Yes | PK = month + level + the full path: department, specialty, doctor | 2026-12-SP-OPD-Orthopedics | A |
 | 2 | Month | month | Date, day 1 | Yes | | 1 Dec 2026 | A |
 | 3 | Level | level | Choice: Total, Department, Specialty, Doctor, Type | Yes | | Specialty | A |
 | 4 | Item | item | Text 60 | Yes | With the department, when a specialty has two | Orthopedics | A |
@@ -281,7 +283,7 @@ The target as shown that day (RULE-49 to RULE-52).
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
-| 1 | Row ID | target_id | Text 90 | Yes | PK = result + level + item | 2027-01-26-SP-Orthopedics | A |
+| 1 | Row ID | target_id | Text 200 | Yes | PK = result + level + the full path (`path` in the code). A specialty can be in OPD and in ER, and a doctor in two specialties | 2027-01-26-SP-OPD-Orthopedics | A |
 | 2 | Daily result | result_id | Text 30 | Yes | → Daily result | 2027-01-26-OPD | A |
 | 3 | Level | level | Choice: Department, Specialty, Doctor | Yes | | Specialty | A |
 | 4 | Item, and the item above | item, parent_item | Text 60 | Yes | | Orthopedics, OPD | A |
@@ -331,7 +333,7 @@ One rule: WHEN this is true, THEN make these tasks and alerts (RULE-23, 59 to 63
 | 6 | Status of the account, or worse | account_status | Choice: Warning, Over limit, Above tolerance | No | The percentages stand in Limit rule | Over limit | U |
 | 7 | Now or expected | status_of | Choice: Now, Expected | Yes | First value Now. Only used with field 6 | Now | U |
 | 8 | Specialty or doctor | look_at | Choice: Specialty, Doctor | No |  | Specialty | U |
-| 9 | Names | names | Text 1000 | No | Dotcare codes of the chosen specialties or doctors. Empty = any | Cardiology; Orthopedics | U |
+| 9 | Names | names | Text 1000 | No | The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them "; ". Empty = any | Cardiology; Orthopedics | U |
 | 10 | Above target by, % | above_target_pct | Decimal, 0 or more | Only with field 8 | 0 = above the target | 30 | U |
 | 11 | Fewer patients than, % | patients_below_pct | Decimal, 1 to 100 | No | Against the same day last month | 90 | U |
 | 12 | On | on | Yes or no | Yes |  | Yes | U |
@@ -347,13 +349,13 @@ One THEN line. A rule has one or more. An alert needs only the fields 1 to 3 and
 | 3 | Kind | kind | Choice: Task, Alert | Yes | RULE-61, RULE-69 | Task | U |
 | 4 | Action type | action_type | Text 100 | Only for a task | → Action type | Increase campaign volume | U |
 | 5 | For | for_whom | Choice: The ones found, Chosen specialties, Whole account | Yes | "The ones found" needs field 8 of the rule | Chosen specialties | U |
-| 6 | Specialties | specialties | Text 1000 | Only for "Chosen specialties" | Dotcare codes | Dermatology | U |
+| 6 | Specialties | specialties | Text 1000 | Only for "Chosen specialties" | Exactly the names of the table Specialty. Between them "; " | Dermatology | U |
 | 7 | Team | team | Text 50 | Only for a task | → Team. Two teams = two lines | Networking | U |
 | 8 | Due in days | due_days | Whole number | Only for a task | 1 to 999 | 2 | U |
 | 9 | Sending | sending | Choice: With approval, Without approval | Only for a task | Fixed to "With approval" for doctor, HR and follow-up tasks, and for every action that an Admin added | Without approval | U |
 | 10 | Ended | ended | Yes or no | Yes | A removed line stays, if a task points to it | No | A |
 
-**Names in one field, PROPOSED:** the names are Dotcare codes in one text field, because the model of 17 December already links by code. The code files get them as a list. The other way is two extra link tables. Akmal decides.
+**Names in one field, PROPOSED:** one text field holds the names. The code compares them with the lines, so a code or another spelling finds nobody, and there is no error. The code files get a list. The other way is two extra link tables. Akmal decides.
 
 ### 4.3 Action type, and Team
 Two small lists that every rule chooses from. An Admin adds rows (RULE-67).
@@ -458,15 +460,16 @@ The technical names are the names in the code (`code/engine.js` and `code/rules.
 | 4 | Date | alert_on | Date | Yes |  | 8 Jan 2027 | A |
 | 5 | Level, item | level, item | Choice: Account, Department, Specialty, Doctor, Service; text 300 | Yes |  | Account, Bupa | A |
 | 6 | Basis | basis | Choice: Month to date, Forecast | Yes |  | Month to date | A |
+| 6a | What it says | event | Text 40 | Yes | Status, Few patients, Above target, or the rule ID. The code compares it, so that the same alert comes once | Status | A |
 | 7 | Status | status | Choice: Warning, Over limit, Above tolerance | Only for the account |  | Over limit | A |
 | 8 | Figure of that day, % | figure_pct | Decimal 2 | No | Account: used %. Others: % above the target today | 104.31 | A |
 | 9 | Reason | reason | Text 1,000 | Yes | For the screen. It can name a doctor | Used 104.3% of the limit | A |
-| 10 | Message | message | Text 300 | Yes | For Teams. No amounts, patient IDs or doctor names | Bupa: Over limit. Used 104.3% of the limit | A |
+| 10 | Message | message | Text 300 | Yes | For Teams. No amounts, no patient IDs | Bupa: Over limit. Used 104.3% of the limit | A |
 | 11 | Message sent on | sent_on | Date and time | No | Empty = not sent yet | 8 Jan 2027 13:00 | A |
 | 12 | Send failed | send_failed | Yes or no | Yes |  | No | A |
 | 13 | Acknowledged by, on | acknowledged_by, acknowledged_on | Text 50, date | No |  | User A | U |
 
-**System setting.** Changes. One row for each setting. The 33 first rows are in `code/first-rows.js`.
+**System setting.** Changes. One row for each setting. The 25 first rows are in `code/first-rows.js`.
 
 | No. | Field name | Technical name | Type | Required | Key or link | Example | From |
 |---|---|---|---|---|---|---|---|
@@ -528,7 +531,7 @@ And: how many lines a month, and how long one load takes.
 3. Is there one room line for each night, or one line with a quantity? Can it be half a night? Which date does it have, and is one sent for the day of discharge?
 4. Is a wrong charge or a wrong night sent as cancelled, or as a minus amount?
    And which department names does AHJ send? Is "AMBULATORY" one of them, and does it count as OPD?
-5. Which field marks a package, traction or a restrictive admission?
+5. Which field marks a package?
 
 **Do not load, because nothing uses it:** patient name, insurance card number, policy number, approval letter, statement, paid flag, warehouse. Billing group only if it marks packages.
 
@@ -555,7 +558,7 @@ And: how many lines a month, and how long one load takes.
 | CRM, Contact Center | No | No | No | Only their own sent tasks | No | No | No | Only for their own task, IDs only | Yes |
 | Networking, Medical Audit, Pharmacy, Clinical Governance, HR | No | No | No | Only their own sent tasks | No | No | No | No | Yes |
 
-Doctor names for all roles: decided by Hussain, 27 Dec. The live app shows them after Clinical Governance agrees. Diagnosis, Loads and patient list are PROPOSED.
+Doctor names for all roles: decided by Hussain, 27 Dec. Diagnosis, Loads and patient list are PROPOSED.
 
 **Health data.** A patient ID together with a diagnosis is health data. The app never holds a patient name. A message never holds a patient ID. Until the privacy owner agrees, only invented data is used.
 

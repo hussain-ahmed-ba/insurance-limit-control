@@ -49,7 +49,7 @@ const accounts = new Map([['BUPA', 'bupa'], ['BUPA ARAMCO', 'bupa']]);
 
 // 1. One line = Charge line + Visit + Doctor + Service, joined. Give all months together.
 const now  = E.prepare(lines, { codes, settings: S, accounts });                       // this month
-const past = E.prepare(lines, { codes, settings: S, accounts, anyDate: true }).lines;  // the 3 months for the weights
+const past = E.prepare(lines, { codes, settings: S, accounts, anyDate: true }).lines;  // all months, for the weights
 
 // 2. One limit group, one month
 const rule   = E.limitRule(limitRules, 'OPD', '2027-01-26');
@@ -61,11 +61,14 @@ const months  = ['2026-10', '2026-11', '2026-12'].flatMap(m => E.monthlyResult(p
 const targets = E.targets(month, E.history(months), rule, S);
 
 // 4. Before saving
+// savedRun: null when results_state is "Not yet". Otherwise the fields of Load run with these names:
+// { state: results_state, settings_version: results_version, minutes_ago: minutes since results_at }
 if (E.maySave(page, newest, savedRun) === 'Save') { /* save the rows, then write "Complete" as the last step */ }
 ```
 
 ```js
 // 5. The rules, after each load and after a change by an Admin. Only one run at a time
+// actions = the saved tasks, raised = the saved alerts of this month. How to give them back: see below
 const ctx = { rules, actions, factsFor: group => factsOf[group], settings: S, today, action_types, teams };
 const alerts  = R.alertsToRaise({ ...ctx, raised });   // raised = the alerts of this month
 const changes = R.runRules(ctx);                       // Expire, Refresh, Suggest, Send
@@ -76,9 +79,9 @@ R.problemOf(rule, { action_types, teams });            // the text of the first 
 R.checkRule(rule, ctx);  R.tasksOf(rule, ctx);  R.alertsOf(rule, ctx);   // CHECK. Saves nothing
 ```
 
-A rule is one row of Scenario rule, with its rows of Rule action in `actions`. The names are the ones of reference/DATA.md 4.1 and 4.2. `names` and `specialties` are lists: split the text field of the table.
+A rule is one row of Scenario rule, with its rows of Rule action in `actions`. The names are the ones of reference/DATA.md 4.1 and 4.2. `names` and `specialties` are lists: split the text at ";", take away the spaces around each part, and give `[]` when the field is empty. Each entry must be exactly the value that the lines have. **A code or another spelling finds nobody, and there is no error.**
 
-`test.js` shows each call with invented values. The files have no `export`: import them, then use the global names `LimitEngine` and `LimitRules`.
+`test.js` shows each call with invented values. In a page the files make the global names `LimitEngine`, `LimitRules` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
 
 **Before you call them** (do this in the one file that reads the tables):
 
@@ -86,7 +89,10 @@ A rule is one row of Scenario rule, with its rows of Rule action in `actions`. T
 - **Map the names first.** Change every department and specialty name with the table Map source values. A line with an unknown department or specialty must wait: do not give it to the calculation. The code does not check this.
 - **Words, not numbers.** Dataverse gives a Choice as a number, for example 100000001. Change it to the word in `first-rows.js`: "Cancelled", "Approved", "OPD". If you forget it, a cancelled charge counts, and there is no error.
 - **Numbers, not text.** The table System setting keeps each value as text. Change "7" to 7.
-- **The rules need `E.facts`.** A figure that you do not give is "not known", and a rule with it is never true. Prototype v3 calls `CALC.facts` with all inputs: copy that call.
+- **The rules need `E.facts`.** A figure that you do not give is "not known", and a rule with it is never true. Prototype v3 calls `CALC.facts` with all inputs: copy that call, with two changes. `same_day_patients` is `E.sameDayLastMonth(past, fullDay)`: the prototype has only an invented average there. `past_lines` are only the lines of the 3 full months, not of this month.
+- **Saved tasks, back to `runRules`.** Give each row of Action also `items`: the specialties of Action specialty when it is a list, otherwise `[item]`. Without it the second run stops with an error.
+- **Saved alerts, back to `alertsToRaise`.** Give `event` as it was saved, and `status` as a number: empty 0, Warning 1, Over limit 2, Above tolerance 3. Otherwise the same alerts come again after every load.
+- **`limit_group` is always OPD, INP or ICU** in rules, tasks and alerts, never "OPD and ER".
 - **`followUp` runs before `runRules`.** "Remind Insurance" is the exception: send it after `runRules`, only for tasks that still wait. The `month_end` is the last day of the month in which the task was suggested.
 - **First rows:** fill in account and business unit.
 
@@ -97,7 +103,7 @@ A rule is one row of Scenario rule, with its rows of Rule action in `actions`. T
 | `service_date`, `department`, `service_code`, `quantity`, `unit_price`, `net_amount`, `company_share`, `line_status`, `room_class` | Charge line. `room_class` is empty for a line that is not a room |
 | `billed` | Charge line. It must be `true` or `false`. If it is missing, the line counts |
 | `visit_id`, `patient_id`, `contractor`, `visit_type`, `main_diagnosis`, `package_code` | Visit |
-| `doctor`, `specialty` | Doctor of the charge line |
+| `doctor`, `specialty` | Doctor of the charge line: `doctor_name` and `specialty`. Two doctors with the same name: add the code to the name, or they count as one |
 | `service_name`, `category` | Service. The category "Medication" must have exactly this name |
 
 Dates are text, `2027-01-26`, in the time of Saudi Arabia. "Today" is the date of the load, never the clock of the computer. If one patient has ICU and ward lines on one date, put the room lines in the order of their time: the code takes the last one.
@@ -113,7 +119,8 @@ In prototype v3 choose **Developer**, then **How?** beside a figure. It shows th
 | Connection to Dotcare | On the server only. A key in the page would be visible in the browser. The 5 open fields are in reference/DATA.md, part 5. The first one: which field means "done and billed"? |
 | Save and replace two months | Save new lines under the new load ID. Switch to them when the load is Complete, then remove the old ones of the same months |
 | Security in Dataverse | The page must not be the only lock. A Contact Center or CRM user must not be able to read Charge line, Visit or Daily result at all. Roles: reference/DATA.md, part 7 |
-| Email and Teams | One message for each team, without amounts. One message for each run to the Insurance Teams chat, from `messageRows`: it has amounts, but no patient ID and no doctor name. A Teams message holds about 28 KB, so show at most 30 rows and "and n more in the app". Try again {1} time, then mark it |
+| Patient list for CRM and the Contact Center | PROPOSED: the server makes the list for one task, and gives only patient IDs, only to the team of this task. These teams get no right to read Visit |
+| Email and Teams | One message for each team, without amounts. One message for each run to the Insurance Teams chat, from `messageRows`: it has amounts and doctor names, but no patient ID. A Teams message holds about 28 KB, so show at most 30 rows and "and n more in the app". Try again {1} time, then mark it |
 | Background run | A page works only when somebody opens it. From phase 6 run the same files 3 times a day in the background. PROPOSED: a Power Automate flow that calls one Azure Function with these files (reference/RULES.md, part 7a). You confirm it |
 | HR review, medication share, one large service, "nobody acts" | Not now (Hussain, 28 Dec). `engine.js` can already calculate the figures |
 | Real exclusion codes | From Pharmacy and Insurance. Codes that start with DEMO are invented |
@@ -126,5 +133,5 @@ With the page way, the lines of 4 months are read at each opening. Try it first 
 
 - INP and ICU: limit, nights, forecast, status and alerts are only for the account. `rows()` gives no average and no nights for a specialty, doctor or service there, because a night belongs to the whole stay. No targets yet.
 - One account and one business unit are tested: Bupa, AHJ.
-- Decisions 34 to 38 have a proposed answer in the code. If Insurance answers differently, the code changes.
-- Tested: 180 checks here, 357 figures calculated a second time in another language, and 441 checks in the prototype. Not tested: real data, many users, speed.
+- The points of GUIDE.md, part 14, have a proposed answer in the code. If the answer is another one, the code changes.
+- Tested: 178 checks here, 357 figures calculated a second time in another language, and 440 checks in the prototype. Not tested: real data, many users, speed.

@@ -17,7 +17,7 @@ const small = { ...OPD, min_count: 1 };
   is('Expected patients', p.count, 1135); is('Allowed a day', +p.allowed_a_day.toFixed(2), 39297.62); is('Highest average per new patient', +p.highest_average.toFixed(2), 1122.79);
   p = E.project({ count: 1000, counted: 1400000 }, { new_a_day: 40, charge_a_day: 0 }, 5, OPD); is('Smallest loss', p.smallest_loss, 20000); is('No highest average when the loss is certain', p.highest_average, null);
   is('New patients needed', E.patientsNeeded(130000, 1150, 500), 200);
-  s = sum(5000, 6325000); is('Example month: average', s.average, 1265); is('Example month: excess', s.loss, 575000);
+  s = sum(5000, 6000000); is('Example month: average', s.average, 1200); is('Example month: excess', s.loss, 250000);
   s = sum(100, 120000); is('100 patients, net amount', +s.used_pct.toFixed(1), 104.3); s = sum(100, 120000 * .85); is('Same, company share', +s.used_pct.toFixed(1), 88.7);
 }
 
@@ -196,14 +196,13 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   is('Alerts: two rules say the same, one alert', al(facts(), [], [X, rule('Y', OVER, [alert(ALL)])]).length, 1);
   { const few = (id, p) => rule(id, { patients_below_pct: p }, [alert(ALL)]); is('Alerts: two rules about few patients, one alert', al(facts({ Account: account({ patients_vs_normal_pct: 80 }) }), [], [few('P', 90), few('Q', 85)]).length, 1); }
   const dz = rule('D', { look_at: 'Doctor', above_target_pct: 0 }, [alert(FOUND)]), found = al(facts(), [], [rule('S', any(0), [alert(FOUND)]), dz]);
-  is('Alerts: all found, and no amounts and no doctor name in the message', [found.map(x => x.item), found.some(x => /SAR|Dr Z/.test(x.message))], [['A', 'B', 'D', 'Dr Z'], false]);
+  is('Alerts: all found, no amounts in the message, and the doctor by name', [found.map(x => x.item), found.some(x => /SAR/.test(x.message)), found.some(x => /^Dr Z: /.test(x.message))], [['A', 'B', 'D', 'Dr Z'], false, true]);
   is('A rule that ends in an alert makes no task', R.tasksOf(AL[0], ctx([], st(3, 3))), []);
   /* The one message of a run */
   { const review = rule('E', { look_at: 'Doctor', above_target_pct: 20 }, [task('Review of requested services', FOUND, 'Medical Audit and Insurance')]), l = [X, review, dz], f = facts(), rows = R.messageRows({ alerts: al(f, [], l), changes: run(l), factsFor: () => f });
-    is('Message: three parts in their order', rows.map(x => `${x.part}: ${x.where}`), ['Alerts: Bupa, AHJ', 'Alerts: A: a doctor, see the app', 'Sent to the teams: C, D', 'Waits for your approval: B', 'Waits for your approval: A', 'Waits for your approval: A: a doctor, see the app']);
+    is('Message: three parts in their order', rows.map(x => `${x.part}: ${x.where}`), ['Alerts: Bupa, AHJ', 'Alerts: Dr Z, A', 'Sent to the teams: C, D', 'Waits for your approval: B', 'Waits for your approval: A', 'Waits for your approval: Dr Z, A']);
     is('Message: the account and a list against the limit, a specialty against its target', [0, 2, 3].map(i => [rows[i].compared_with, rows[i].compared_amount, rows[i].average, rows[i].over_under]), [['Limit', 1150, 1225, 60000], ['Limit', 1150, 1225, 60000], ['Target', 900, 1000, 1000]]);
-    is('Message: no doctor name anywhere', /Dr Z/.test(JSON.stringify(rows)), false);
-    { const all = rule('W', { look_at: 'Doctor', above_target_pct: 0 }, [alert(ALL)]), a = al(f, [], [all]), m = R.messageRows({ alerts: a, changes: [], factsFor: () => f }); is('Message: a doctor rule with an alert for the whole account shows no name. The screen does', [m.map(x => x.what), /Dr Z/.test(a[0].reason)], [['Rule W'], true]); } is('Message: nothing new, no rows', R.messageRows({ alerts: [], changes: run([X], f, saved), factsFor: () => f }), []); }
+    is('Message: nothing new, no rows', R.messageRows({ alerts: [], changes: run([X], f, saved), factsFor: () => f }), []); }
   const dr = [{ item: 'P', patients: 20, plus_minus: 5 }, { item: 'Q', patients: 20, plus_minus: 9 }, { item: 'R', patients: 9, plus_minus: 90 }, { item: 'T', patients: 20, plus_minus: -1 }]; is('What drives the gap: above target, largest first', E.drivers(dr, S).map(x => x.item), ['Q', 'P']);
 }
 

@@ -3,7 +3,7 @@
 
    - Nothing is saved or sent here. runRules, alertsToRaise, messageRows and followUp return lists. The app saves and sends them.
    - It reads the figures of facts() in engine.js. A figure that is not known (null) never makes a line true.
-   - The names are the fields of the tables Scenario rule and Rule action, docs/DATA.md, parts 4.1 and 4.2.
+   - The names are the fields of the tables Scenario rule and Rule action, reference/DATA.md, parts 4.1 and 4.2.
 
    A rule. An empty field = this line is not ticked. Every ticked line must be true.
      { rule_id, name, account, business_unit, limit_group, on: true | false,
@@ -168,8 +168,7 @@
 
   /* ---------- 5. alerts ----------
      raised = the alerts that were already saved for the same month. The same alert comes once a month, and again only when the status is worse.
-     message has no amounts, no patient IDs and no doctor names. reason is for the screen: it can hold a doctor name.
-     chat_text = the reason for the Teams chat, without a doctor name. */
+     message has no amounts and no patient IDs. A doctor shows with the name: the teams must know who it is about. */
   function alertsOf(rule, ctx) {
     const lines = rule.actions.filter(a => a.kind === 'Alert'), r = lines.length ? checkRule(rule, ctx) : { on: false }, out = [];
     if (!r.on) return out;
@@ -177,10 +176,10 @@
     for (const l of lines) if (l.for_whom === ALL) {
       const place = `${a.item}, ${GROUPS[rule.limit_group]}: `, now = rule.status_of !== 'Expected', status = now ? a.status_now : a.expected_status, figure_pct = now ? a.used_pct : a.expected_used_pct;
       if (rule.account_status) { const reason = `${now ? 'Used' : 'Expected at month end:'} ${figure_pct.toFixed(1)}% of the limit.`; add({ level: 'Account', item: a.item, event: 'Status', basis: now ? 'Month to date' : 'Forecast', status, status_name: STATUS[status], figure_pct, reason, message: `${place}${now ? '' : 'expected '}${STATUS[status]}. ${reason}` }); }
-      else { const reason = r.lines.map(x => x.says).join(' '); add({ level: 'Account', item: a.item, event: rule.look_at ? rule.rule_id : 'Few patients', reason, chat_text: rule.look_at === 'Doctor' ? rule.name : reason, message: `${place}${rule.name}.` }); }
+      else add({ level: 'Account', item: a.item, event: rule.look_at ? rule.rule_id : 'Few patients', reason: r.lines.map(x => x.says).join(' '), message: `${place}${rule.name}.` });
     } else for (const x of r.found) {
       const reason = `${pct(x.above_target_pct)} above its target today, from ${many(x.patients, 'patient')}.`;
-      add({ level: rule.look_at, item: x.item, event: 'Above target', figure_pct: x.above_target_pct, reason, message: rule.look_at === 'Doctor' ? `A doctor: ${rule.name}. See the name in the app.` : `${x.item}: ${reason}` });
+      add({ level: rule.look_at, item: x.item, event: 'Above target', figure_pct: x.above_target_pct, reason, message: `${x.item}: ${reason}` });
     }
     return out;
   }
@@ -194,21 +193,21 @@
 
   /* ---------- 6. the one message of a run, to the Insurance Teams chat ----------
      alerts = the new alerts. changes = what runRules returned. Only what is new. No rows = no message.
-     It has amounts, so only people who may see amounts are in this chat. No patient IDs. A doctor has no name here.
+     It has amounts and doctor names. No patient IDs.
      An account is compared with its limit, a specialty or a doctor with its target. A campaign list shows the figures of the account. */
   function messageRows({ alerts, changes, factsFor }) {
     const row = (part, what, x, more) => {
       const f = factsFor(x.limit_group), level = x.list ? 'Account' : x.level, d = f.stop ? null : level === 'Account' ? f.Account[0] : (level === 'Doctor' ? f.Doctors : f.Specialties).find(y => y.item === x.item);
       const compared_amount = !d ? null : level === 'Account' ? f.limit_amount : d.target_today;
       return {
-        part, what, limit_group: GROUPS[x.limit_group], where: x.level === 'Doctor' ? `${d && d.specialty ? d.specialty + ': a' : 'A'} doctor, see the app` : x.item, figures_of: level,
+        part, what, limit_group: GROUPS[x.limit_group], where: x.level === 'Doctor' && d && d.specialty ? `${x.item}, ${d.specialty}` : x.item, figures_of: level,
         count: d ? d.patients : null, charge: d ? d.counted : null, average: d ? d.counted / d.patients : null, compared_with: level === 'Account' ? 'Limit' : 'Target', compared_amount, over_under: d ? d.above_target_amount : null,
         team: '', due_on: '', rule_id: x.rule_id, ...more
       };
     };
     const task = (part, change) => changes.filter(c => c.change === change).map(({ task: t }) => row(part, t.action_type, t, { team: t.team, due_on: t.due_on }));
     return [
-      ...alerts.map(x => row('Alerts', x.status_name ? `${x.basis === 'Forecast' ? 'Expected: ' : ''}${x.status_name}, ${pct(x.figure_pct)}` : x.event === 'Above target' ? `${pct(x.figure_pct)} above target` : x.chat_text, x)),
+      ...alerts.map(x => row('Alerts', x.status_name ? `${x.basis === 'Forecast' ? 'Expected: ' : ''}${x.status_name}, ${pct(x.figure_pct)}` : x.event === 'Above target' ? `${pct(x.figure_pct)} above target` : x.reason, x)),
       ...task('Sent to the teams', 'Send'), ...task('Waits for your approval', 'Suggest')
     ];
   }

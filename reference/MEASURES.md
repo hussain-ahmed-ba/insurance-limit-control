@@ -158,7 +158,7 @@ One card for each figure. The prototype shows the same cards: choose "Developer"
 #### Loss to date
 - **Tells you:** The part that Bupa does not pay
 - **Equation:** Counted charge − limit total, when it is above 0
-- **Example:** 5,000 patients, 6,325,000: 6,325,000 − 5,750,000 = 575,000
+- **Example:** 5,000 patients, 6,000,000: 6,000,000 − 5,750,000 = 250,000
 - **Data:** Counted charge, limit total
 - **When:** After each load
 - **Special cases:** It starts at 100%, not at 120%. Months are not added together: a good month does not pay for a bad one
@@ -663,7 +663,7 @@ The code can calculate these figures. No rule uses them now (Hussain, 28 Dec: th
 - **Example:** Warning on day 12, Over limit on day 20: 2 alerts. Back to Warning on day 23: no new alert
 - **Data:** Status, expected status, target today, scenario rules with an alert line, alerts of this month
 - **When:** After each load
-- **Special cases:** Each level once a month. OPD and ER, INP and ICU have their own rules and their own alerts. INP and ICU: the account only. A specialty or doctor needs {10} patients or more. The message shows amounts, but no patient IDs and no doctor names
+- **Special cases:** Each level once a month. OPD and ER, INP and ICU have their own rules and their own alerts. INP and ICU: the account only. A specialty or doctor needs {10} patients or more. The message shows amounts, and doctor names, but no patient IDs
 - **Today:** Changed: a scenario rule raises the alert. Before, it was a subscription
 - **Screen:** Alerts
 - **Saved in:** Alert, with the figure and the reason of that day

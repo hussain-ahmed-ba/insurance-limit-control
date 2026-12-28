@@ -4,7 +4,7 @@
    - No screen parts, no connection, nothing is saved here. Figures go in, results come out.
    - No limit, percentage or number of days is written here. They come from the limit rule and from Settings.
    - Dates are text, "2027-01-26", in the time of Saudi Arabia. Text dates can be compared with < and >.
-   - The name after "Card:" is the card in docs/MEASURES.md.
+   - The name after "Card:" is the card in reference/MEASURES.md.
 
    The order of a load: applyLoad, prepare, totals and rows, forecast, monthlyResult, targets, then rules.js. */
 (function (root, make) {
@@ -48,7 +48,7 @@
     return { state: 'Complete', reason: '', lines: saved.filter(l => !load.months.includes(monthOf(l.service_date))).concat(load.lines) };
   }
 
-  /* May this page save results, alerts and tasks now?
+  /* May this page save the results now?
      page = { load_id, settings_version } of the open page. now = the newest ones, read again just before saving.
      run.settings_version = the version of the saved results. An Admin changed a limit, a code or a rule later: save again.
      run = the saved row for this load, if there is one. */

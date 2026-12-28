@@ -26,7 +26,8 @@ WHEN a planned load is due ({3} times a day), or an Admin starts one
   ELSE IF the load is empty, or the patients or the charge of this
      month fall more than {20%} against the old lines of this month
     DO keep the old lines. Save the load as On hold
-    IF an Admin accepts it, with a note
+    IF an Admin accepts the fall, with a note (an empty load
+       cannot be accepted, only loaded again)
       DO go on
     ELSE
       END On hold
@@ -220,9 +221,10 @@ ELSE
     DO go on
   DO write "Complete" last. If the page closes before it, the next user
      starts again after 10 minutes
-GO TO PART J, then ACTION-FLOW.md, Part 2
+END Saved. The background run makes alerts and tasks: PART J
 
-PART J: ALERTS
+PART J: ALERTS (from phase 6, only the background run)
+It runs also when a page saved the results of this load already.
 REPEAT for each alert line of each rule that is on and true
    (ACTION-FLOW.md, Part 2)
   IF the alert is about the account
@@ -238,7 +240,7 @@ REPEAT for each alert line of each rule that is on and true
 GO TO ACTION-FLOW.md, Part 4. After the tasks:
 IF there is a new alert, a sent task or a task that waits
   SEND one message to the Insurance Teams chat (ACTION-FLOW.md, Part 6).
-     It shows amounts, but no patient IDs and no doctor names
+     It shows amounts, and doctor names, but no patient IDs
     ON FAIL
       RETRY {1} time. Then mark it "Send failed"
 ELSE

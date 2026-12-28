@@ -1,8 +1,10 @@
 # Insurance Limit Control
 
-For Akmal. **DRAFT**, 28 December 2026. All data in this folder is invented.
+For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
-**Version 2.** Changed since version 1: corrections in `code/rules.js` and in the rule form of the prototype, after a review. The most important one: no doctor name can appear in the Teams message.
+**Version 2.** Changed since version 1: corrections in `code/rules.js` and in the rule form of the prototype, after a review. The most important one: a ticked line without a number can no longer be saved.
+
+**Version 3.** Changed since version 2: [code/README.md](code/README.md) says how to give saved tasks and alerts back to the code, and the tables have the fields for it. The guide is clearer about who makes the tasks: only the background run. The Teams message shows the name of a doctor.
 
 This is a change to the app that you already built. Here is what changes, why, and the code that is ready.
 
@@ -37,6 +39,6 @@ This is a change to the app that you already built. Here is what changes, why, a
 
 ## Please keep
 
-- No real patient, staff or insurer data in this repository. No keys and no passwords.
+- No real patient or staff data in this repository. No keys and no passwords.
 - Test environment first. Nothing goes live before Hussain and Insurance say yes.
 - Is something unclear, or do two files differ? Ask Hussain. Do not guess.
