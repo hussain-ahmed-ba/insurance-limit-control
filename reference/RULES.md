@@ -384,7 +384,7 @@ erDiagram
 | Status of | Now, Expected | With Account status | Now |
 | Look at | Specialty, Doctor | No | Specialty |
 | Names | The names that the lines use. Empty = any | No | Cardiology; Orthopedics |
-| Above target by % | Number, 0 or more | With Look at | 30 |
+| Above target by % | Number, 0 to 1,000 | With Look at | 30 |
 | Patients below % | Number, 1 to 100 | No | – |
 | On | Yes or no | Yes | Yes |
 

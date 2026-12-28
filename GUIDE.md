@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 3. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 4. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -227,6 +227,7 @@ Detail: `reference/RULES.md` (the whole solution with 37 scenarios), `reference/
 |---|---|
 | `code/engine.js` | All calculations. No screen, no connection, no fixed limit |
 | `code/rules.js` | The rules, the check of the form, the message, reminders, moves of a task |
+| `code/checks.js` | The input checks of all forms: what a user may save. The list is in part 15 |
 | `code/first-rows.js` | First values: 25 settings, limit rules, action types, teams, example rules |
 | `code/tables.csv` | Every table and field |
 | `code/test.js` | The test. Run `node code/test.js`. All checks must be right |
@@ -284,7 +285,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 22 | Reminder and escalation | Does not exist. | A reminder goes 1 day before the due date. 2 days after it, the manager is told. | rules.js: followUp | 7 |
 | 23 | Did the action work? | Average before and after are shown, but nobody decides. | 7 days after Done, the app compares the expected month-end average before and after: Improved or No improvement. When the month has ended, it uses the final average. | engine.js: expectedAverage, resultOf | 7 |
 | 24 | Doctor review status of a patient | Does not exist. | A read-only column with the status from the doctor system. It stays off until Insurance gives the amount. | – | 8 |
-| 25 | INP and ICU limits for now | An older limit a night. | INP 5,000 and ICU 6,200 a night, for now. | – | 2 |
+| 25 | INP and ICU limits for now | An older limit a night. | INP 5,000 and ICU 6,200 a night, for now. | checks.js: problemOfLimitRule, limitRuleRows | 2 |
 | 28 | Three data flows, from Dotcare | A Dataflow brings the figures from SQL, once a day. | The app keeps its own charge lines, and the page calculates everything from them. Flow 1 loads 3 months of history once. Flow 2 loads this month and last month, 3 times a day. Flow 3 moves the 3 months on day 1 of each month. | engine.js: applyLoad, prepare | 1 |
 | 29 | Checks of a load | A wrong load is visible to everybody at once. | When the patients or the charge of the month fall more than 20%, the load waits. An Admin accepts it with a note, or loads again. Until then the old figures stay. | engine.js: applyLoad | 1 |
 | 30 | Late and cancelled charges: a load replaces the months | Nobody sees when an old day changes. | Dotcare sends no line ID. So each load gets all charges of this month and last month again, and replaces them. Late, changed and cancelled charges are right without extra work. A late charge goes to the month of its service date. Past days stay as they were shown. | engine.js: applyLoad, prepare | 1 |
@@ -346,3 +347,78 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | How long lines with patient ID are kept | No real data before the privacy owner answers |
 
 **Not now:** AI, targets for INP and ICU, the dashboard, other insurers, Arabic, and four rules: medication share, one large service, a doctor three months in a row, "at risk and nobody acts". The code can already calculate their figures.
+
+## 15. Input checks: the acceptance list
+
+**Business.** A wrong input must be stopped before it is saved, with a sentence that says what to do.
+
+**Technical.** Call the same check in the page, and again on the server before you save. A page alone is not a lock. Each check returns the text for the user, or an empty text when all is fine. `code/test.js` tests each limit just below, exactly on, and just above.
+
+**How to test a row:** *Given* an Admin has the form open, *when* they save the value of "Refused", *then* nothing is saved and the message shows. *When* they save the value of "Accepted", *then* it is saved, and the change is in the Activity log.
+
+**Limit rules** (`problemOfLimitRule`, `limitRuleRows`). Example: today is 27 January 2027.
+
+| Field | Rule | Refused | Accepted | Message |
+|---|---|---|---|---|
+| Limit | Above 0 | 0 | 0.01 | Limit must be above 0. |
+| Warning from | Whole, 1 to 100% | 101 | 100 | Warning from: write a whole number from 1 to 100. |
+| Over limit from | Whole, above Warning, up to 200% | 90 with Warning 90 | 100 | Over limit must be higher than Warning. |
+| Above tolerance from | Whole, above Over limit, up to 300%. Empty = no such status | 100 with Over limit 100 | 120 | Above tolerance must be higher than Over limit. |
+| Patients or nights needed | Whole, 1 or more | 50.5 | 50 | Patients or nights needed: write a whole number, 1 or more. |
+| Busy day above | Whole, 101 to 1,000% | 100 | 101 | Busy day above: write a whole number from 101 to 1,000. |
+| Valid from, new rule | Not in a closed month | 31 Dec 2026 | 1 Jan 2027, when no rule covers it | This month is closed. A rule starts on 1 Jan 2027 or later. |
+| Dates | Two rules of one group never cover the same day | Starts 31 Jan, the other ends 31 Jan | Starts 1 Feb | LR-04 already covers these dates. Set its Valid to first. |
+| Valid to | Not before Valid from. For a running rule: yesterday or later | 25 Jan | 26 Jan | Past days keep their limit. Valid to is yesterday or later. |
+| **A number of a running rule** | It needs a date, today or later. The old rule ends the day before, and a new rule starts | No date, or 26 Jan | 27 Jan | This rule is running. From which date does the change count? |
+| A rule that has ended | Cannot change | Any change | – | This rule has ended. Its days keep their limit. Add a new rule. |
+
+**Scenario rules** (`problemOf` in `rules.js`, `savedByOther`)
+
+| Field | Rule | Refused | Accepted | Message |
+|---|---|---|---|---|
+| Name | Not empty, and not the name of another rule. Spaces and capital letters make no difference | " over limit:  MOVE campaigns" | "Over limit: campaigns in Ramadan" | SR-01 has this name already. |
+| WHEN | At least one ticked line, and no ticked line without a number | The 90 is deleted | 90 | Few patients needs a percent from 1 to 100. |
+| Above target by | 0 to 1,000% | 1,001 | 1,000 | Write how far above the target, from 0 to 1,000. |
+| THEN | At least one line. Each task has an action, a team and days | No team | Networking | Choose a team for "Increase campaign volume". |
+| Due in | Whole, 1 to 999 days | 1.5 | 2 | "Due in" must be a whole number of days, from 1 to 999. |
+| The same line twice | Same action, team and "For" | Twice Networking | Networking and CRM | "Increase campaign volume" for Networking is there twice. Use one line. |
+| **Two Admins** | The second save is stopped. Read `changed_at` again just before you save | Admin B saved in between | Nobody did | Admin B saved this in the meantime. Cancel, and open it again. |
+
+**Actions, teams and exclusion codes** (`problemOfAction`, `problemOfTeam`, `problemOfExclusion`, `mayApprove`)
+
+| Field | Rule | Refused | Accepted | Message |
+|---|---|---|---|---|
+| Name of an action | 5 letters or more, and not there yet. Spaces and capital letters make no difference | "Review  specialty CHARGE" | "Call the patients" | This action is already there. |
+| Name of a team | 2 letters or more, no comma, not there yet | "crm" | "Home Care" | This team is already there. |
+| Address of a team | An email address, or a link that starts with https:// | "Teams chat" | team@example.test | Write an email address, or a link that starts with https://. |
+| Manager of a team | Not empty | (empty) | Home Care manager | Write who is told when a task is late. |
+| Exclusion code | Known in Dotcare, with a category, and not twice for one group and the same days | Unknown code | Known code | DEMO-X99 is not found in Dotcare. |
+| First day of a code | Today or later. Chemotherapy: day 1 of this month | Yesterday | Today | This code cannot start in the past. Closed days keep their result. |
+| Approve a code | Another Admin, never the one who added it | The same person | Another Admin | Another Admin must approve this code. |
+
+**Tasks** (`problemOfDue`, `mayMove` in `rules.js`)
+
+| Field | Rule | Refused | Accepted | Message |
+|---|---|---|---|---|
+| Due date | Today or later | Yesterday | Today | The due date cannot be in the past. |
+| The same task | Not twice for one item and team, while the first one waits, is open, or waits for its result check | A second one | After its result | ... is already open or waits, for approval or for its result check. |
+| Note | Needed for Reject, Cancel and Not feasible | Only spaces | A sentence | Write a note. |
+
+**System settings** (`problemOfSetting`)
+
+| Settings | Rule |
+|---|---|
+| Load on hold when the month falls more than; more campaigns below | 1 to 100% |
+| Usually above the specialty | 1 to 1,000% |
+| Reminders, escalation, pause, show again, result check | Whole, 1 to 31 days |
+| Days of the pace, first days of the month | Whole, 1 to 28 days |
+| Warn before a limit rule ends | Whole, 1 to 90 days |
+| Months for the weights | Whole, 1 to 12 |
+| Data is late after | Whole, 1 to 24 hours |
+| Try again: load, message | Whole, 1 to 5 times |
+| Top number | Whole, 1 to 50 rows |
+| Patients needed; CHECK warns above | Whole, 1 or more |
+| Prices and reference amounts | Above 0. Only the patient review amount can be empty (= off) |
+| Load times | Hours like 06:00, each once, the earliest first |
+
+The **values** are in Settings. Only these **ranges** are fixed in the code, because outside of them a value can never be right.

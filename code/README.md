@@ -10,9 +10,11 @@ Version 3, 28 Dec 2026 (the simple rule form). **DRAFT.** For Akmal. Tested with
 |---|---|---|
 | `engine.js` | All calculations. No screen, no connection | Use it as it is |
 | `rules.js` | WHEN this is true, THEN make these tasks or alerts. CHECK of the form, the one message, reminders and state moves | Use it as it is, from phase 6 |
+| `checks.js` | The input checks of all forms: limit rules, settings, exclusion codes, actions, teams, due dates, two people at once | Use it in the page, and again on the server before saving. The list is in GUIDE.md, part 15 |
 | `first-rows.js` | First rows: 25 settings, 3 limit rules, 11 action types, 10 teams, 14 **example** scenario rules (SR-14 is off). The rules are not approved: Insurance changes them first | Load them once into the tables. After that the tables are used, not this file |
 | `tables.csv` | Every table and field | Create the tables from it. The details are in reference/DATA.md |
 | `test.js` | The test. Run `node code/test.js` | Run it after every change. It must say that all checks are right |
+| `test-scenarios.js` | The 29 scenarios of reference/RULES.md that a program can test. Run `node code/test-scenarios.js` | Run it when the rules are built |
 | `test-lines.csv`, `test-expected.csv` | Small test set: 3 months of history and 2 loads, and the right figures after each | Load them into your test tables. Your screens must show the same figures |
 
 Do not change a calculation in `engine.js` alone. Tell Hussain first. Then change the card in reference/MEASURES.md, the code and the test together, and run `node code/test.js`.
@@ -74,14 +76,14 @@ const alerts  = R.alertsToRaise({ ...ctx, raised });   // raised = the alerts of
 const changes = R.runRules(ctx);                       // Expire, Refresh, Suggest, Send
 const rows    = R.messageRows({ alerts, changes, factsFor: ctx.factsFor });   // the one Teams message. No rows = no message
 
-// 6. The form
-R.problemOf(rule, { action_types, teams });            // the text of the first problem, or ''
+// 6. The form. rules = all saved rules, so that two rules never have the same name
+R.problemOf(rule, { action_types, teams, rules });     // the text of the first problem, or ''
 R.checkRule(rule, ctx);  R.tasksOf(rule, ctx);  R.alertsOf(rule, ctx);   // CHECK. Saves nothing
 ```
 
 A rule is one row of Scenario rule, with its rows of Rule action in `actions`. The names are the ones of reference/DATA.md 4.1 and 4.2. `names` and `specialties` are lists: split the text at ";", take away the spaces around each part, and give `[]` when the field is empty. Each entry must be exactly the value that the lines have. **A code or another spelling finds nobody, and there is no error.**
 
-`test.js` shows each call with invented values. In a page the files make the global names `LimitEngine`, `LimitRules` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
+`test.js` shows each call with invented values. In a page the files make the global names `LimitEngine`, `LimitRules`, `LimitChecks` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
 
 **Before you call them** (do this in the one file that reads the tables):
 
@@ -134,4 +136,4 @@ With the page way, the lines of 4 months are read at each opening. Try it first 
 - INP and ICU: limit, nights, forecast, status and alerts are only for the account. `rows()` gives no average and no nights for a specialty, doctor or service there, because a night belongs to the whole stay. No targets yet.
 - One account and one business unit are tested: Bupa, AHJ.
 - The points of GUIDE.md, part 14, have a proposed answer in the code. If the answer is another one, the code changes.
-- Tested: 178 checks here, 357 figures calculated a second time in another language, and 440 checks in the prototype. Not tested: real data, many users, speed.
+- Tested: 205 checks here, 357 figures calculated a second time in another language, and 450 checks in the prototype. Not tested: real data, many users, speed.

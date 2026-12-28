@@ -334,7 +334,7 @@ One rule: WHEN this is true, THEN make these tasks and alerts (RULE-23, 59 to 63
 | 7 | Now or expected | status_of | Choice: Now, Expected | Yes | First value Now. Only used with field 6 | Now | U |
 | 8 | Specialty or doctor | look_at | Choice: Specialty, Doctor | No |  | Specialty | U |
 | 9 | Names | names | Text 1000 | No | The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them "; ". Empty = any | Cardiology; Orthopedics | U |
-| 10 | Above target by, % | above_target_pct | Decimal, 0 or more | Only with field 8 | 0 = above the target | 30 | U |
+| 10 | Above target by, % | above_target_pct | Decimal, 0 to 1,000 | Only with field 8 | 0 = above the target | 30 | U |
 | 11 | Fewer patients than, % | patients_below_pct | Decimal, 1 to 100 | No | Against the same day last month | 90 | U |
 | 12 | On | on | Yes or no | Yes |  | Yes | U |
 | 13 | Changed by, changed at | changed_by, changed_at | Text, date and time | Yes | The later save of two people is stopped | Admin A, 27 Jan 2027 13:00 | A |

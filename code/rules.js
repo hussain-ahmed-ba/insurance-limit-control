@@ -213,13 +213,16 @@
   }
 
   /* ---------- 7. the form: the first problem, or nothing. The page and the server use the same check ---------- */
-  function problemOf(rule, { action_types: types, teams }) {
+  const plainName = t => (t || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  /* rules = all saved rules: two rules cannot have the same name */
+  function problemOf(rule, { action_types: types, teams, rules = [] }) {
     const whole = v => v > 0 && v % 1 === 0 && v < 1000, seen = new Set();      /* the field holds 3 digits */
-    if (!(rule.name || '').trim()) return 'Write a name.';
+    if (!plainName(rule.name)) return 'Write a name.';
+    { const x = rules.find(x => x.rule_id !== rule.rule_id && plainName(x.name) === plainName(rule.name)); if (x) return `${x.rule_id} has this name already.`; }
     if (!rule.account_status && !rule.look_at && !rule.patients_below_pct && rule.patients_below_pct !== 0) return 'Tick at least one line in WHEN.';
     if (rule.account_status && !STATUS.slice(1).includes(rule.account_status)) return 'Choose the status of the account.';
     if (rule.limit_group !== 'OPD' && (rule.look_at || rule.patients_below_pct)) return 'INP and ICU have no targets yet. Use only the account line.';
-    if (rule.look_at && (empty(rule.above_target_pct) || !(rule.above_target_pct >= 0))) return 'Write how far above the target, 0 or more.';
+    if (rule.look_at && (empty(rule.above_target_pct) || !(rule.above_target_pct >= 0 && rule.above_target_pct <= 1000))) return 'Write how far above the target, from 0 to 1,000.';
     if (!empty(rule.patients_below_pct) && !(rule.patients_below_pct >= 1 && rule.patients_below_pct <= 100)) return 'Few patients needs a percent from 1 to 100.';
     if (!rule.actions.length) return 'Add at least one action or alert.';
     for (const a of rule.actions) {

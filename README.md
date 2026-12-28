@@ -2,9 +2,11 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
-**Version 2.** Changed since version 1: corrections in `code/rules.js` and in the rule form of the prototype, after a review. The most important one: a ticked line without a number can no longer be saved.
+**Version 4.** New: [`code/checks.js`](code/checks.js) with all input checks, and the acceptance list in part 15 of the guide. A changed limit of a running rule now starts a new rule from a date, so past days never change. Also new: [the faults of today's app](reference/FAULTS-TODAY.md), and a test of 29 rule scenarios.
 
 **Version 3.** Changed since version 2: [code/README.md](code/README.md) says how to give saved tasks and alerts back to the code, and the tables have the fields for it. The guide is clearer about who makes the tasks: only the background run. The Teams message shows the name of a doctor.
+
+**Version 2.** Changed since version 1: corrections in `code/rules.js` and in the rule form of the prototype, after a review. The most important one: a ticked line without a number can no longer be saved.
 
 This is a change to the app that you already built. Here is what changes, why, and the code that is ready.
 
@@ -35,6 +37,7 @@ This is a change to the app that you already built. Here is what changes, why, a
 | [DATA.md](reference/DATA.md) | create a table or a role |
 | [RULES.md](reference/RULES.md) | build the scenario rules |
 | [ACTION-FLOW.md](reference/ACTION-FLOW.md) | build the tasks, the messages and the reminders |
+| [FAULTS-TODAY.md](reference/FAULTS-TODAY.md) | want to know what is wrong in the app of today, and the likely cause |
 | [BUSINESS-RULES.md](reference/BUSINESS-RULES.md) | see a number like RULE-49 and want to read it |
 
 ## Please keep

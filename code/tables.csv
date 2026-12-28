@@ -128,7 +128,7 @@ Scenario rule,New,"Status of the account, or worse",account_status,"Choice: Warn
 Scenario rule,New,Now or expected,status_of,"Choice: Now, Expected",Yes,First value Now. Only used with field 6,User,Now
 Scenario rule,New,Specialty or doctor,look_at,"Choice: Specialty, Doctor",No,,User,Specialty
 Scenario rule,New,Names,names,Text 1000,No,"The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them ""; "". Empty = any",User,Cardiology; Orthopedics
-Scenario rule,New,"Above target by, %",above_target_pct,"Decimal, 0 or more",Only with field 8,0 = above the target,User,30
+Scenario rule,New,"Above target by, %",above_target_pct,"Decimal, 0 to 1,000",Only with field 8,0 = above the target,User,30
 Scenario rule,New,"Fewer patients than, %",patients_below_pct,"Decimal, 1 to 100",No,Against the same day last month,User,90
 Scenario rule,New,On,on,Yes or no,Yes,,User,Yes
 Scenario rule,New,Changed by,changed_by,"Text, date and time",Yes,The later save of two people is stopped,App,

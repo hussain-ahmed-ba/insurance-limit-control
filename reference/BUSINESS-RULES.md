@@ -288,8 +288,11 @@ The full pseudocode is in ACTION-FLOW.md. In short:
 - Cancel: nothing is kept. Leaving the page by the menu: the open form is still there.
 - An action or team with a name that exists already: cannot be saved. A team without an address: cannot be saved.
 - CHECK finds more than {20} tasks: a warning to narrow it.
-- Someone else saved the rule in the meantime: the later save is stopped and the change is shown. Not in the prototype.
+- Another rule has the same name: cannot be saved. Spaces and capital letters make no difference.
+- Someone else saved the rule in the meantime: the later save is stopped, and the form says who saved it.
 - Insurance and Management can read the rules. Only an Admin can change them.
+
+**J5a. Change a limit rule.** A number of a running rule needs a date, today or later. The old rule ends the day before, and a new rule starts, so past days keep their limit. DECIDED. A rule never starts in a closed month. DECIDED. Day 1 of this month is possible when no rule covers the days. PROPOSED
 
 **J6. Change the amount that counts.** An Admin changes it in System settings. The app calculates the month, the targets and the history again from the lines. Past days that were saved keep their figure and the name of the amount that counted then.
 

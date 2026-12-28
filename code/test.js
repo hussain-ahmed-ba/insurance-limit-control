@@ -2,7 +2,7 @@
    1. The numbers that must match (from the business). 2. The small test set, load by load, with counts made by hand.
    3. Limits: before, on and after. 4. The rules. Invented data only. */
 'use strict';
-const fs = require('fs'), path = require('path'), E = require('./engine.js'), R = require('./rules.js'), F = require('./first-rows.js');
+const fs = require('fs'), path = require('path'), E = require('./engine.js'), R = require('./rules.js'), F = require('./first-rows.js'), C = require('./checks.js');
 let ok = 0; const bad = [], list = [];
 const near = (a, b) => typeof b === 'number' && typeof a === 'number' ? Math.abs(a - b) < .005 : JSON.stringify(a) === JSON.stringify(b);
 const is = (name, got, want) => { list.push([name, want, got]); near(got, want) ? ok++ : bad.push(`${name}: expected ${JSON.stringify(want)}, got ${JSON.stringify(got)}`); };
@@ -175,8 +175,8 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   /* The form */
   const bad = (when, actions = [alert(ALL)], more) => R.problemOf(rule('X', when, actions, more), T).split('.')[0];
   is('Form: what cannot be saved', [bad({}), bad(OVER, []), bad(any('')), bad({ patients_below_pct: 101 }), bad(OVER, [alert(FOUND)]), bad(any(5), undefined, { limit_group: 'INP' }), bad(OVER, [task(MORE, ['C'])], { limit_group: 'ICU' }), bad(OVER, [task(MORE, [])]), bad(OVER, [task(MORE, ALL)]), bad(OVER, [task(MORE, ['C']), task(MORE, ['D'])]), bad(OVER, [{ ...task('Other', ALL), due_days: 1.5 }]), bad(OVER, undefined, { name: ' ' })],
-    ['Tick at least one line in WHEN', 'Add at least one action or alert', 'Write how far above the target, 0 or more', 'Few patients needs a percent from 1 to 100', 'The alert is for the ones found', 'INP and ICU have no targets yet', `"${MORE}" is not for ICU`, `Choose the specialties for "${MORE}"`, `"${MORE}" cannot be for the whole account`, `"${MORE}" for Networking is there twice`, '"Due in" must be a whole number of days, from 1 to 999', 'Write a name']);
-  is('Form: empty numbers from a table (null), an unknown status, too many days', [bad({ ...OVER, patients_below_pct: null, above_target_pct: null }), bad(any(null)), bad({ account_status: 'Above Tolerance' }), bad(OVER, [{ ...task('Other', ALL), due_days: 1000 }])], ['', 'Write how far above the target, 0 or more', 'Choose the status of the account', '"Due in" must be a whole number of days, from 1 to 999']);
+    ['Tick at least one line in WHEN', 'Add at least one action or alert', 'Write how far above the target, from 0 to 1,000', 'Few patients needs a percent from 1 to 100', 'The alert is for the ones found', 'INP and ICU have no targets yet', `"${MORE}" is not for ICU`, `Choose the specialties for "${MORE}"`, `"${MORE}" cannot be for the whole account`, `"${MORE}" for Networking is there twice`, '"Due in" must be a whole number of days, from 1 to 999', 'Write a name']);
+  is('Form: empty numbers from a table (null), an unknown status, too many days', [bad({ ...OVER, patients_below_pct: null, above_target_pct: null }), bad(any(null)), bad({ account_status: 'Above Tolerance' }), bad(OVER, [{ ...task('Other', ALL), due_days: 1000 }])], ['', 'Write how far above the target, from 0 to 1,000', 'Choose the status of the account', '"Due in" must be a whole number of days, from 1 to 999']);
   is('Form: every example rule can be saved', F.scenario_rules.map(r => R.problemOf(r, T)).filter(Boolean), []);
   const o = { state: 'Open', due_on: '2027-01-29', measured_by: 'Account' }, f = (x, d) => R.followUp(x, d, S, '2027-01-31');
   is('Follow-up: 2 days before, 1 day before, on the day, 2 days after', ['2027-01-27', '2027-01-28', '2027-01-29', '2027-01-31'].map(d => f(d > '2027-01-28' ? { ...o, reminder_on: '2027-01-28' } : o, d)), [[], ['Remind the team'], [], ['Escalate']]);
@@ -204,6 +204,46 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
     is('Message: the account and a list against the limit, a specialty against its target', [0, 2, 3].map(i => [rows[i].compared_with, rows[i].compared_amount, rows[i].average, rows[i].over_under]), [['Limit', 1150, 1225, 60000], ['Limit', 1150, 1225, 60000], ['Target', 900, 1000, 1000]]);
     is('Message: nothing new, no rows', R.messageRows({ alerts: [], changes: run([X], f, saved), factsFor: () => f }), []); }
   const dr = [{ item: 'P', patients: 20, plus_minus: 5 }, { item: 'Q', patients: 20, plus_minus: 9 }, { item: 'R', patients: 9, plus_minus: 90 }, { item: 'T', patients: 20, plus_minus: -1 }]; is('What drives the gap: above target, largest first', E.drivers(dr, S).map(x => x.item), ['Q', 'P']);
+}
+
+/* ---------- 5. The input checks: just below, on, and just above each limit ---------- */
+{
+  const fine = l => l.map(x => x === ''), set = (key, l) => fine(l.map(v => C.problemOfSetting(key, v, key)));
+  is('Settings: every first value is fine', F.settings.filter(x => C.problemOfSetting(x[0], x[3], x[1])).map(x => x[0]), []);
+  is('Settings: 1 to 28 days, whole', set('pace_days', [0, 1, 28, 29, 2.5, '', 'x']), [false, true, true, false, false, false, false]);
+  is('Settings: 1 to 100 percent', set('on_hold_fall', [0.9, 1, 12.5, 100, 100.1]), [false, true, true, true, false]);
+  is('Settings: 1 to 31 days, 1 to 24 hours, 1 to 90 days, 1 to 5 times, 1 to 50 rows, 1 to 12 months', ['remind_days_before', 'late_after_hours', 'rule_end_warning', 'retry_load', 'top_number', 'history_months'].map((k, i) => set(k, [0, 1, [31, 24, 90, 5, 50, 12][i], [32, 25, 91, 6, 51, 13][i]])), Array(6).fill([false, true, true, false]));
+  is('Settings: patients are whole, without a maximum', set('min_patients_row', [0, 1, 50.5, 9999]), [false, true, false, true]);
+  is('Settings: an amount is above 0. Only the review amount can be empty', [set('medication_price', [0, 0.01, 500, '']), set('patient_review_amount', ['', 0, 3000])], [[false, true, true, false], [true, false, true]]);
+  is('Settings: load times', set('load_times', ['06:00, 12:00', '6:00', '24:00', '12:00, 06:00', '06:00, 06:00']), [true, false, false, false, false]);
+  /* Limit rules. Today is 27 January */
+  const today = '2027-01-27', L = (more = {}) => ({ rule_id: 'LR-04', ...F.limit_rules[0], ...more }), old = L(), lr = (r, o = {}) => C.problemOfLimitRule(r, { rules: [old], today, ...o }), add = (more, rules = []) => lr(L({ rule_id: '', ...more }), { rules });
+  is('Limit rule: Warning 1 to 100, Over limit to 200, Above tolerance to 300, busy day 101 to 1,000', [[0, 100], [101, 110], [100, 200], [100, 201]].map(([warning_from, over_from]) => add({ warning_from, over_from, tolerance_from: 300 }) === '').concat([300, 301, 100, ''].map(tolerance_from => add({ tolerance_from }) === ''), [100, 101, 1000, 1001].map(busy_day_above => add({ busy_day_above }) === '')), [false, false, true, false, true, false, false, true, false, true, true, false]);
+  is('Limit rule: a closed month is refused, day 1 of this month is fine when no rule covers it', ['2026-12-31', '2027-01-01', '2027-02-01'].map(valid_from => add({ valid_from }) === ''), [false, true, true]);
+  is('Limit rule: two rules for one day, also on the last day', ['2027-01-31', '2027-02-01'].map(valid_from => add({ valid_from }, [L({ valid_to: '2027-01-31' })]) === ''), [false, true]);
+  is('Running rule: a new number needs a date, today or later', ['', '2027-01-26', '2027-01-27', '2027-02-01'].map(from => lr(L({ limit_amount: 1200 }), { old, from }) === ''), [false, false, true, true]);
+  is('Running rule: 1150.00 is no change. Its first day and its group stay', [lr(L({ limit_amount: '1150.00' }), { old }) === '', lr(L({ valid_from: '2027-01-02' }), { old }) === '', lr(L({ limit_group: 'INP' }), { old }) === ''], [true, false, false]);
+  is('Running rule: it can end yesterday, not earlier', ['2027-01-25', '2027-01-26'].map(valid_to => lr(L({ valid_to }), { old }) === ''), [false, true]);
+  is('A rule that ended cannot change. A rule that has not started can', [[L({ valid_to: '2027-01-26' })], [L({ valid_from: '2027-02-01' })]].map(([o]) => lr({ ...o, limit_amount: 1200 }, { old: o, rules: [o] }) === ''), [false, true]);
+  { const w = C.limitRuleRows(L({ limit_amount: 1200 }), { today, old, from: '2027-02-01' }), rules = [w.change, { ...w.add, rule_id: 'LR-08' }], on = d => E.limitRule(rules, 'OPD', d).limit_amount;
+    is('Running rule: the old one ends the day before, past days keep their limit', [w.change.valid_to, w.change.limit_amount, w.add.valid_from, on('2027-01-26'), on('2027-01-31'), on('2027-02-01')], ['2027-01-31', 1150, '2027-02-01', 1150, 1150, 1200]); }
+  is('Only a new last day: the same rule, no second one', Object.keys(C.limitRuleRows(L({ valid_to: '2027-02-05' }), { today, old })), ['change']);
+  /* Exclusion codes */
+  const known = c => /^DEMO/.test(c), codes = [{ exclusion_id: 'EX-1', code: 'DEMO-1', limit_group: 'INP', category: 'MRI', valid_from: '2027-01-01', valid_to: '', state: 'Approved', added_by: 'A' }], ex = more => C.problemOfExclusion({ code: 'DEMO-2', limit_group: 'INP', category: 'MRI', valid_from: today, valid_to: '', ...more }, { codes, known, today }) === '';
+  is('Exclusion: unknown, no category, yesterday, today, end before start', [ex({ code: 'X' }), ex({ category: '' }), ex({ valid_from: '2027-01-26' }), ex({}), ex({ valid_to: '2027-01-26' })], [false, false, false, true, false]);
+  is('Exclusion: chemotherapy starts on day 1 of the month', [today, '2027-01-01'].map(valid_from => ex({ category: 'Chemotherapy', limit_group: 'OPD', valid_from })), [false, true]);
+  is('Exclusion: the same code twice, in another group, after a rejection', [ex({ code: 'DEMO-1' }), ex({ code: 'DEMO-1', limit_group: 'OPD' }), C.problemOfExclusion({ ...codes[0], valid_from: today }, { codes: [{ ...codes[0], state: 'Rejected' }], known, today }) === ''], [false, true, true]);
+  is('Exclusion: only another person approves', ['A', 'B'].map(u => C.mayApprove(codes[0], u, known)), [false, true]);
+  /* Names, addresses, dates, two people */
+  is('Action: the same name with other spaces or letters is the same', ['Review specialty charge', ' review  SPECIALTY charge ', 'Rest', 'Call the patients'].map(n => C.problemOfAction(n, F.action_types) === ''), [false, false, false, true]);
+  const team = (team_name, address = 'a@b.test', manager = 'M') => C.problemOfTeam({ team_name, address, manager }, F.teams) === '';
+  is('Team: name, address and manager', [team('crm '), team('Contact  Center'), team('A, B'), team('Home Care', ''), team('Home Care', 'a@b.test', ' '), team('Home Care')], [false, false, false, false, false, true]);
+  is('Address: an email, or a link', ['a@b.test', 'first.last@mail.b.test', 'a@b', 'a b@c.test', 'a@b.test, c@d.test', 'https://teams.example.test/l/channel', 'http://x.test', 'Teams chat'].map(C.isAddress), [true, true, false, false, false, true, false, false]);
+  is('Due date: yesterday no, today yes', ['', '2027-01-26', today].map(d => C.problemOfDue(d, today) === ''), [false, false, true]);
+  is('Two people: the second save is stopped', [C.savedByOther('v1', { changed_at: 'v1', changed_by: 'B' }), C.savedByOther('v1', { changed_at: 'v2', changed_by: 'Admin B' }).slice(0, 13), C.savedByOther(undefined, undefined)], ['', 'Admin B saved', '']);
+  const T = { action_types: F.action_types, teams: F.teams, rules: F.scenario_rules }, sr = F.scenario_rules[0];
+  is('Scenario rule: two rules cannot have the same name, the rule itself can be saved again', [R.problemOf(sr, T), R.problemOf({ ...sr, rule_id: 'SR-99', name: ' over limit:  MOVE campaigns' }, T), R.problemOf({ ...sr, rule_id: 'SR-99', name: 'Another name' }, T)], ['', 'SR-01 has this name already.', '']);
+  is('Scenario rule: above target 0 to 1,000', [-1, 0, 1000, 1001].map(above_target_pct => R.problemOf({ ...sr, above_target_pct }, T) === ''), [false, true, true, false]);
 }
 
 /* ---------- the report ---------- */
