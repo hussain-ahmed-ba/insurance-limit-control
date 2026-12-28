@@ -1,6 +1,6 @@
 # Insurance Limit Control: the guide
 
-For Akmal. 28 December 2026, version 4. **DRAFT.** All example figures are invented.
+For Akmal. 28 December 2026, version 5. **DRAFT.** All example figures are invented.
 
 This one file explains everything that changes in the app, in business words and in technical words. Read it first. The files in `reference/` hold the full detail of each part. If this guide and a reference file differ, tell Hussain. Do not choose one yourself.
 
@@ -134,15 +134,17 @@ Detail: `reference/MEASURES.md` part 3, with more cases to test.
 | **THEN** | Adds one or more lines. Each is a task or an alert, with its own team, days and sending | 1. More campaigns for Dermatology, Networking, 2 days, without approval. 2. Another date for non-urgent follow-ups, Contact Center, 1 day, with approval. 3. An alert |
 | **CHECK** | Reads what the rule does with the figures of now, before saving | Orthopedics is found. 2 tasks and 1 alert |
 
-The three WHEN lines are: the status of the account (now or expected at month end), a specialty or doctor above its target by some percent, and fewer patients than on the same day last month. "This **or** that" is two rules. INP and ICU have only the first line.
+The three WHEN lines are: the status of the account (now or expected at month end), a specialty or doctor above its target by some percent **or with an average of a direct number, for example SAR 1,300 or more**, and fewer patients than on the same day last month. "This **or** that" is two rules. INP and ICU have only the first line.
 
 **With or without approval:** the mark on the THEN line decides. Tasks about a doctor, for HR or about follow-ups always need approval, and the Admin cannot change that.
 
 **Technical: the tables.** One rule = one row in **Scenario rule**. One THEN line = one row in **Rule action**. A line that is not ticked is saved empty. For the example above:
 
-| Scenario rule | account_status | status_of | look_at | names | above_target_pct | patients_below_pct | on |
-|---|---|---|---|---|---|---|---|
-| SR-01 | Over limit | Now | Specialty | Cardiology; Orthopedics | 30 | (empty) | Yes |
+| Scenario rule | account_status | status_of | look_at | names | above_target_pct | average_from | patients_below_pct | on |
+|---|---|---|---|---|---|---|---|---|
+| SR-01 | Over limit | Now | Specialty | Cardiology; Orthopedics | 30 | (empty) | (empty) | Yes |
+
+For "Cardiology has an average of SAR 1,300 or more": `above_target_pct` is empty and `average_from` is 1300. Exactly one of the two is filled. The direct number is only a condition of this rule. It does not change the target.
 
 | Rule action | kind | action_type | for_whom | specialties | team | due_days | sending |
 |---|---|---|---|---|---|---|---|
@@ -278,7 +280,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | 15 | Targets, calculated by weight | Does not exist. | Each department, specialty and doctor gets a target. The app calculates it from the patients so far and the average of the last 3 full months. All targets together are always the Bupa limit. Nobody types a target. | engine.js: split, targets | 4 |
 | 16 | Settings > Exclusions | Does not exist. | One screen for service codes and medication codes. An Admin adds or imports codes. A second person approves them. Only approved codes count. | engine.js: codeIndex, exclusionReason | 3 |
 | 17 | Medication price rule, INP and ICU only | All medication is counted. | Inpatient medication with a unit price above 500 is not in the limit. | engine.js: exclusionReason | 3 |
-| 18 | Settings > Scenario rules: the simple form | Does not exist. | A rule is one page: WHEN, THEN, CHECK. WHEN has three lines: the status of the account, a specialty or doctor above its target, and few patients. The Admin ticks the lines that must be true. THEN has one line for each action or alert. CHECK shows what the rule does with the latest figures, before it is switched on. | rules.js: checkRule, tasksOf, runRules, problemOf | 6 |
+| 18 | Settings > Scenario rules: the simple form | Does not exist. | A rule is one page: WHEN, THEN, CHECK. WHEN has three lines: the status of the account, a specialty or doctor above its target, and few patients. The Admin ticks the lines that must be true. A specialty or doctor is compared with its target by a percent, or with an average in SAR that the Admin writes. THEN has one line for each action or alert. CHECK shows what the rule does with the latest figures, before it is switched on. | rules.js: checkRule, tasksOf, runRules, problemOf | 6 |
 | 19 | Actions to approve | A person must find the problem and add the action. | The rules run after every load and after a change by an Admin. The app suggests the action and says why. Insurance ticks one or many, or "Select all", then "Approve and send". One question first, then all go out at once. The old step "list, then Send all" is gone. | rules.js: runRules | 6 |
 | 20 | With or without approval | A person sends every action. | Each line of THEN has the field Sending. "Without approval" goes straight to the team. "With approval" waits in Actions. | rules.js: atOnce, approvalFixed | 6 |
 | 21 | Own view for each team | Teams get a message, but have no screen. | Networking, CRM, Contact Center and the other teams see only their own tasks. They answer there: Acknowledged, In progress, Done or Not feasible. | – | 7 |
@@ -379,6 +381,7 @@ The numbers are the orange numbers in the prototype. Click one there to read why
 | Name | Not empty, and not the name of another rule. Spaces and capital letters make no difference | " over limit:  MOVE campaigns" | "Over limit: campaigns in Ramadan" | SR-01 has this name already. |
 | WHEN | At least one ticked line, and no ticked line without a number | The 90 is deleted | 90 | Few patients needs a percent from 1 to 100. |
 | Above target by | 0 to 1,000% | 1,001 | 1,000 | Write how far above the target, from 0 to 1,000. |
+| Average in SAR | Whole, 1 to 100,000. Not together with the percent | 1,300.5 | 1,300 | Write the average in SAR, a whole number from 1 to 100,000. |
 | THEN | At least one line. Each task has an action, a team and days | No team | Networking | Choose a team for "Increase campaign volume". |
 | Due in | Whole, 1 to 999 days | 1.5 | 2 | "Due in" must be a whole number of days, from 1 to 999. |
 | The same line twice | Same action, team and "For" | Twice Networking | Networking and CRM | "Increase campaign volume" for Networking is there twice. Use one line. |

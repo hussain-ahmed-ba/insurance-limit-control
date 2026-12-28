@@ -65,7 +65,7 @@
   const FOUND = 'The ones found', ALL = 'Whole account';
   const task = (action_type, target, team, due_days, sending = 'With approval') => ({ kind: 'Task', action_type, for_whom: Array.isArray(target) ? 'Chosen specialties' : target, specialties: Array.isArray(target) ? target : [], team, due_days, sending });
   const alert = for_whom => ({ kind: 'Alert', for_whom }), ONCE = 'Without approval';
-  const rule = (rule_id, name, when, actions, more = {}) => ({ rule_id, name, account: 'Bupa', business_unit: 'AHJ', limit_group: 'OPD', on: true, account_status: '', status_of: 'Now', look_at: '', names: [], above_target_pct: '', patients_below_pct: '', ...when, actions, ...more });
+  const rule = (rule_id, name, when, actions, more = {}) => ({ rule_id, name, account: 'Bupa', business_unit: 'AHJ', limit_group: 'OPD', on: true, account_status: '', status_of: 'Now', look_at: '', names: [], above_target_pct: '', average_from: '', patients_below_pct: '', ...when, actions, ...more });
   const status = (account_status, status_of = 'Now') => ({ account_status, status_of }), above = (look_at, above_target_pct, names = []) => ({ look_at, names, above_target_pct });
 
   const scenario_rules = [

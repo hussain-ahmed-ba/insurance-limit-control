@@ -2,6 +2,8 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
+**Version 5.** Changed since version 4: in a scenario rule, a specialty or doctor can be compared with a direct number too, for example an average of SAR 1,300 or more a patient. One new field, `average_from`, in the table Scenario rule. See part 6 of the guide.
+
 **Version 4.** New: [`code/checks.js`](code/checks.js) with all input checks, and the acceptance list in part 15 of the guide. A changed limit of a running rule now starts a new rule from a date, so past days never change. Also new: [the faults of today's app](reference/FAULTS-TODAY.md), and a test of 29 rule scenarios.
 
 **Version 3.** Changed since version 2: [code/README.md](code/README.md) says how to give saved tasks and alerts back to the code, and the tables have the fields for it. The guide is clearer about who makes the tasks: only the background run. The Teams message shows the name of a doctor.

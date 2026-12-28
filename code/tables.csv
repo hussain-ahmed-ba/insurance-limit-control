@@ -128,7 +128,8 @@ Scenario rule,New,"Status of the account, or worse",account_status,"Choice: Warn
 Scenario rule,New,Now or expected,status_of,"Choice: Now, Expected",Yes,First value Now. Only used with field 6,User,Now
 Scenario rule,New,Specialty or doctor,look_at,"Choice: Specialty, Doctor",No,,User,Specialty
 Scenario rule,New,Names,names,Text 1000,No,"The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them ""; "". Empty = any",User,Cardiology; Orthopedics
-Scenario rule,New,"Above target by, %",above_target_pct,"Decimal, 0 to 1,000",Only with field 8,0 = above the target,User,30
+Scenario rule,New,"Above target by, %",above_target_pct,"Decimal, 0 to 1,000","Only with field 8, when 10a is empty",0 = above the target,User,30
+Scenario rule,New,Average from (SAR),average_from,"Whole number, 1 to 100,000","Only with field 8, when 10 is empty","A direct number a patient, in place of the target. Exactly this number counts",User,(empty)
 Scenario rule,New,"Fewer patients than, %",patients_below_pct,"Decimal, 1 to 100",No,Against the same day last month,User,90
 Scenario rule,New,On,on,Yes or no,Yes,,User,Yes
 Scenario rule,New,Changed by,changed_by,"Text, date and time",Yes,The later save of two people is stopped,App,
@@ -227,7 +228,7 @@ Alert,Changes,Date,alert_on,Date,Yes,,App,8 Jan 2027
 Alert,Changes,Level,level,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
 Alert,Changes,item,item,"Choice: Account, Department, Specialty, Doctor, Service; text 300",Yes,,App,
 Alert,Changes,Basis,basis,"Choice: Month to date, Forecast",Yes,,App,Month to date
-Alert,Changes,What it says,event,Text 40,Yes,"Status, Few patients, Above target, or the rule ID. The code compares it, so that the same alert comes once",App,Status
+Alert,Changes,What it says,event,Text 40,Yes,"Status, Few patients, Above target, Average, or the rule ID. The code compares it, so that the same alert comes once",App,Status
 Alert,Changes,Status,status,"Choice: Warning, Over limit, Above tolerance",Only for the account,,App,Over limit
 Alert,Changes,"Figure of that day, %",figure_pct,Decimal 2,No,Account: used %. Others: % above the target today,App,104.31
 Alert,Changes,Reason,reason,"Text 1,000",Yes,For the screen. It can name a doctor,App,Used 104.3% of the limit

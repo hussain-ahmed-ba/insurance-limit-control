@@ -87,6 +87,7 @@ erDiagram
     text account_status
     text look_at
     decimal above_target_pct
+    decimal average_from
     decimal patients_below_pct
     yesno on
   }
@@ -334,7 +335,8 @@ One rule: WHEN this is true, THEN make these tasks and alerts (RULE-23, 59 to 63
 | 7 | Now or expected | status_of | Choice: Now, Expected | Yes | First value Now. Only used with field 6 | Now | U |
 | 8 | Specialty or doctor | look_at | Choice: Specialty, Doctor | No |  | Specialty | U |
 | 9 | Names | names | Text 1000 | No | The chosen specialties or doctors: exactly the values that the lines use (`specialty`, `doctor`). Between them "; ". Empty = any | Cardiology; Orthopedics | U |
-| 10 | Above target by, % | above_target_pct | Decimal, 0 to 1,000 | Only with field 8 | 0 = above the target | 30 | U |
+| 10 | Above target by, % | above_target_pct | Decimal, 0 to 1,000 | Only with field 8, when 10a is empty | 0 = above the target | 30 | U |
+| 10a | Average from (SAR) | average_from | Whole number, 1 to 100,000 | Only with field 8, when 10 is empty | A direct number a patient, in place of the target. Exactly this number counts | (empty) | U |
 | 11 | Fewer patients than, % | patients_below_pct | Decimal, 1 to 100 | No | Against the same day last month | 90 | U |
 | 12 | On | on | Yes or no | Yes |  | Yes | U |
 | 13 | Changed by, changed at | changed_by, changed_at | Text, date and time | Yes | The later save of two people is stopped | Admin A, 27 Jan 2027 13:00 | A |
@@ -460,7 +462,7 @@ The technical names are the names in the code (`code/engine.js` and `code/rules.
 | 4 | Date | alert_on | Date | Yes |  | 8 Jan 2027 | A |
 | 5 | Level, item | level, item | Choice: Account, Department, Specialty, Doctor, Service; text 300 | Yes |  | Account, Bupa | A |
 | 6 | Basis | basis | Choice: Month to date, Forecast | Yes |  | Month to date | A |
-| 6a | What it says | event | Text 40 | Yes | Status, Few patients, Above target, or the rule ID. The code compares it, so that the same alert comes once | Status | A |
+| 6a | What it says | event | Text 40 | Yes | Status, Few patients, Above target, Average, or the rule ID. The code compares it, so that the same alert comes once | Status | A |
 | 7 | Status | status | Choice: Warning, Over limit, Above tolerance | Only for the account |  | Over limit | A |
 | 8 | Figure of that day, % | figure_pct | Decimal 2 | No | Account: used %. Others: % above the target today | 104.31 | A |
 | 9 | Reason | reason | Text 1,000 | Yes | For the screen. It can name a doctor | Used 104.3% of the limit | A |

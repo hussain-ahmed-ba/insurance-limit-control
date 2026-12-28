@@ -136,4 +136,4 @@ With the page way, the lines of 4 months are read at each opening. Try it first 
 - INP and ICU: limit, nights, forecast, status and alerts are only for the account. `rows()` gives no average and no nights for a specialty, doctor or service there, because a night belongs to the whole stay. No targets yet.
 - One account and one business unit are tested: Bupa, AHJ.
 - The points of GUIDE.md, part 14, have a proposed answer in the code. If the answer is another one, the code changes.
-- Tested: 205 checks here, 357 figures calculated a second time in another language, and 450 checks in the prototype. Not tested: real data, many users, speed.
+- Tested: 214 checks here, 357 figures calculated a second time in another language, and 456 checks in the prototype. Not tested: real data, many users, speed.

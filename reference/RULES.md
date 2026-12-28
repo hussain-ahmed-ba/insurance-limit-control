@@ -40,7 +40,7 @@ The Admin fills three parts. Settings > Scenario rules > New rule.
 | Line | Sentence in the form | Choices |
 |---|---|---|
 | Account | Insurer A is at [Over limit] or worse, [Now] | Warning, Over limit, Above tolerance. Now, or Expected at month end [D] |
-| Specialty or doctor | [Specialty] Any of [Cardiology, Orthopedics] is above its target by [30] % or more | Specialty or Doctor [D]. One or more names, or "any". A number from 0. Zero means "above its target" |
+| Specialty or doctor | [Specialty] Any of [Cardiology, Orthopedics] is above its target by [30] % or more, or has an average of SAR [1,300] or more a patient | Specialty or Doctor [D]. One or more names, or "any". A number from 0. Zero means "above its target" |
 | Few patients | Insurer A has fewer than [90] % of the patients of the same day last month | A number from 1 to 100 [D] |
 
 "This OR that" = two rules [P]. INP and ICU show only the first line, because they have no targets [P].

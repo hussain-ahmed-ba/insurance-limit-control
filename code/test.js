@@ -195,6 +195,17 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   is('Alerts: data is late', al({ stop: 'Data is late' }), []);
   is('Alerts: two rules say the same, one alert', al(facts(), [], [X, rule('Y', OVER, [alert(ALL)])]).length, 1);
   { const few = (id, p) => rule(id, { patients_below_pct: p }, [alert(ALL)]); is('Alerts: two rules about few patients, one alert', al(facts({ Account: account({ patients_vs_normal_pct: 80 }) }), [], [few('P', 90), few('Q', 85)]).length, 1); }
+  /* A direct number in place of the target: the average of the specialty or doctor */
+  { const n = (average_from, names = []) => ({ look_at: 'Specialty', average_from, names }), av = (item, average, more = {}) => ({ ...sp(item, -20), average, counted: average * 50, target_today: 1875, ...more });
+    const f = facts({ Specialties: [av('Cardiology', 1300), av('Dermatology', 1299.6), av('Pediatrics', 2000, { patients: 9 }), av('Orthopedics', 1500, { target_today: null, above_target_pct: null, above_target_amount: null })] });
+    is('Average: just below no, exactly yes, just above yes', [1299.99, 1300, 1300.01].map(v => on(n(1300), facts({ Specialties: [av('Cardiology', v)] }))), [false, true, true]);
+    is('Average: found also below or without a target, too few patients never, the largest amount first', R.checkRule(rule('X', n(1300), []), ctx([], f)).found.map(x => x.item), ['Orthopedics', 'Cardiology']);
+    is('Average: why a chosen name is left out', R.checkRule(rule('X', n(1300, ['Dermatology', 'Pediatrics']), []), ctx([], f)).left_out.map(x => x.item + ' ' + x.why), ['Dermatology averages 1,299, less than 1,300', 'Pediatrics has 9 patients, fewer than 10']);
+    is('Average: in words', R.sayWhen(rule('X', n(1300, ['Cardiology']), [])), ['Cardiology averages SAR 1,300 or more a patient']);
+    const r = rule('X', n(1300, ['Cardiology']), [task(REV, FOUND, 'OPD Coordinators', WAIT), alert(FOUND)]), ch = run([r], f), al = R.alertsToRaise(ctx([r], f));
+    is('Average: one task and one alert, and both say the number', [show(ch), /starts at an average of SAR 1,300/.test(ch[0].task.reason), al.map(x => x.event + ': ' + x.message)], [[`Suggest: ${REV} · Cardiology · OPD Coordinators`], true, ['Average: Cardiology: Average SAR 1,300 a patient, from 50 patients. The rule starts at 1,300.']]);
+    is('Average: the message row', R.messageRows({ alerts: al, changes: [], factsFor: () => f }).map(x => [x.average, x.compared_with, x.compared_amount]), [[1300, 'Target', 1875]]);
+    is('A doctor by an average', on({ look_at: 'Doctor', average_from: 1000 }), true); }
   const dz = rule('D', { look_at: 'Doctor', above_target_pct: 0 }, [alert(FOUND)]), found = al(facts(), [], [rule('S', any(0), [alert(FOUND)]), dz]);
   is('Alerts: all found, no amounts in the message, and the doctor by name', [found.map(x => x.item), found.some(x => /SAR/.test(x.message)), found.some(x => /^Dr Z: /.test(x.message))], [['A', 'B', 'D', 'Dr Z'], false, true]);
   is('A rule that ends in an alert makes no task', R.tasksOf(AL[0], ctx([], st(3, 3))), []);
@@ -244,6 +255,9 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   const T = { action_types: F.action_types, teams: F.teams, rules: F.scenario_rules }, sr = F.scenario_rules[0];
   is('Scenario rule: two rules cannot have the same name, the rule itself can be saved again', [R.problemOf(sr, T), R.problemOf({ ...sr, rule_id: 'SR-99', name: ' over limit:  MOVE campaigns' }, T), R.problemOf({ ...sr, rule_id: 'SR-99', name: 'Another name' }, T)], ['', 'SR-01 has this name already.', '']);
   is('Scenario rule: above target 0 to 1,000', [-1, 0, 1000, 1001].map(above_target_pct => R.problemOf({ ...sr, above_target_pct }, T) === ''), [false, true, true, false]);
+  const amt = (average_from, above_target_pct = '') => R.problemOf({ ...sr, above_target_pct, average_from }, T);
+  is('Scenario rule: average in SAR, whole, 1 to 100,000', [0, 1, 1300, 1300.5, 100000, 100001].map(v => amt(v) === ''), [false, true, true, false, true, false]);
+  is('Scenario rule: the percent or the average, never both and never none', [amt(1300, 10), /how far above/.test(amt(''))], ['Choose one: above its target, or an average in SAR.', true]);
 }
 
 /* ---------- the report ---------- */

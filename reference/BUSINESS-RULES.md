@@ -72,7 +72,7 @@ This replaces the long form of 27 Dec with groups, AND, OR and counts. "This OR 
 - **RULE-59** WHEN has three lines. The Admin ticks one, two or three. Every ticked line must be true. DECIDED
 - **RULE-60** The three lines. DECIDED; the cases on the limit are PROPOSED:
   - **Account:** the status is Warning, Over limit or Above tolerance "or worse", now or expected at month end. The percentages come from the limit rule.
-  - **Specialty or doctor:** any of the chosen names, or any at all, is above its target by {n}% or more. Exactly {n}% counts. With 0, only above the target counts, not exactly on it. Fewer than {10} patients: not looked at.
+  - **Specialty or doctor:** any of the chosen names, or any at all, is above its target by {n}% or more. Exactly {n}% counts. With 0, only above the target counts, not exactly on it. **Or** its average is a direct number of SAR a patient or more, for example 1,300; exactly 1,300 counts (Hussain, 28 Dec). One of the two, never both. Fewer than {10} patients: not looked at.
   - **Few patients:** fewer than {n}% of the patients of the same day last month. Exactly {n}% does not count. If last month is not known, the line is not true.
   - INP and ICU: only the account line, because they have no targets.
 - **RULE-61** Each THEN line is for: the ones that WHEN found, chosen specialties, or the whole account. A campaign action goes only to specialties that are open to campaigns. A task about campaigns or new patients is one task with a list of specialties. All others are one task for each item. DECIDED for the list; the rest is PROPOSED

@@ -8,7 +8,7 @@
    A rule. An empty field = this line is not ticked. Every ticked line must be true.
      { rule_id, name, account, business_unit, limit_group, on: true | false,
        account_status: '' | 'Warning' | 'Over limit' | 'Above tolerance', status_of: 'Now' | 'Expected',
-       look_at: '' | 'Specialty' | 'Doctor', names: [] (empty = any), above_target_pct,
+       look_at: '' | 'Specialty' | 'Doctor', names: [] (empty = any), and one of these two: above_target_pct, or average_from (an amount in SAR a patient, for example 1300),
        patients_below_pct,
        actions: [ { kind: 'Task', action_type, for_whom: 'The ones found' | 'Chosen specialties' | 'Whole account', specialties: [], team, due_days, sending: 'With approval' | 'Without approval' }
                 | { kind: 'Alert', for_whom: 'The ones found' | 'Whole account' } ] }
@@ -34,12 +34,14 @@
   const exact = v => v === null || v === undefined ? null : +v.toFixed(6);
   const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
   const shortName = item => item.split(',')[0];
+  /* The line "Specialty or doctor" compares with its target, or with an amount that the Admin wrote */
+  const byAmount = rule => !empty(rule.average_from);
 
   /* The WHEN part in words, one text for each ticked line */
   function sayWhen(rule) {
     const who = rule.account || 'The account', out = [], one = (rule.look_at || '').toLowerCase(), names = rule.names || [];
     if (rule.account_status) out.push(`${who} is ${rule.status_of === 'Expected' ? 'expected to be ' : ''}at ${rule.account_status}${rule.account_status === STATUS[3] ? '' : ' or worse'}`);
-    if (rule.look_at) out.push(`${names.length ? (names.length > 1 ? 'any of ' : '') + names.join(', ') : 'any ' + one} is ${rule.above_target_pct > 0 ? `${rule.above_target_pct}% or more above` : 'above'} its target`);
+    if (rule.look_at) out.push(`${names.length ? (names.length > 1 ? 'any of ' : '') + names.join(', ') : 'any ' + one} ${byAmount(rule) ? `averages SAR ${n0(rule.average_from)} or more a patient` : `is ${rule.above_target_pct > 0 ? `${rule.above_target_pct}% or more above` : 'above'} its target`}`);
     if (rule.patients_below_pct) out.push(`${who} has fewer than ${rule.patients_below_pct}% of the patients of the same day last month`);
     return out;
   }
@@ -57,15 +59,16 @@
       out.lines.push({ line: 'Account', ok: rank >= STATUS.indexOf(rule.account_status), says: `${who} is ${now ? '' : 'expected to be '}${STATUS[rank]} (${pct(now ? a.used_pct : a.expected_used_pct)}).` });
     }
     if (rule.look_at) {
-      const all = rule.look_at === 'Doctor' ? f.Doctors : f.Specialties, names = rule.names || [], min = settings.min_patients_row, limit = +rule.above_target_pct;
-      const above = x => exact(x.above_target_pct), pass = x => x.patients >= min && above(x) !== null && (limit > 0 ? above(x) >= limit : above(x) > 0);
-      out.found = all.filter(x => (!names.length || names.includes(x.item)) && pass(x)).sort((x, y) => y.above_target_amount - x.above_target_amount);
+      const all = rule.look_at === 'Doctor' ? f.Doctors : f.Specialties, names = rule.names || [], min = settings.min_patients_row, amount = byAmount(rule), limit = +(amount ? rule.average_from : rule.above_target_pct);
+      const above = x => exact(amount ? x.average : x.above_target_pct), pass = x => x.patients >= min && above(x) !== null && (limit > 0 ? above(x) >= limit : above(x) > 0);
+      const over = x => amount ? (x.average - limit) * x.patients : x.above_target_amount;
+      out.found = all.filter(x => (!names.length || names.includes(x.item)) && pass(x)).sort((x, y) => over(y) - over(x));
       if (!names.length) { out.cut = Math.max(0, out.found.length - settings.top_number); out.found = out.found.slice(0, settings.top_number); }      /* names that the Admin chose are never cut */
       out.left_out = names.filter(n => !out.found.some(x => x.item === n)).map(item => {
         const x = all.find(y => y.item === item);
-        return { item, why: !x ? 'has no patients this month' : x.patients < min ? `has ${many(x.patients, 'patient')}, fewer than ${min}` : above(x) === null ? 'has no target' : above(x) > 0 ? `is ${pct(above(x), limit)} above, less than ${limit}%` : 'is not above its target' };
+        return { item, why: !x ? 'has no patients this month' : x.patients < min ? `has ${many(x.patients, 'patient')}, fewer than ${min}` : amount ? `averages ${n0(Math.floor(above(x)))}, less than ${n0(limit)}` : above(x) === null ? 'has no target' : above(x) > 0 ? `is ${pct(above(x), limit)} above, less than ${limit}%` : 'is not above its target' };
       });
-      out.lines.push({ line: 'Specialty or doctor', ok: out.found.length > 0, says: out.found.length ? out.found.map(x => `${x.item} is ${pct(x.above_target_pct)} above its target.`).join(' ') : `${names.length ? `None of the chosen ${rule.look_at === 'Doctor' ? 'doctors' : 'specialties'}` : 'No ' + rule.look_at.toLowerCase()} is ${limit > 0 ? limit + '% or more ' : ''}above its target.` });
+      out.lines.push({ line: 'Specialty or doctor', ok: out.found.length > 0, says: out.found.length ? out.found.map(x => amount ? `${x.item} averages SAR ${n0(x.average)} a patient, the rule starts at ${n0(limit)}.` : `${x.item} is ${pct(x.above_target_pct)} above its target.`).join(' ') : `${names.length ? `None of the chosen ${rule.look_at === 'Doctor' ? 'doctors' : 'specialties'}` : 'No ' + rule.look_at.toLowerCase()} ${amount ? `averages SAR ${n0(limit)} or more a patient` : `is ${limit > 0 ? limit + '% or more ' : ''}above its target`}.` });
     }
     if (rule.patients_below_pct) {
       const v = exact(a.patients_vs_normal_pct);
@@ -116,7 +119,7 @@
         key: [a.action_type, a.team, rule.limit_group, ...[...items].sort()].join('|')
       });
       if (isList) task(who.map(x => x.item), say(r.lines) + (type.direction === 'Increase' ? ` A new patient usually costs: ${who.map(x => `${x.item} ${x.usual_charge === null ? 'not known' : n0(x.usual_charge)}`).join(', ')}.${patientsText(f, who)}` : ''), '');
-      else for (const x of who) task([x.item], level === 'Account' ? say(r.lines) : [say(a.for_whom === FOUND ? r.lines.filter(l => l.line !== 'Specialty or doctor') : r.lines), reasonOf(x, level)].filter(Boolean).join(' '), x.item);
+      else for (const x of who) task([x.item], level === 'Account' ? say(r.lines) : [say(a.for_whom === FOUND ? r.lines.filter(l => l.line !== 'Specialty or doctor') : r.lines), a.for_whom === FOUND && byAmount(rule) ? `The rule starts at an average of SAR ${n0(rule.average_from)}.` : '', reasonOf(x, level)].filter(Boolean).join(' '), x.item);
     });
     return out;
   }
@@ -177,6 +180,9 @@
       const place = `${a.item}, ${GROUPS[rule.limit_group]}: `, now = rule.status_of !== 'Expected', status = now ? a.status_now : a.expected_status, figure_pct = now ? a.used_pct : a.expected_used_pct;
       if (rule.account_status) { const reason = `${now ? 'Used' : 'Expected at month end:'} ${figure_pct.toFixed(1)}% of the limit.`; add({ level: 'Account', item: a.item, event: 'Status', basis: now ? 'Month to date' : 'Forecast', status, status_name: STATUS[status], figure_pct, reason, message: `${place}${now ? '' : 'expected '}${STATUS[status]}. ${reason}` }); }
       else add({ level: 'Account', item: a.item, event: rule.look_at ? rule.rule_id : 'Few patients', reason: r.lines.map(x => x.says).join(' '), message: `${place}${rule.name}.` });
+    } else if (byAmount(rule)) for (const x of r.found) {
+      const reason = `Average SAR ${n0(x.average)} a patient, from ${many(x.patients, 'patient')}. The rule starts at ${n0(rule.average_from)}.`;
+      add({ level: rule.look_at, item: x.item, event: 'Average', reason, message: `${x.item}: ${reason}` });
     } else for (const x of r.found) {
       const reason = `${pct(x.above_target_pct)} above its target today, from ${many(x.patients, 'patient')}.`;
       add({ level: rule.look_at, item: x.item, event: 'Above target', figure_pct: x.above_target_pct, reason, message: `${x.item}: ${reason}` });
@@ -222,7 +228,9 @@
     if (!rule.account_status && !rule.look_at && !rule.patients_below_pct && rule.patients_below_pct !== 0) return 'Tick at least one line in WHEN.';
     if (rule.account_status && !STATUS.slice(1).includes(rule.account_status)) return 'Choose the status of the account.';
     if (rule.limit_group !== 'OPD' && (rule.look_at || rule.patients_below_pct)) return 'INP and ICU have no targets yet. Use only the account line.';
-    if (rule.look_at && (empty(rule.above_target_pct) || !(rule.above_target_pct >= 0 && rule.above_target_pct <= 1000))) return 'Write how far above the target, from 0 to 1,000.';
+    if (rule.look_at && byAmount(rule) && !empty(rule.above_target_pct)) return 'Choose one: above its target, or an average in SAR.';
+    if (rule.look_at && byAmount(rule) && !(rule.average_from >= 1 && rule.average_from <= 100000 && rule.average_from % 1 === 0)) return 'Write the average in SAR, a whole number from 1 to 100,000.';
+    if (rule.look_at && !byAmount(rule) && (empty(rule.above_target_pct) || !(rule.above_target_pct >= 0 && rule.above_target_pct <= 1000))) return 'Write how far above the target, from 0 to 1,000.';
     if (!empty(rule.patients_below_pct) && !(rule.patients_below_pct >= 1 && rule.patients_below_pct <= 100)) return 'Few patients needs a percent from 1 to 100.';
     if (!rule.actions.length) return 'Add at least one action or alert.';
     for (const a of rule.actions) {
