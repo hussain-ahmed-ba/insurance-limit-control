@@ -77,11 +77,10 @@
   }
 
   /* Which limit does a line belong to? OPD and ER share one. Packages and one-day cases of inpatients have none. */
-  function groupOf(line) {
+  function groupOf(line, visit = { pack: false, paid_night: true }, date = line.service_date) {
     if (line.department === 'OPD' || line.department === 'ER') return 'OPD';
-    if (line.package_code) return 'PKG';
-    if (line.visit_type === 'One-day case') return 'DAY';
-    return line.department;
+    if (line.package_code || visit.pack && !extraDay(visit, date)) return 'PKG';
+    return visit.paid_night ? line.department : 'DAY';
   }
 
   /* accounts = Map contractor → account (screen "Map source values"). Bupa and Bupa Aramco are one account, so a patient with both counts once.
@@ -90,22 +89,44 @@
      Give all months together: a room line of 30 December with 4 nights also has nights in January.
      credit = a line with a minus. It lowers the charge, but it is no visit: no patient, no day visited, no service, no night.
      Cards: Eligible charge, Nights */
+  const isRoom = line => line.room || !!line.room_class;
+  function visitsOf(list, settings) {
+    const m = new Map();
+    for (const l of list) {
+      if (l.line_status === 'Cancelled') continue;
+      const v = m.get(l.visit_id) || { pack: false, paid_night: false, days: new Map() }, amount = l[settings.amount_that_counts];
+      if (l.package_code) v.pack = true;
+      if (isRoom(l) && !(l.quantity < 0) && amount > 0) {
+        v.paid_night = true;
+        for (let i = 0; i < Math.max(1, Math.round(l.quantity) || 1); i++) v.days.set(addDays(l.service_date, i), true);
+      } else if ((l.package_code || isRoom(l) && amount === 0) && !v.days.has(l.service_date)) v.days.set(l.service_date, false);
+      m.set(l.visit_id, v);
+    }
+    return m;
+  }
+  /* Package visit: true = a day outside the package. A date without a room line and a package line follows the last known date before it */
+  function extraDay(visit, date) {
+    let last = '';
+    for (const d of visit.days.keys()) if (d <= date && d > last) last = d;
+    return !!last && visit.days.get(last);
+  }
   function prepare(lines, { codes = [], settings, accounts = null }) {
     const index = codeIndex(codes), out = { lines: [], waiting: [] }, slept = new Map();
     let list = lines;
     if (lines.some(l => l.line_id)) {               /* the same line ID twice: the last one wins */
       const m = new Map(); lines.forEach((l, i) => m.set(l.line_id || '#' + i, l)); list = [...m.values()];
     }
+    const visits = visitsOf(list, settings);
     for (const line of list) {
       if (line.line_status === 'Cancelled') continue;
       /* A room line of 3 nights becomes 3 lines of one night, each on its own date and in its own month. */
-      const n = line.room_class && line.quantity > 1 ? Math.round(line.quantity) : 1;
+      const n = isRoom(line) && line.quantity > 1 ? Math.round(line.quantity) : 1;
       for (let i = 0; i < n; i++) {
-        const l = { ...line, doctor: line.doctor || 'Unknown doctor', account: accounts ? accounts.get(line.contractor) : line.contractor, amount: line[settings.amount_that_counts] / n, group: groupOf(line), night: 0, reason: '', credit: line.quantity < 0 || line[settings.amount_that_counts] < 0 };
+        const l = { ...line, doctor: line.doctor || 'Unknown doctor', account: accounts ? accounts.get(line.contractor) : line.contractor, amount: line[settings.amount_that_counts] / n, group: groupOf(line, visits.get(line.visit_id), addDays(line.service_date, i)), night: 0, reason: '', credit: line.quantity < 0 || line[settings.amount_that_counts] < 0 };
         if (n > 1) { l.quantity = 1; l.service_date = addDays(line.service_date, i); }
         if (!UNITS.includes(l.department) || !l.specialty || accounts && !l.account) { out.waiting.push(l); continue; }
         l.reason = exclusionReason(l, index, settings);
-        if (l.room_class && !l.credit && (l.group === 'INP' || l.group === 'ICU')) {
+        if (isRoom(l) && l.amount > 0 && !l.credit && (l.group === 'INP' || l.group === 'ICU')) {
           const k = l.patient_id + '|' + l.service_date, o = slept.get(k);
           if (!o || (l.service_time || '') >= (o.service_time || '')) slept.set(k, l);      /* by time, not by the order in the load */
         }

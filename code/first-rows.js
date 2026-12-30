@@ -10,6 +10,8 @@
   /* Table System setting: key, name on the screen, unit, first value */
   const settings = [
     ['amount_that_counts', 'Amount that counts', 'company_share or net_amount', 'company_share'],
+    ['room_service', 'Service name of a room night', 'text', 'Accommodation'],
+    ['package_category', 'Product Classification of a package', 'text', 'Packages'],
     ['load_times', 'Load times', 'hours, Saudi Arabia', '06:00, 12:00, 18:00'],
     ['history_months', 'Full months for the weights', 'months', 3],
     ['on_hold_fall', 'Load on hold when the month falls more than', '%', 20],

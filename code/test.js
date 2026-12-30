@@ -272,26 +272,31 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
 
 /* ---------- 6. The columns of Dotcare (columns.js). Invented lines ---------- */
 {
-  const ROOM = 'DEMO Room', T = fs.readFileSync(path.join(__dirname, 'tables.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/).slice(1).map(x => x.split(','));
+  const T = fs.readFileSync(path.join(__dirname, 'tables.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/).slice(1).map(x => x.split(','));
   const m = (kind, source_value, maps_to) => ({ kind, source_value, maps_to }), map = [m('Visit class', 'DEMO OPD', 'OPD'), m('Visit class', 'DEMO ER', 'ER'), m('Visit class', 'DEMO IN', 'Inpatient'), m('Room class', 'ICU', 'ICU'), m('Room class', 'DEMO WARD', 'INP'), m('Hospital', '7', 'AHJ'),
     ...[...new Set(all.map(l => l.specialty))].filter(Boolean).map(x => m('Specialty', x, x))];
   const base = Object.fromEntries(K.COLUMNS.map(x => [x.from, null])), load = { load_id: 'LD-1', loaded_on: '2027-01-26' };
   const api = o => ({ ...base, VisitID: 1, PatientCode: 'DEMO-P1', VisitDate: '2027-01-01T08:00:00', ServiceDate: '2027-01-05T09:30:00', ContractorEnName: 'BUPA', EntityID: 7, VisitClassification: 'DEMO OPD', Mainevisit: 'Orthopedics', VisitDoctorName: 'DR01', AdmittedDoctorEnName: 'DR02', ProductCode: 'DEMO-L01', ServiceEnName: 'Lab', ProductClassification: 'LAB Services', Quantity: 1, UnitPrice: 100, CompanyShare: 90, ...o });
-  const line = o => K.toLine(K.fromApi(api(o), load), map, ROOM), inp = o => line({ VisitClassification: 'DEMO IN', RoomClassEnName: 'DEMO WARD', ...o });
+  const line = o => K.toLine(K.fromApi(api(o), load), map, S), inp = o => line({ VisitClassification: 'DEMO IN', RoomClassEnName: 'DEMO WARD', ...o });
   is('Columns: the table Service Line has the same columns, in the same order', T.filter(x => x[0] === 'Service Line').map(x => x[4]), ['line_key', 'load_id', 'loaded_on', ...K.COLUMNS.map(x => x.name)]);
   is('Columns: OPD, ER, INP, ICU, and an unknown room waits', [line({}), line({ VisitClassification: 'DEMO ER' }), inp({}), inp({ RoomClassEnName: 'ICU' }), inp({ RoomClassEnName: 'DEMO unknown' })].map(l => l.department), ['OPD', 'ER', 'INP', 'ICU', '']);
+  is('Change 6: a room class with an empty Counts for does not count', (o => [o.lines.length, o.waiting.length])(E.prepare(['IMCU', 'NURSERY', 'ISOLATION'].map((RoomClassEnName, i) => K.toLine(K.fromApi(api({ ID: i + 1, VisitClassification: 'DEMO IN', RoomClassEnName }), load), [...map, m('Room class', RoomClassEnName, '')], S)), { settings: S })), [0, 3]);
   is('Columns: the month comes from the service date, not from the visit date', line({ VisitDate: '2026-12-30T10:00:00', ServiceDate: '2027-01-02T00:13:02.063' }).service_date, '2027-01-02');
   const nights = (...l) => E.totals(E.prepare(l, { settings: S }).lines, 'INP').count;
+  const room = o => inp({ ServiceEnName: 'Accommodation', ...o }), units = (...l) => E.prepare(l, { settings: S }).lines.filter(x => x.night).map(x => x.department);
+  is('Change 5: a room line is a night only with an amount', [-0.01, 0, 0.01].map(CompanyShare => nights(room({ ID: 1, CompanyShare }))), [0, 0, 1]);
+  is('Change 5: quantity 3 with amount 0 is no night', nights(room({ ID: 1, Quantity: 3, CompanyShare: 0 })), 0);
+  is('Change 5: the last charged room line decides the unit', units(room({ ID: 1, CompanyShare: 600, ServiceDate: '2027-01-05T08:00:00' }), room({ ID: 2, CompanyShare: 0, RoomClassEnName: 'ICU', ServiceDate: '2027-01-05T20:00:00' })), ['INP']);
   is('Columns: a lab line and 10 ampoules give no night', nights(inp({ ID: 1 }), inp({ ID: 2, ProductClassification: 'Medication', Quantity: 10 })), 0);
-  is('Columns: a room line with quantity 3 gives 3 nights', nights(inp({ ID: 1, ProductClassification: ROOM, Quantity: 3 })), 3);
-  is('Columns: without the category of a room night there are no nights', E.prepare([K.toLine(K.fromApi(api({ VisitClassification: 'DEMO IN', RoomClassEnName: 'ICU', ProductClassification: ROOM }), load), map, '')], { settings: S }).lines[0].night, 0);
+  is('Columns: a room line with quantity 3 gives 3 nights', nights(inp({ ID: 1, ServiceEnName: 'Accommodation', Quantity: 3 })), 3);
+  is('Columns: without the category of a room night there are no nights', E.prepare([K.toLine(K.fromApi(api({ VisitClassification: 'DEMO IN', RoomClassEnName: 'ICU', ServiceEnName: 'Accommodation' }), load), map, { ...S, room_service: '' })], { settings: S }).lines[0].night, 0);
   is('Columns: the doctor of the visit in OPD and ER, the admitted doctor in INP and ICU', [line({}), line({ VisitClassification: 'DEMO ER' }), inp({}), inp({ RoomClassEnName: 'ICU' })].map(l => l.doctor), ['DR01', 'DR01', 'DR02', 'DR02']);
-  is('Columns: a package only in INP and ICU', [line({ ServicePackageID: 7 }), inp({ ServicePackageID: 7 }), inp({})].map(l => l.package_code), ['', '7', '']);
+  is('Columns: a package only in INP and ICU', [line({ ProductClassification: 'Packages' }), inp({ ProductClassification: 'Packages' }), inp({ ServicePackageID: 7 })].map(l => l.package_code), ['', 'DEMO-L01', '']);
   let e = ''; try { const x = api({}); delete x.CompanyShare; K.fromApi(x, load); } catch (q) { e = q.message; } is('Columns: a missing column stops the load', e, 'Dotcare did not send: CompanyShare');
   is('Columns: no personal column is saved', K.COLUMNS.filter(x => /EnName$/.test(x.from) && /Patient|Reserved/.test(x.from) || /Insurance|Identification|Policy/.test(x.from)).length, 0);
   /* The small test set, written with the column names of Dotcare, gives the same figures. One-day cases need a column that is not known yet, so INP is left out */
   const back = l => api({ ID: l.i, VisitID: l.visit_id, PatientCode: l.patient_id, ServiceDate: l.service_date + 'T10:00:00', ContractorEnName: l.contractor, VisitClassification: 'DEMO ' + l.department, Mainevisit: l.specialty, VisitDoctorName: l.doctor, ProductCode: l.service_code, ServiceEnName: l.service_name, ProductClassification: l.category, Quantity: l.quantity, UnitPrice: l.unit_price, CompanyShare: l.company_share });
-  const set = two.lines.map((l, i) => ({ ...l, i })).filter(l => ['OPD', 'ER'].includes(l.department) && l.line_status !== 'Cancelled').map(l => K.toLine(K.fromApi(back(l), load), map, ROOM)), x = calculate(set, '2027-01-26');
+  const set = two.lines.map((l, i) => ({ ...l, i })).filter(l => ['OPD', 'ER'].includes(l.department) && l.line_status !== 'Cancelled').map(l => K.toLine(K.fromApi(back(l), load), map, S)), x = calculate(set, '2027-01-26');
   is('Columns: the same patients, charge and items not in the limit as the test set', [x.OPD.count, x.OPD.counted, x.OPD.excluded], [b.OPD.count, b.OPD.counted, b.OPD.excluded]);
   const tg = c => c.targets.rows.map(r => [r.path, r.target_today, r.normal_average].join()); is('Columns: the same targets and normal averages', tg(x), tg(b));
 
@@ -309,6 +314,80 @@ is('Result', [E.resultOf(1000, 999.9), E.resultOf(1000, 1000)], ['Improved', 'No
   is('Trend: a patient of two months counts in each', t.map(x => x.patients), [1, 0, 2]);
   const h = E.history(ms.flatMap(m => E.monthlyResult(lines, m))).get('OPD' + E.PATH + 'Orthopedics'), sum = k => t.reduce((s, x) => s + x[k], 0);
   is('Trend: the months together are the normal average', sum('counted') / sum('patients'), h.counted / h.patients);
+}
+
+{
+  const line = (service_date, company_share, more) => ({ patient_id: 'P1', visit_id: 'V1', service_date, department: 'INP', specialty: 'Surgery', service_code: 'DEMO-L01', category: 'Lab', quantity: 1, unit_price: 1, company_share, ...more });
+  const room = (date, amount) => line(date, amount, { room: true }), groups = (...lines) => E.prepare(lines, { settings: S }).lines.map(l => l.group);
+  is('One-day case: no package and no room line', groups(line('2027-01-08', 200)), ['DAY']);
+  is('One-day case: a room line with amount 0', groups(line('2027-01-08', 200), room('2027-01-08', 0)), ['DAY', 'DAY']);
+  is('One charged night: the visit is a stay', groups(line('2027-01-08', 200), room('2027-01-08', 0.01)), ['INP', 'INP']);
+  is('The charged night is in the month before', groups(room('2026-12-31', 600), line('2027-01-01', 200)), ['INP', 'INP']);
+  /* Change 3: the package covers its own days. Only a separate charged day is in the night limit */
+  const pk = (date, more) => line(date, 9000, { package_code: 'DEMO-P01', ...more }), sum = (...lines) => { const o = E.prepare(lines, { settings: S }).lines, f = g => o.filter(l => l.group === g).reduce((t, l) => t + l.amount, 0); return [f('PKG'), f('INP') + f('ICU'), o.filter(l => l.night).length]; };
+  const D4 = '2027-01-04', D5 = '2027-01-05', D6 = '2027-01-06', D7 = '2027-01-07', inside = [pk(D4), room(D4, 0), line(D4, 400)];
+  is('Package: laboratory on a package day is in the package, the extra night is not', sum(...inside, room(D6, 600), line(D6, 900)), [9400, 1500, 1]);
+  is('Package: the order of the lines makes no difference', sum(line(D6, 900), room(D6, 600), ...inside), [9400, 1500, 1]);
+  is('Package: no charged night, all in the package', sum(...inside), [9400, 0, 0]);
+  is('Package: no room line at all', sum(pk(D4), line(D4, 300)), [9300, 0, 0]);
+  is('Package: discharge day after the package', sum(...inside, line(D5, 150)), [9550, 0, 0]);
+  is('Package: discharge day after the extra night', sum(...inside, room(D6, 600), line(D7, 150)), [9400, 750, 1]);
+  is('Package: a day without a room line follows the day before', sum(...inside, line(D5, 100), room(D6, 600)), [9500, 600, 1]);
+  is('Package: a service before the first known date', sum(line('2027-01-03', 50), ...inside, room(D6, 600)), [9450, 600, 1]);
+  is('Package: charged night on the date of the package line', sum(pk(D4), room(D4, 600), line(D4, 300)), [9000, 900, 1]);
+  is('Package: rooms 0 and charged on one date, the charged one decides', sum(pk(D4), room(D6, 600), room(D6, 0), line(D6, 300)), [9000, 900, 1]);
+  is('Package: night first, package after it', sum(room(D4, 600), line(D4, 200), pk(D5), room(D5, 0), line(D5, 400)), [9400, 800, 1]);
+  is('Package: one room line of 2 charged nights', sum(...inside, line(D6, 1200, { room: true, quantity: 2 }), line(D7, 100)), [9400, 1300, 2]);
+  is('Package: a credit on the room does not make a package day', sum(...inside, room(D6, 600), line(D7, -50, { room: true, quantity: -1 }), line(D7, 100)), [9400, 650, 1]);
+  is('Package: December package, January night, one call', sum(pk('2026-12-30'), room('2026-12-30', 0), line('2026-12-30', 400), room('2027-01-01', 600), line('2027-01-01', 900)), [9400, 1500, 1]);
+  is('Package: ICU', sum(...inside.map(l => ({ ...l, department: 'ICU' })), room(D6, 600), line(D6, 900)), [9400, 1500, 1]);
+  is('Package: exclusions only on the extra days', (o => [o.filter(l => l.reason && l.group === 'INP').map(l => l.service_date)])(E.prepare([pk(D4), room(D4, 0), line(D4, 501, { category: 'Medication', unit_price: 500.01 }), room(D6, 600), line(D6, 501, { category: 'Medication', unit_price: 500.01 })], { settings: S }).lines), [[D6]]);
+  is('Package: an extra night that waits still ends the package days', (o => [o.lines.map(l => l.group), o.waiting.length])(E.prepare([pk(D4), room(D4, 0), room(D6, 600), line(D6, 300)].map((l, i) => i === 2 ? { ...l, department: '' } : l), { settings: S })), [['PKG', 'PKG', 'INP'], 1]);
+  is('Package: an ER line of the same visit does not change', groups(...inside, line(D4, 70, { department: 'ER' })).pop(), 'OPD');
+  /* Change 6: rooms that wait for the insurer. No night, no amount, and the amount can be seen */
+  const wait = o => E.prepare(o, { settings: S }), hold = 'Waiting for the insurer', w = wait([room(D4, 600), line(D4, 100), room(D5, 700), line(D5, 200)].map((l, i) => i > 1 ? { ...l, department: hold } : l));
+  is('Room that waits: its night and its amounts are out', [w.lines.reduce((t, l) => t + l.amount, 0), w.lines.filter(l => l.night).length, w.waiting.reduce((t, l) => t + l.amount, 0)], [700, 1, 900]);
+  is('A package visit is never a one-day case', groups(line('2027-01-08', 200), line('2027-01-08', 7000, { package_code: 'DEMO-P01' })), ['PKG', 'PKG']);
+}
+
+/* ---------- 8. The six fixed rules ---------- */
+{
+  const X = require('./fixed-rules.js'), all = X.first().map(r => ({ ...r, on: true })), lim = { OPD: { ...OPD, min_count: 1 }, INP: F.limit_rules[1], ICU: F.limit_rules[2] };
+  let v = 0; const l = (patient_id, service_date, company_share, o) => ({ patient_id, visit_id: 'V' + ++v, contractor: 'Bupa', service_date, department: 'OPD', specialty: 'Cardiology', doctor: 'A', service_code: 'DEMO-X', category: 'C', quantity: 1, unit_price: 1, company_share, ...o });
+  const go = (lines, o = {}) => X.run({ lines: E.prepare(lines, { settings: S, codes: [code('DEMO-H01', 'Chemotherapy', 'OPD ER')] }).lines, today: '2027-01-20', rows: all, limits: lim, settings: S, ...o });
+  const ids = (lines, o) => go(lines, o).map(t => t.rule_id), set = (id, o) => all.map(r => r.rule_id === id ? { ...r, ...o } : r), only = id => all.map(r => ({ ...r, on: r.rule_id === id }));
+  const J = '2027-01-03', J2 = '2027-01-12';
+  is('Fixed rules: first rows can be saved, three are on', [X.first().map(X.check).join(''), X.first().filter(r => r.on).map(r => r.rule_id)], ['', ['FR-1', 'FR-2', 'FR-3']]);
+  is('Fixed rules: numbers before, on and after the edge', [1, 2, 20, 21, 2.5, '', '3'].map(number_1 => !X.check({ ...all[0], number_1 })), [false, true, true, false, false, false, false]);
+  is('Fixed rules: a doctor, a follow-up and HR always need approval', [X.check({ ...all[0], approval: false }), X.check({ ...all[4], approval: false }), X.check({ ...all[1], approval: false, send_to: 'HR' }), X.check({ ...all[1], approval: false })].map(Boolean), [true, true, true, false]);
+  is('Fixed rules: a wrong number stops the run', (() => { try { go([], { rows: set('FR-1', { number_1: 0 }) }); return ''; } catch (e) { return e.message; } })(), 'Same specialty twice: Visits must be a whole number from 2 to 20.');
+  is('FR-1: two visits', ids([l('P1', J, 10), l('P1', J2, 10)]), ['FR-1']);
+  is('FR-1: one visit with two lines', ids([l('P1', J, 10, { visit_id: 'Z' }), l('P1', J, 10, { visit_id: 'Z' })]), []);
+  is('FR-1: not two specialties, not ER, not last month, not tomorrow', [[l('P1', J, 10), l('P1', J2, 10, { specialty: 'ENT' })], [l('P1', J, 10), l('P1', J2, 10, { department: 'ER' })], [l('P1', '2026-12-30', 10), l('P1', J, 10)], [l('P1', J, 10), l('P1', '2027-01-21', 10)]].map(x => ids(x)), [[], [], [], []]);
+  is('FR-1: a visit with only chemotherapy does not count', ids([l('P1', J, 10), l('P1', J2, 10, { service_code: 'DEMO-H01' })]), []);
+  is('FR-1: the user changes 2 to 3', [2, 3].map(n => ids([l('P1', J, 10), l('P1', J2, 10), l('P1', J2, 10)], { rows: set('FR-1', { number_1: n + 1 }) }).length), [1, 0]);
+  const past = (n, amount, specialty = 'Cardiology') => Array.from({ length: n }, (_, i) => l('H' + i, '2026-1' + i % 3 + '-05', amount, { specialty })), five = a => Array.from({ length: 5 }, (_, i) => l('N' + i, J, a));
+  is('FR-2: 1,100 is not above 10%, 1,101 is', [1100, 1101].map(a => ids([...past(30, 1000), ...five(a)], { rows: only('FR-2') })), [[], ['FR-2']]);
+  is('FR-2: 4 patients, or a short history', [ids([...past(30, 1000), ...five(2000).slice(1)], { rows: only('FR-2') }), ids([...past(9, 1000), ...five(2000)], { rows: only('FR-2') })], [[], []]);
+  /* 200 patients × 1,150 = 230,000, and 360,000 counted: loss 130,000 */
+  const loss = [...past(30, 500, 'Dermatology'), ...past(30, 1150, 'ENT'), ...Array.from({ length: 200 }, (_, i) => l('N' + i, J, 1800))], open = { rows: only('FR-3'), campaigns_open: new Map([['Dermatology', true], ['ENT', true], ['Cardiology', false]]) };
+  is('FR-3: loss 130,000 and average 500 need 200 patients. A specialty at 1,150 gives no number', go(loss, open).map(t => [t.loss, t.choices.map(c => [c.specialty, c.patients_needed])]), [[130000, [['Dermatology', 200]]]]);
+  is('FR-3: exactly 100% makes no task', ids(five(1150), { rows: only('FR-3') }), []);
+  is('FR-3: fewer patients than the minimum of the limit rule', ids(five(1800), { rows: only('FR-3'), limits: { ...lim, OPD } }), []);
+  const three = ['A', 'B', 'C'].map(specialty => l('P1', J, 10, { specialty }));
+  is('FR-4: 2 and 3 specialties', [ids(three.slice(1)), ids(three)], [[], ['FR-4']]);
+  const stay = (from, nights, amount, o) => Array.from({ length: nights }, (_, i) => l('P9', E.addDays(from, i), amount, { visit_id: 'S', department: 'INP', room: true, doctor: 'DR02', ...o }));
+  is('FR-5: exactly the limit, one cent above, and one night', [stay('2027-01-04', 3, 5000), stay('2027-01-04', 3, 5000.01), stay('2027-01-04', 1, 9000)].map(x => ids(x)), [[], ['FR-5'], []]);
+  is('FR-5: INP and ICU above the limit, one task', go([...stay('2027-01-04', 2, 6000), ...stay('2027-01-06', 2, 7000, { department: 'ICU' })]).map(t => [t.rule_id, t.units.map(u => u.unit), t.nights]), [['FR-5', ['INP', 'ICU'], 4]]);
+  is('FR-5: excluded services do not count', ids([...stay('2027-01-04', 2, 5000), l('P9', '2027-01-04', 900, { visit_id: 'S', department: 'INP', category: 'Medication', unit_price: 500.01 })]), []);
+  is('FR-6: 6 nights, 7 nights, 7 nights and discharged', [stay('2027-01-04', 6, 6000), stay('2027-01-04', 7, 6000), stay('2027-01-04', 7, 6000, { discharge_date: '2027-01-11' })].map(x => ids(x)), [['FR-5'], ['FR-6'], ['FR-5']]);
+  is('FR-6: a long stay under the limit makes no task', ids(stay('2027-01-04', 10, 4000)), []);
+  is('FR-6: nights of December count, a stay that ended in December does not', [ids(stay('2026-12-28', 7, 6000)), ids(stay('2026-12-20', 7, 6000))], [['FR-6'], []]);
+  is('FR-6 on and FR-5 off: only the long stay', [6, 7].map(n => ids(stay('2027-01-04', n, 6000), { rows: only('FR-6') })), [[], ['FR-6']]);
+  const t = go([l('P1', J, 10), l('P1', J2, 10)]);
+  is('One task a month for each item', ids([l('P1', J, 10), l('P1', J2, 10)], { saved: new Set(t.map(x => x.key)) }), []);
+  is('A task waits for Insurance', [t[0].state, t[0].send_to], ['Suggested', 'Contact Center']);
+  is('All rules off: no task', go(loss, { rows: all.map(r => ({ ...r, on: false })) }), []);
 }
 
 /* ---------- the report ---------- */

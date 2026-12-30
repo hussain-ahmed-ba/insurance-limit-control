@@ -20,7 +20,7 @@
     c('patient_id', 'PatientCode', true, 'Unique patients, nights'),
     c('visit_date', 'VisitDate', true, 'Check: a service is never before its visit'),
     c('service_at', 'ServiceDate', true, 'Decides the day and the month. The time decides the last room of a day'),
-    c('discharge_date', 'PhysicianDischargeDate', true, 'Check: no room night after the discharge'),
+    c('discharge_date', 'PhysicianDischargeDate', true, 'Check: no room night after the discharge. Fixed rule FR-6: is the patient still here?'),
     c('contractor', 'ContractorEnName', true, 'Finds the account and the insurer'),
     c('client_name', 'ContractorClientEnName', true, 'Saved only. No figure uses it'),
     c('hospital', 'EntityID', false, 'Finds the business unit'),
@@ -39,16 +39,15 @@
     c('quantity', 'Quantity', true, 'Nights of a room line, quantity of a service'),
     c('unit_price', 'UnitPrice', true, 'Medication price rule in INP and ICU. One unit'),
     c('company_share', 'CompanyShare', true, 'The amount that counts. The whole line'),
-    c('package_id', 'ServicePackageID', true, 'Package stays, only in INP and ICU'),
+    c('package_id', 'ServicePackageID', true, 'Saved only. No figure uses it'),
     c('diagnosis', 'AllDiagnoses', true, 'Rows by diagnosis. One text, without a code')
   ];
 
   const OPEN = {
     cancelled: 'How does a cancelled or refunded line look?',
-    room_category: 'Which ProductClassification does a room night have?',
     visit_class: 'Which texts does VisitClassification have for OPD, ER and inpatient?',
     codes: 'Is ProductCode the code of the exclusion list?',
-    visit_type: 'Which column says examination, follow-up or one-day case?'
+    visit_type: 'Which column says examination or follow-up?'
   };
 
   const empty = v => v === undefined || v === null || v === '';
@@ -64,20 +63,23 @@
 
   /* map = the rows of Map source values: { kind, source_value, maps_to }. A value that is not there gives an empty
      department or specialty. engine.js then lets the line wait, and it does not count.
-     room_category = the category of a room night. Dotcare puts the room class on EVERY inpatient line, also on a lab test.
-     So only a room line may give the room class to engine.js. Without this, 10 ampoules would be 10 nights. */
-  function toLine(row, map, room_category) {
+     settings.room_service = the service name of a room night. Dotcare puts the room class on EVERY inpatient line, also on a lab test.
+     So only a room line may make a night. Without this, 10 ampoules would be 10 nights. */
+  function toLine(row, map, settings) {
+    const same = t => String(t ?? '').trim().toUpperCase();
     const to = (kind, value) => (map.find(m => m.kind === kind && String(m.source_value) === String(value)) || {}).maps_to || '';
-    const visit = to('Visit class', row.visit_class), inpatient = visit === 'Inpatient', room = !empty(room_category) && row.category === room_category;
+    const visit = to('Visit class', row.visit_class), inpatient = visit === 'Inpatient';
+    const room = inpatient && same(settings.room_service) !== '' && same(row.service_name) === same(settings.room_service);
+    const pack = inpatient && (same(settings.package_category) && same(row.category) === same(settings.package_category) || map.some(m => m.kind === 'Package code' && same(m.source_value) === same(row.service_code) && same(m.maps_to) === 'PACKAGE'));
     return {
       line_id: row.line_id, visit_id: row.visit_id, patient_id: row.patient_id, contractor: row.contractor, business_unit: to('Hospital', row.hospital),
       department: inpatient ? to('Room class', row.room_class) : visit,
       specialty: to('Specialty', row.specialty), doctor: inpatient ? row.admitted_doctor : row.visit_doctor, service_code: row.service_code, service_name: row.service_name, category: row.category,
       service_date: String(row.service_at).slice(0, 10), service_time: String(row.service_at).slice(11, 16),
       quantity: Number(row.quantity), unit_price: Number(row.unit_price), company_share: Number(row.company_share),
-      room_class: room ? row.room_class : '',
-      package_code: inpatient ? String(row.package_id) : '',
-      main_diagnosis: row.diagnosis, visit_type: '', line_status: 'Active'
+      room, room_class: room ? row.room_class : '',
+      package_code: pack ? row.service_code || 'No code' : '',
+      discharge_date: row.discharge_date, main_diagnosis: row.diagnosis, visit_type: '', line_status: 'Active'
     };
   }
 

@@ -45,6 +45,8 @@
       return new Set(l).size < l.length || [...l].sort().join() !== l.join() ? 'Write each hour once, the earliest first.' : '';
     }
     if (key === 'patient_review_amount' && tidy(value) === '') return '';                /* empty = off */
+    if (key === 'room_service') return tidy(value) ? '' : `${name} must not be empty.`;
+    if (key === 'package_category') return tidy(value) ? '' : `${name} must not be empty.`;
     return SETTINGS[key] ? problemOfNumber(value, name, SETTINGS[key]) : 'This setting is not known.';
   }
 

@@ -186,3 +186,9 @@ Activity log,activity_log_v2,Same,field,field,Text,Record: yes,,App,
 Activity log,activity_log_v2,Same,Old value,old_value,Text 300,No,No patient IDs,App,
 Activity log,activity_log_v2,Same,new value,new_value,Text 300,No,No patient IDs,App,
 Activity log,activity_log_v2,Same,Note,note,Text 500,No,,User,
+Fixed rule,fixed_rule_v2,New,Rule,rule_id,Text 10,Yes,PK,App,FR-1
+Fixed rule,fixed_rule_v2,New,On,on,Yes or No,Yes,,User,Yes
+Fixed rule,fixed_rule_v2,New,Send to,send_to,Text 60,Yes,,User,Contact Center
+Fixed rule,fixed_rule_v2,New,Insurance approves first,approval,Yes or No,Yes,FR-1 and FR-5: always Yes,User,Yes
+Fixed rule,fixed_rule_v2,New,First number,number_1,Whole number,Yes,Lowest and highest: fixed-rules.js,User,2
+Fixed rule,fixed_rule_v2,New,Second number,number_2,Whole number,No,Only FR-2 has it,User,

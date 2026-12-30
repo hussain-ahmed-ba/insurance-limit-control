@@ -1,6 +1,6 @@
 # Code for Insurance Limit Control
 
-Version 5, 28 Dec 2026 (the final columns of Dotcare, and the simple exclusion table). **DRAFT.** For Akmal. Tested with invented data only. It was never connected to Dataverse or Dotcare.
+**Version 8 DRAFT, 30 Dec 2026** (version 7, the six changes for INP and ICU, and the six fixed rules). Not approved for users. For Akmal. Tested with invented data only. It was never connected to Dataverse or Dotcare.
 
 **In short:** all calculations and all rules are ready in JavaScript files. **Which column each figure reads: reference/COLUMNS.md.** You build the tables, the loads, the reading and saving, the messages and the security. Prototype v3 runs the same two files, so what Hussain tests there is what you get.
 
@@ -11,8 +11,9 @@ Version 5, 28 Dec 2026 (the final columns of Dotcare, and the simple exclusion t
 | `engine.js` | All calculations. No screen, no connection | Use it as it is |
 | `columns.js` | From which Dotcare column each of our columns comes. `fromApi` saves a row, `toLine` gives it to the calculation | Use it as it is. When IT answers, change the names there |
 | `rules.js` | WHEN this is true, THEN make these tasks or alerts. CHECK of the form, the one message, reminders and state moves | Use it as it is, from phase 6 |
+| `fixed-rules.js` | **New.** The six fixed rules of the first go-live. The logic is fixed, the numbers come from the table Fixed rule. See changes/FIXED-RULES.md | Use it as it is |
 | `checks.js` | The input checks of all forms: limit rules, settings, exclusion codes, actions, teams, due dates, two people at once | Use it in the page, and again on the server before saving. The list is in GUIDE.md, part 15 |
-| `first-rows.js` | First rows: 25 settings, 3 limit rules, 11 action types, 10 teams, 14 **example** scenario rules (SR-14 is off). The rules are not approved: Insurance changes them first | Load them once into the tables. After that the tables are used, not this file |
+| `first-rows.js` | First rows: 27 settings, 3 limit rules, 11 action types, 10 teams, 14 **example** scenario rules (SR-14 is off). The rules are not approved: Insurance changes them first | Load them once into the tables. After that the tables are used, not this file |
 | `tables.csv` | Every table and field | Create the tables from it. The details are in reference/DATA.md |
 | `test.js` | The test. Run `node code/test.js` | Run it after every change. It must say that all checks are right |
 | `test-scenarios.js` | The 29 scenarios of reference/RULES.md that a program can test. Run `node code/test-scenarios.js` | Run it when the rules are built |
@@ -52,8 +53,8 @@ const accounts = new Map([['BUPA', 'bupa'], ['BUPA ARAMCO', 'bupa']]);
 
 // 1. One row of Service Line → one line for the calculation. Give all months together.
 // codes = ALL rows of Exclusion code: { insurer, service_code, service_name, category, excluded_opd, excluded_er, excluded_inp, excluded_icu }
-// map = the rows of Map source values. ROOM = the category of a room night (IT must tell us)
-const lines = rows.map(r => LimitColumns.toLine(r, map, ROOM));
+// map = the rows of Map source values. S also has room_service and package_category
+const lines = rows.map(r => LimitColumns.toLine(r, map, S));
 const now  = E.prepare(lines, { codes, settings: S, accounts });                       // this month and the months before
 const past = now.lines;                                                                 // the same lines, all months, for the weights
 
@@ -86,12 +87,12 @@ R.checkRule(rule, ctx);  R.tasksOf(rule, ctx);  R.alertsOf(rule, ctx);   // CHEC
 
 A rule is one row of Scenario rule, with its rows of Rule action in `actions`. The names are the ones of reference/DATA.md 4.1 and 4.2. `names` and `specialties` are lists: split the text at ";", take away the spaces around each part, and give `[]` when the field is empty. Each entry must be exactly the value that the lines have. **A code or another spelling finds nobody, and there is no error.**
 
-`test.js` shows each call with invented values. In a page the files make the global names `LimitColumns`, `LimitEngine`, `LimitRules`, `LimitChecks` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
+`test.js` shows each call with invented values. In a page the files make the global names `LimitColumns`, `LimitEngine`, `LimitRules`, `LimitFixedRules`, `LimitChecks` and `LimitFirstRows`. In Node, for example an Azure Function, there are no global names: `const E = require('./engine.js'), R = require('./rules.js')`.
 
 **Before you call them** (do this in the one file that reads the tables):
 
 - **Only one account and one business unit.** The calculation does not look at them. Give it only the lines, codes and limit rules of Bupa and AHJ.
-- **Map the names first.** Change every department and specialty name with the table Map source values. A line with an unknown department or specialty must wait: do not give it to the calculation. The code does not check this.
+- **Map the names first.** Change every department and specialty name with the table Map source values. A line with an unknown room, department or specialty waits. **Give it to `prepare` too:** `prepare` keeps it out of the totals and returns it in `waiting`. A package visit needs it to find its extra days.
 - **All exclusion codes.** The list can have more than 5,000 rows. Read every page. A missing code gives no error: its charge counts.
 - **Words, not numbers.** Dataverse gives a Choice as a number, for example 100000001. Change it to the word in `first-rows.js`: "Cancelled", "OPD". If you forget it, a cancelled charge counts, and there is no error.
 - **Numbers, not text.** The table System setting keeps each value as text. Change "7" to 7.
@@ -109,7 +110,7 @@ A rule is one row of Scenario rule, with its rows of Rule action in `actions`. T
 | All names | `toLine` in `columns.js` makes them from one row of Service Line. You join nothing |
 | `room_class` | Only for a room night. Dotcare puts the room class on every inpatient row, and then 10 ampoules would be 10 nights |
 | `doctor` | OPD and ER: the doctor of the visit. INP and ICU: the admitted doctor. Two doctors with the same name count as one |
-| `package_code` | Only for INP and ICU, from the package ID |
+| `package_code` | Only for INP and ICU, from the Product Classification or the list of package codes |
 | `category` | The medication rule needs exactly the name "Medication" |
 
 Dates are text, `2027-01-26`, in the time of Saudi Arabia. "Today" is the date of the load, never the clock of the computer. If one patient has ICU and ward lines on one date, put the room lines in the order of their time: the code takes the last one.
