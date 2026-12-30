@@ -2,7 +2,7 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
-**New, 30 December: five changes for INP and ICU, PROPOSED.** Start with [changes/README.md](changes/README.md). They are not in the code or the prototype yet. Build them only after Hussain says "go".
+**New, 30 December: version 8 draft. Start with [WHAT-CHANGED.md](WHAT-CHANGED.md).** One page: each rule before and now, a link that shows old and new side by side, six changes for INP and ICU, and [six fixed rules](changes/FIXED-RULES.md) with the numbers that a user may change. The new code is in the branch [version-8-draft](https://github.com/hussain-ahmed-ba/insurance-limit-control/tree/version-8-draft). The main version of the code and the prototype are still version 7.
 
 **Version 7.** Changed since version 6:
 
@@ -44,8 +44,8 @@ This is a change to the app that you already built. Here is what changes, why, a
 |---|---|
 | `code/` | The calculations and the rules, tested. The tables as a list. A small test set |
 | `prototype/` | One page that runs the same code. It saves and sends nothing |
-| `pictures/` | Six screens of the prototype |
-| `changes/` | Five proposed changes for INP and ICU, one file for each, and a description |
+| `pictures/` | Six screens of the prototype, and the screen of the six fixed rules |
+| `changes/` | Six changes for INP and ICU, one file for each, and the six fixed rules |
 | `reference/` | The detail. Open a file only when you need it |
 
 | Reference file | Open it when you |

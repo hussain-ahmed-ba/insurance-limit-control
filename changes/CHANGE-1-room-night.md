@@ -1,8 +1,8 @@
 # Change 1: A room night is the service "Accommodation"
 
-Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of five changes: read and build them in this order: 1, 5, 2, 3, 4.
+Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of six changes: read and build them in this order: 1, 5, 2, 3, 4, 6.
 
-**When:** start only after Hussain says "go". Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**, and only after Hussain writes that the claims head confirmed them. If the claims head says no to a rule, you get a new version of the file.
+**When:** build it in the test environment when Hussain sends you this file. Users get it only after Hussain has checked the result. Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**.
 
 ## In one minute
 - **Now:** version 7 finds a room night by its **Product Classification**. In the real lines, "Accommodation", "Nursing Care" and "Medical Care" have the same classification: "Medical Services". With this value, a day that has only nursing care is also counted as a night.

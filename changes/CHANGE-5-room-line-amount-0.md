@@ -1,8 +1,8 @@
 # Change 5: A room line with amount 0 is not a night
 
-Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of five changes: read and build them in this order: 1, 5, 2, 3, 4.
+Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of six changes: read and build them in this order: 1, 5, 2, 3, 4, 6.
 
-**When:** start only after Hussain says "go". Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**, and only after Hussain writes that the claims head confirmed them. If the claims head says no to a rule, you get a new version of the file.
+**When:** build it in the test environment when Hussain sends you this file. Users get it only after Hussain has checked the result. Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**.
 
 ## In one minute
 
@@ -132,9 +132,10 @@ Use invented lines. INP, limit 5,000. One room line for each patient, unless the
 | Shared example with changes 1 and 5 | INP 3 nights, 24,950, 166.3%. ICU 2 nights, 80.6%. Both have the status "Not enough data": fewer than 50 nights |
 | Shared example with all five changes | INP 3 nights, 5,650, 37.7%. ICU the same |
 
+**Answered:** the claims head confirmed on 30 December 2026 that a room charge of 0 is not a night.
+
 ## Still open
 
 | Question | Who answers | Until then |
 |---|---|---|
-| 1. Is a room night with amount 0 really not a night in the contract? Also when the patient pays the whole room? | Claims head. The rule comes from his own system. He must confirm it for the contract | Not a night. Build it, but do not release it before the answer. If a visit has no charged night at all, the whole visit leaves the limit: CHANGE-3 with a package, CHANGE-4 without one |
-| 2. Can Company Share be empty on a room line? Empty means "not known", which is not the same as 0 | You: count the empty ones in `ilc_servicelines`. IT, if there are any | Read as 0, so not a night |
+| Can Company Share be empty on a room line? Empty means "not known", which is not the same as 0 | You: count the empty ones in `ilc_servicelines`. IT, if there are any | Read as 0, so not a night |

@@ -1,8 +1,8 @@
 # Change 4: How to find a one-day case
 
-Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of five changes: read and build them in this order: 1, 5, 2, 3, 4.
+Insurance Limit Control. 30 Dec 2026. **PROPOSED. Not in version 7 on GitHub.** Only INP and ICU. Part of six changes: read and build them in this order: 1, 5, 2, 3, 4, 6.
 
-**When:** start only after Hussain says "go". Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**, and only after Hussain writes that the claims head confirmed them. If the claims head says no to a rule, you get a new version of the file.
+**When:** build it in the test environment when Hussain sends you this file. Users get it only after Hussain has checked the result. Change 1 can go to users alone. Changes 5, 2, 3 and 4 go to users **together**.
 
 ## In one minute
 
@@ -137,10 +137,11 @@ All lines are invented. Inpatient, SHARED ROOM (INP), one Visit ID, 8 January, n
 | Only medication, unit price 501, Company Share 900 | 1 one-day case, 900. Nothing in "Not in limit" of INP |
 | The shared example | The numbers under "Example". All groups together: 34,950 before and after |
 
+**Source:** the claims head wrote the same rule in the message with the system files: inpatient, no accommodation, no package = one-day case.
+
 ## Still open
 
 | Question | Who answers | Until then |
 |---|---|---|
-| Day cases are outside the night limit (RULE-10). Is "no package and no charged night" the right way to find them? This is the rule of the claims head's own system. He must confirm it for the contract | Claims head | The rule above. Do not release before he says yes |
 | A visit with room lines of amount 0 and no package: the patient slept. One-day case, or something else? | Claims head | One-day case. Few visits |
 | When does Dotcare write the room line: at admission, or after midnight? It decides how long a new patient shows as a one-day case | IT | It corrects itself with a later load |
