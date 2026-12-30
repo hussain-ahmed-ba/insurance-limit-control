@@ -2,6 +2,8 @@
 
 For Akmal. **DRAFT**, 28 December 2026. Patients, doctors, staff and charges in this folder are invented. The limits are working values.
 
+**New, 30 December: five changes for INP and ICU, PROPOSED.** Start with [changes/README.md](changes/README.md). They are not in the code or the prototype yet. Build them only after Hussain says "go".
+
 **Version 7.** Changed since version 6:
 
 - **The exclusion table is simple:** insurer, service code, service name, category, and Yes or No for OPD, ER, INP and ICU. No dates and no approval. The code has 50 characters.
@@ -43,6 +45,7 @@ This is a change to the app that you already built. Here is what changes, why, a
 | `code/` | The calculations and the rules, tested. The tables as a list. A small test set |
 | `prototype/` | One page that runs the same code. It saves and sends nothing |
 | `pictures/` | Six screens of the prototype |
+| `changes/` | Five proposed changes for INP and ICU, one file for each, and a description |
 | `reference/` | The detail. Open a file only when you need it |
 
 | Reference file | Open it when you |
